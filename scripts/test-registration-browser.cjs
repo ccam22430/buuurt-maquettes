@@ -89,6 +89,33 @@ try {
  await active().locator(".registration-restart").tap();await step(1,0);
  assert.equal(await active().locator('[data-key="name"]').inputValue(),"");
  await page.goto(route(5));await step(1,0);
+ await page.goto(route(4,"fr","?demo=1"));
+ await active().locator('img[data-media="cover"][src="demo-hardware-cover.jpg"]').waitFor();
+ assert(await active().locator(".demo-credits").isVisible());
+ await active().locator('a[href*="com-ins-002.html?edit=media"]').tap();
+ await page.waitForURL(/com-ins-002.*demo=1/);
+ for (const kind of ["logo","cover"]) {
+  await active().locator(`[data-media="${kind}"] input`).setInputFiles({name:kind+".png",mimeType:"image/png",buffer:image});
+ }
+ await active().locator(".reg > a.button").tap();
+ await page.waitForURL(/com-ins-004.*demo=1/);
+ for (const kind of ["logo","cover"]) {
+  const visual=active().locator(`img[data-media="${kind}"][src^="blob:"]`);
+  await visual.waitFor();
+  await visual.evaluate(img=>img.decode());
+ }
+ assert(await active().locator(".demo-credits").isHidden());
+ await page.reload();
+ await active().locator('img[data-media="cover"][src^="blob:"]').waitFor();
+ await active().locator(".screen-language a[lang=en]").tap();
+ await active().locator('img[data-media="logo"][src^="blob:"]').waitFor();
+ await active().locator('a[href*="com-ins-002.html?edit=media"]').tap();
+ await active().locator('[data-media="cover"] .media-reset').tap();
+ await active().locator(".reg > a.button").tap();
+ await active().locator('img[data-media="cover"][src="demo-hardware-cover.jpg"]').waitFor();
+ assert(await active().locator('img[data-media="logo"][src^="blob:"]').isVisible());
+ assert(await active().locator(".demo-credits").isVisible());
+ console.log("Demo uploads, preview edits, reload, language and independent reset passed");
  assert.deepEqual(errors,[]);
  console.log("Functional registration and five screenshots passed");
  await ctx.close();

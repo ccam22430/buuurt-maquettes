@@ -82,6 +82,11 @@ for (const key of ['logo', 'cover']) {
   }).catch(console.error);
 }
 
+if (new URLSearchParams(location.search).get("edit")==="media") {
+  for (const screen of document.querySelectorAll(".screen")) {
+    screen.querySelector(".reg > a.button").href = "com-ins-004.html#" + screen.lang + "-MER-REG-004";
+  }
+}
 const editTargets = {"media": "[data-media=\"logo\"]"};
 function scrollToEditTarget() {
   const section = new URLSearchParams(location.search).get('edit');
