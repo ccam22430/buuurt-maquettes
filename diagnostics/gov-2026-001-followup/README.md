@@ -21,3 +21,9 @@ Source baseline: `837c212`. Armanoïde retains technical responsibility. The mis
 ## Repeat
 
 Serve the isolated directory and call `node scripts/test-registration-handoff.cjs http://127.0.0.1:3857/revue/`. Set `BUUURT_BROWSER=webkit` after installing the matching Playwright binary. The package uses the published sponsor baseline with an overlay applied by `scripts/overlay-registered-sponsor.py` only inside the isolated copy. No production files are changed.
+
+## iPhone feedback follow-up
+
+- The five registration screens use the same visible Back link before the page title. The dashboard preview returns to completion.
+- PDOK fuzzy matches are filtered by contiguous street-name prefixes and the city when entered. “Joris Iv” can find Joris Ivensstraat. “Joris Vannes” yields no unrelated suggestion, including Amsterdam Rijnkanaalkade. Exact registered-address validation remains unchanged.
+- Newly opened days require explicitly entered time slots. Existing committed hours are preserved. The Chromium handoff verifies a blank time slot at first selection, then checks that 10:00–17:00 entered in the form survives in both previews. The grouped-hours redesign remains pending the validated specification.

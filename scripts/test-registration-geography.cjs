@@ -49,6 +49,16 @@ const cases = [
       await route.fulfill({contentType:"application/json",body:stdout});
     });
     await page.goto(base+"com-ins-001.html#fr-MER-REG-001");
+    const search=await page.evaluate(()=>{
+      const row={street:"Joris Ivensstraat",city:"Amsterdam"};
+      return [
+        merchantLocation.matchesSuggestion(row,"Joris Iv","Amsterdam"),
+        merchantLocation.matchesSuggestion(row,"Joris Vannes","Amsterdam"),
+        merchantLocation.matchesSuggestion({street:"Amsterdam Rijnkanaalkade",city:"Amsterdam"},"Joris Vannes",""),
+        merchantLocation.matchesSuggestion(row,"Joris Iv","Diemen")
+      ];
+    });
+    assert.deepEqual(search,[true,false,false,false]);
     const resolved=[];
     for (const item of cases) {
       const result=await page.evaluate(input=>merchantLocation.resolve(input),item.input);

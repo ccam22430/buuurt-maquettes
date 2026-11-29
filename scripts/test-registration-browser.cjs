@@ -130,6 +130,8 @@ try {
     const frame=el.closest(".phone");
     const back=el.closest(".screen").querySelectorAll('.buuurt-ins-back,.reg-back,.registration-confirm-back,[aria-label="Retour"],[aria-label="Terug"],[aria-label="Back"]');
     if(new Set(back).size!==1) return false;
+    const content=el.closest(".screen").querySelector(".reg");
+    if (content.firstElementChild!==back[0] || !back[0].textContent.trim()) return false;
     return el.previousElementSibling.matches(".head")&&el.scrollWidth<=el.clientWidth&&el.clientHeight<100&&
       frame.scrollWidth<=frame.clientWidth&&document.documentElement.scrollWidth<=innerWidth&&
       [...el.querySelectorAll("li")].every(i=>i.getBoundingClientRect().height>=44);
