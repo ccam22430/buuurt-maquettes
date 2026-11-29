@@ -35,6 +35,13 @@ try {
    await active().locator(`[data-key="${key}"]`).fill(value);
  await active().locator("[data-activity-search]").fill("Boul");
  await active().getByRole("button",{name:"Boulangerie Alimentation",exact:true}).tap();
+ const kvk=active().locator('[data-key="kvk"]');
+ await kvk.fill("123");
+ await kvk.blur();
+ assert(await active().locator("[data-kvk-error]").isVisible());
+ assert(await basic().isDisabled());
+ await kvk.fill("");
+ assert(!(await basic().isDisabled()));
  await basic().tap(); await step(2,25); await shot(2);
  await active().locator(".reg > a.button").tap(); await step(3,50);
  await active().getByRole("link",{name:"Retour",exact:true}).tap(); await step(2,50);
@@ -76,6 +83,8 @@ try {
  await active().locator(".screen-language a[lang=fr]").tap();await step(4,75);
  await active().locator('a[href^="com-ins-001.html?edit=identity"]').tap();await step(1,75);
  await active().locator('[data-key="name"]').fill("Boutique finale");
+ await active().locator('[data-key="kvk"]').fill("01234567");
+ assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem("buuurt-registration-draft")).state.kvk),"01234567");
  await basic().tap();await step(4,75);
  assert((await active().textContent()).includes("Boutique finale"));
  await active().locator('a[href^="com-ins-005"]').tap();await step(5,100);await shot(5);

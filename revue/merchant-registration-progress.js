@@ -24,8 +24,10 @@ window.merchantRegistration = (() => {
     location.replace(route(step,"nl",url.search));
   }
 
+  const kvkValid = value => !String(value ?? "").trim() || /^\d{8}$/.test(String(value).trim());
+
   function basicValid(state, point) {
-    return Boolean(state?.name?.trim() && merchantActivities.valid(state) &&
+    return Boolean(state?.name?.trim() && kvkValid(state.kvk) && merchantActivities.valid(state) &&
       (state.location === "market" ? state.market && point :
         ["street","number","postcode","city"].every(key => state[key]?.trim())));
   }
@@ -181,5 +183,5 @@ window.merchantRegistration = (() => {
   });
   window.addEventListener("hashchange",()=>{document.documentElement.lang=language();});
   document.documentElement.lang=language();
-  return {basicValid,aboutChecks,changed,mark,demo};
+  return {basicValid,kvkValid,aboutChecks,changed,mark,demo};
 })();
