@@ -33,8 +33,8 @@ try {
  assert(await basic().isDisabled());
  for(const [key,value] of Object.entries({name:"Boutique test",street:"Jan Pieter Heijestraat",number:"91",postcode:"1053 GM",city:"Amsterdam"}))
    await active().locator(`[data-key="${key}"]`).fill(value);
- for(const [key,value] of Object.entries({category:"diy",district:"oud-west"}))
-   await active().locator(`[data-key="${key}"]`).selectOption(value);
+ await active().locator("[data-activity-search]").fill("Boul");
+ await active().getByRole("button",{name:"Boulangerie Alimentation",exact:true}).tap();
  await basic().tap(); await step(2,25); await shot(2);
  await active().locator(".reg > a.button").tap(); await step(3,50);
  await active().getByRole("link",{name:"Retour",exact:true}).tap(); await step(2,50);

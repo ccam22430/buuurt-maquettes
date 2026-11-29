@@ -25,8 +25,7 @@ window.merchantRegistration = (() => {
   }
 
   function basicValid(state, point) {
-    return Boolean(state?.name?.trim() && state.category && state.district &&
-      (state.category !== "other" || state.activity?.trim()) &&
+    return Boolean(state?.name?.trim() && merchantActivities.valid(state) &&
       (state.location === "market" ? state.market && point :
         ["street","number","postcode","city"].every(key => state[key]?.trim())));
   }
