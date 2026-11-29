@@ -30,7 +30,7 @@ try {
  await page.goto(route(3)); await step(1,0);
  await shot(1);
  const basic=()=>active().locator("[data-next]");
- assert(await basic().isDisabled());
+ assert(await basic().isEnabled());
  for(const [key,value] of Object.entries({name:"Boutique test",street:"Jan Pieter Heijestraat",number:"91",postcode:"1053 GM",city:"Amsterdam"}))
    await active().locator(`[data-key="${key}"]`).fill(value);
  await active().locator("[data-activity-search]").fill("Boul");

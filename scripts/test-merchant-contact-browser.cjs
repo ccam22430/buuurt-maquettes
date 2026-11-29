@@ -20,10 +20,12 @@ const step=(n,lang="fr",q="")=>root+`com-ins-00${n}.html${q}#${lang}-MER-REG-00$
  await page.goto(auth());
  await page.locator(".provider[data-mode='3']").tap();
  const form=page.locator("#auth-preview form");
+ await form.getByRole("button",{name:"Continuer vers la configuration"}).tap();
+ assert.equal(await form.locator(".merchant-field-error:visible").count(),2);
  await form.locator('[type=password]').fill("demo-password-unused");
  await form.locator('[type=email]').fill("not-valid");
  await form.getByRole("button",{name:"Continuer vers la configuration"}).tap();
- assert.match(await form.getByRole("alert").innerText(),/valide/);
+ assert.match(await form.locator(".merchant-field-error:visible").innerText(),/valide/);
  await form.locator('[type=email]').fill("private+shop@sub.example.test");
  await form.getByRole("button",{name:"Continuer vers la configuration"}).tap();
  await page.waitForURL(/com-ins-001/);
@@ -37,7 +39,7 @@ const step=(n,lang="fr",q="")=>root+`com-ins-00${n}.html${q}#${lang}-MER-REG-00$
  await active().locator(".reg > a.button").tap();await page.waitForURL(/com-ins-003/);
  const input=()=>active().locator("[data-phone]");
  const phoneState=()=>page.evaluate(()=>JSON.parse(sessionStorage.getItem("buuurt-registration-presentation")||"{}"));
- assert.match(await active().locator(".merchant-phone summary").innerText(),/\+31/);
+ assert.match(await active().locator(".merchant-phone .merchant-country-toggle").innerText(),/\+31/);
  assert.equal(await input().getAttribute("inputmode"),"tel");
  for(const [value,number] of [["06 12345678","+31612345678"],["+31 6 12345678","+31612345678"],
   ["+31 06 12345678","+31612345678"],["0031 6 12345678","+31612345678"],["020 1234567","+31201234567"],
@@ -45,7 +47,7 @@ const step=(n,lang="fr",q="")=>root+`com-ins-00${n}.html${q}#${lang}-MER-REG-00$
    await input().fill(value);await input().blur();assert.equal((await phoneState()).phone,number);
  }
  assert.equal((await phoneState()).phoneCountry,"US");
- await active().locator(".merchant-phone summary").tap();
+ await active().locator(".merchant-phone .merchant-country-toggle").tap();
  await active().locator(".merchant-phone input[type=search]").fill("France");
  await active().getByRole("button",{name:/France \+33/}).tap();
  assert.equal((await phoneState()).phoneCountry,"FR");
@@ -53,7 +55,7 @@ const step=(n,lang="fr",q="")=>root+`com-ins-00${n}.html${q}#${lang}-MER-REG-00$
  assert.equal((await phoneState()).phone,"+33142685300");
  for(const value of ["123","061234567899999999","01x2345"]){
   await input().fill(value);await input().blur();
-  assert(await active().locator("#fr-phone-error").isVisible());
+  assert(await active().locator(".merchant-phone + .merchant-field-error").isVisible());
  }
  await active().locator("[data-continue]").tap();await page.waitForURL(/com-ins-003/);
  await input().scrollIntoViewIfNeeded();
@@ -126,7 +128,7 @@ const step=(n,lang="fr",q="")=>root+`com-ins-00${n}.html${q}#${lang}-MER-REG-00$
    const mobile=await browser.newPage({viewport:{width,height:844},isMobile:true,hasTouch:true});
    await mobile.goto(step(3,lang,"?demo=1"),{waitUntil:"domcontentloaded"});
    const view=mobile.locator(".screen:visible");
-   await view.locator(".merchant-phone summary").tap();
+   await view.locator(".merchant-phone .merchant-country-toggle").tap();
    await view.locator(".merchant-country-options button").first().waitFor();
    assert(await view.locator(".merchant-country-options button").count()>150);
    assert(await view.evaluate(e=>document.documentElement.scrollWidth<=innerWidth&&e.querySelector(".phone").scrollWidth<=e.querySelector(".phone").clientWidth&&

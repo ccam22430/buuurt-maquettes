@@ -1,6 +1,6 @@
 "use strict";
 
-window.mountMerchantPhone = (view,state,save) => {
+window.mountMerchantPhone = (view,state,save,onTouch) => {
   const input=view.querySelector("[data-phone]");
   const words=merchantContact.words(view.lang);
   const wrap=document.createElement("div");
@@ -9,32 +9,54 @@ window.mountMerchantPhone = (view,state,save) => {
   input.id=view.lang+"-merchant-phone";
   label.htmlFor=input.id;
   label.after(wrap);
-  const picker=document.createElement("details");
-  const summary=document.createElement("summary");
+  const summary=document.createElement("button");
+  summary.type="button";
+  summary.className="merchant-country-toggle";
+  summary.setAttribute("aria-expanded","false");
   const filter=document.createElement("input");
   filter.type="search";
   filter.placeholder=words.country;
   filter.setAttribute("aria-label",words.country);
   const choices=document.createElement("div");
   choices.className="merchant-country-options";
-  picker.append(summary,filter,choices);
-  wrap.append(picker,input);
-  const error=document.createElement("small");
-  error.id=view.lang+"-phone-error";
-  error.setAttribute("role","alert");
-  error.textContent=words.phone;
-  error.hidden=true;
-  wrap.after(error);
-  input.setAttribute("aria-describedby",[input.getAttribute("aria-describedby"),error.id].filter(Boolean).join(" "));
+  const panel=document.createElement("div");
+  panel.className="merchant-country-panel";
+  panel.append(filter,choices);
+  panel.hidden=true;
+  panel.id=view.lang+"-merchant-countries";
+  summary.setAttribute("aria-controls",panel.id);
+  wrap.append(summary,input,panel);
+  function setOpen(open) {
+    panel.hidden=!open;
+    summary.setAttribute("aria-expanded",String(open));
+    if (open) { renderCountries(); filter.focus(); }
+  }
   input.inputMode="tel";
   const name=new Intl.DisplayNames([view.lang],{type:"region"});
-  const countryLabel=country=>String.fromCodePoint(...[...country].map(letter=>127397+letter.charCodeAt(0)))+
-    " "+name.of(country)+" +"+libphonenumber.getCountryCallingCode(country);
+  const dial=country=>"+"+libphonenumber.getCountryCallingCode(country);
+  const countryLabel=country=>name.of(country)+" "+dial(country);
   const countries=libphonenumber.getCountries().sort((a,b)=>name.of(a).localeCompare(name.of(b),view.lang));
+  const flag=country=>{
+    const icon=document.createElement("img");
+    icon.className="merchant-phone-flag";
+    icon.src="vendor/flags/"+country.toLowerCase()+".svg";
+    icon.alt="";
+    return icon;
+  };
+  function showCountry(region) {
+    summary.replaceChildren(flag(region),document.createTextNode(dial(region)));
+    summary.setAttribute("aria-label",words.country+" · "+countryLabel(region));
+  }
   let touched=false;
+  function feedback(show) {
+    touched ||= show;
+    const valid=merchantContact.phone(input.value,state.phoneCountry);
+    const key=input.value.trim() ? "phone" : "phoneRequired";
+    merchantFormFeedback.show(input,show && !valid ? merchantFormFeedback.message(view.lang,key) : "",wrap);
+  }
   const refresh=()=>{
     const region=countries.includes(state.phoneCountry) ? state.phoneCountry : "NL";
-    summary.textContent=countryLabel(region);
+    showCountry(region);
     input.value=state.phone || "";
   };
   function verify(show=true) {
@@ -45,9 +67,7 @@ window.mountMerchantPhone = (view,state,save) => {
       refresh();
       save();
     }
-    error.hidden=!show || Boolean(parsed);
-    if (error.hidden) input.removeAttribute("aria-invalid");
-    else input.setAttribute("aria-invalid","true");
+    feedback(show);
     return Boolean(parsed);
   }
   function renderCountries() {
@@ -57,35 +77,43 @@ window.mountMerchantPhone = (view,state,save) => {
     choices.replaceChildren(...matching.map(code=>{
       const button=document.createElement("button");
       button.type="button";
-      button.textContent=countryLabel(code);
+      button.append(flag(code),document.createTextNode(countryLabel(code)));
       button.onclick=()=>{
         const previous=merchantContact.phone(input.value,state.phoneCountry);
         if (previous && state.phoneCountry!==code) state.phone=previous.nationalNumber;
         state.phoneCountry=code;
         refresh();
         save();
-        picker.open=false;
+        if (touched) feedback(true);
+        setOpen(false);
         input.focus();
       };
       return button;
     }));
   }
-  picker.addEventListener("toggle",()=>{if(picker.open){renderCountries();filter.focus();}});
+  summary.addEventListener("click",()=>setOpen(panel.hidden));
+  wrap.addEventListener("keydown",event=>{
+    if (event.key==="Escape" && !panel.hidden) {
+      setOpen(false);
+      summary.focus();
+    }
+  });
   filter.addEventListener("input",renderCountries);
   input.addEventListener("input",()=>{
     const parsed=merchantContact.phone(input.value,state.phoneCountry);
     state.phone=parsed?.number || input.value;
     if (parsed?.country && /^\s*(?:\+|00)/.test(input.value)) {
       state.phoneCountry=parsed.country;
-      summary.textContent=countryLabel(parsed.country);
+      showCountry(parsed.country);
     }
     save();
-    if (touched && parsed) {error.hidden=true;input.removeAttribute("aria-invalid");}
+    if (touched) feedback(true);
   });
   input.addEventListener("blur",()=>{
     touched ||= Boolean(input.value.trim());
+    if (touched) onTouch();
     verify(touched);
   });
   refresh();
-  return {refresh,verify};
+  return {refresh,verify,feedback};
 };

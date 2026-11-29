@@ -24,10 +24,27 @@ window.merchantRegistration = (() => {
     location.replace(route(step,"nl",url.search));
   }
 
-  function basicValid(state, point) {
-    return Boolean(state?.name?.trim() && merchantActivities.valid(state) &&
-      (state.location === "market" ? state.market && point :
-        ["street","number","postcode","city"].every(key => state[key]?.trim())));
+  function basicIssues(state = {}, point) {
+    const missing = key => !state[key]?.trim();
+    const issues = {name:missing("name"), activity:!merchantActivities.valid(state)};
+    if (state.location === "market") {
+      issues.market = !state.market;
+      issues.pin = Boolean(state.market && !point);
+    } else {
+      Object.assign(issues,{
+        street:missing("street"), number:missing("number"),
+        postcode:!/^\d{4} ?[A-Z]{2}$/i.test(state.postcode?.trim() || ""), city:missing("city")
+      });
+    }
+    return Object.keys(issues).filter(key=>issues[key]);
+  }
+  function basicValid(state, point) { return basicIssues(state,point).length===0; }
+  function dayIssue(day) {
+    if (!["open","closed"].includes(day?.status)) return "day";
+    if (day.status==="open" && (!day.slots?.length ||
+        day.slots.some(([start,end])=>!start || !end || start>=end) ||
+        (day.frequency==="fortnightly" && !day.first))) return "hours";
+    return "";
   }
   function aboutChecks(state) {
     const days = Array.isArray(state.days) ? state.days : [];
@@ -36,10 +53,8 @@ window.merchantRegistration = (() => {
       days: Array.from({length:7},(_,i)=>["open","closed"].includes(days[i]?.status)).every(Boolean),
       phone: Boolean(merchantContact.phone(state.phone,state.phoneCountry)),
       emailRequired: Boolean(email), emailValid: Boolean(merchantContact.email(email)),
-      description: Boolean(state.desc) && state.desc.length <= 120,
-      hours: !days.some(day=>day.status === "open" && (!day.slots?.length ||
-        day.slots.some(([start,end])=>!start || !end || start >= end) ||
-        (day.frequency === "fortnightly" && !day.first)))
+      description: Boolean(state.desc?.trim()) && state.desc.length <= 120,
+      hours: !days.some(day=>dayIssue(day)==="hours")
     };
   }
   function progress() {
@@ -181,5 +196,5 @@ window.merchantRegistration = (() => {
   });
   window.addEventListener("hashchange",()=>{document.documentElement.lang=language();});
   document.documentElement.lang=language();
-  return {basicValid,aboutChecks,changed,mark,demo};
+  return {basicIssues,basicValid,dayIssue,aboutChecks,changed,mark,demo};
 })();
