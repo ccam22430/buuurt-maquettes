@@ -34,7 +34,13 @@ try {
  for(const [key,value] of Object.entries({name:"Boutique test",street:"Jan Pieter Heijestraat",number:"91",postcode:"1053 GM",city:"Amsterdam"}))
    await active().locator(`[data-key="${key}"]`).fill(value);
  await active().locator("[data-activity-search]").fill("Boul");
- await active().getByRole("button",{name:"Boulangerie Alimentation",exact:true}).tap();
+ const activity=active().locator("[data-activity-search]");
+ const bakery=active().getByRole("button",{name:"Boulangerie Alimentation",exact:true});
+ await bakery.waitFor();
+ await activity.blur();
+ assert(await bakery.isVisible());
+ await bakery.tap();
+ assert.equal(await activity.inputValue(),"Boulangerie");
  const kvk=active().locator('[data-key="kvk"]');
  await kvk.fill("123");
  await kvk.blur();
