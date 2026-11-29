@@ -6,7 +6,7 @@ window.merchantRegistration = (() => {
   const demo = url.searchParams.get("demo") === "1";
   const language = () => /^(nl|en|fr)-MER-REG-00[1-5]$/.exec(location.hash.slice(1))?.[1] || "nl";
   const keys = {basic:"buuurt-registration-draft", about:"buuurt-registration-presentation",
-    progress:"buuurt-registration-progress:v1", media:"buuurt-media-draft-id"};
+    progress:"buuurt-registration-progress:v1", media:"buuurt-media-draft-id", introduction:"buuurt-merchant-introduction"};
   function read(key) {
     try { return JSON.parse(sessionStorage.getItem(key)) || {}; } catch { return {}; }
   }

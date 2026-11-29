@@ -1,12 +1,18 @@
 // Keep mockup images in this browser and identify the draft by its tab session.
 window.merchantMedia = (() => {
-  const demoRegistration = /com-ins-00[1-5]\.html$/.test(location.pathname) &&
-    new URLSearchParams(location.search).get("demo") === "1";
+  const params = new URLSearchParams(location.search);
+  const demoRegistration = (/com-ins-00[1-5]\.html$/.test(location.pathname) && params.get("demo")==="1") ||
+    (location.pathname.endsWith("/hab-fiche-001.html") && params.get("registration-preview")==="demo");
   const idKey = demoRegistration ? 'buuurt-media-demo-id' : 'buuurt-media-draft-id';
-  let id = sessionStorage.getItem(idKey);
-  if (!id) {
-    id = crypto.randomUUID();
-    sessionStorage.setItem(idKey, id);
+  let id;
+  function draftId() {
+    if (id) return id;
+    id = sessionStorage.getItem(idKey);
+    if (!id) {
+      id = crypto.randomUUID();
+      sessionStorage.setItem(idKey,id);
+    }
+    return id;
   }
   let connection;
   function database() {
@@ -19,10 +25,11 @@ window.merchantMedia = (() => {
     return connection;
   }
   async function access(kind, mode, operation) {
+    const key = draftId() + ':' + kind;
     const db = await database();
     return new Promise((resolve, reject) => {
       const transaction = db.transaction('images', mode);
-      const request = operation(transaction.objectStore('images'), id + ':' + kind);
+      const request = operation(transaction.objectStore('images'), key);
       transaction.oncomplete = () => resolve(request.result);
       transaction.onabort = () => reject(transaction.error);
     });
