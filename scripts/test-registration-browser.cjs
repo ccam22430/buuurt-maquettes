@@ -72,7 +72,7 @@ try {
  await step(3,50,"en");
  await active().locator("[data-continue]").tap();await step(3,50,"en");
  await active().locator('[data-email="privateEmail"]').fill("demo@example.test");
- await active().locator("[data-continue]").tap(); await step(4,75,"en");
+ await active().locator("[data-continue]").press("Enter"); await step(4,75,"en");
  await active().locator(".screen-language a[lang=fr]").tap();await step(4,75);
  await active().locator('a[href^="com-ins-001.html?edit=identity"]').tap();await step(1,75);
  await active().locator('[data-key="name"]').fill("Boutique finale");

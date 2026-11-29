@@ -1,0 +1,22 @@
+.merchant-phone { display: grid; align-items: start; grid-template-columns: minmax(0,45%) minmax(0,1fr); gap: 6px; }
+.merchant-phone input { min-width: 0; }
+.merchant-phone details { position: relative; min-width: 0; }
+.merchant-phone summary {
+  border: 1px solid #bbb; border-radius: 9px; min-height: 44px; padding: 9px 5px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer;
+}
+.merchant-country-options { max-height: 220px; overflow: auto; }
+.merchant-country-options button { width: 100%; }
+.merchant-country-options button, .merchant-email-panel button {
+  min-height: 44px; padding: 6px 9px; border: 1px solid #ddcdd6; border-radius: 8px;
+  background: white; color: #8d0032; font: 700 14px Nunito,sans-serif; overflow-wrap: anywhere; cursor: pointer;
+}
+.merchant-email-panel { display: grid; gap: 4px; margin: 5px 0; padding: 6px 10px; background: #fff3f7; border-radius: 8px; }
+.merchant-email-panel:empty, .merchant-email-panel[hidden] { display: none; }
+.merchant-email-panel p { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.merchant-email-receipt { display: grid; gap: 6px; padding: 8px; background: white; border-radius: 8px; }
+.merchant-email-panel label { display: grid; }
+.merchant-email-panel input { width: 100%; min-width: 0; font-size: 16px; }
+.merchant-contact-error { color: #a30136; }
+.merchant-phone > input { width: 100%; box-sizing: border-box; font-size: 16px; }
+.merchant-phone summary:focus-visible, .merchant-email-panel button:focus-visible { outline: 2px solid #a30136; }

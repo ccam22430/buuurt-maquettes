@@ -31,13 +31,11 @@ window.merchantRegistration = (() => {
   }
   function aboutChecks(state) {
     const days = Array.isArray(state.days) ? state.days : [];
-    const email = document.createElement("input");
-    email.type = "email";
-    email.value = state.privateEmail || "";
+    const email = String(state.privateEmail || "").trim();
     return {
       days: Array.from({length:7},(_,i)=>["open","closed"].includes(days[i]?.status)).every(Boolean),
-      phone: /^\+?\d{3,15}$/.test((state.phone || "").replace(/[\s().-]/g,"")),
-      emailRequired: Boolean(email.value.trim()), emailValid: !email.validity.typeMismatch,
+      phone: Boolean(merchantContact.phone(state.phone,state.phoneCountry)),
+      emailRequired: Boolean(email), emailValid: Boolean(merchantContact.email(email)),
       description: Boolean(state.desc) && state.desc.length <= 120,
       hours: !days.some(day=>day.status === "open" && (!day.slots?.length ||
         day.slots.some(([start,end])=>!start || !end || start >= end) ||
@@ -127,6 +125,11 @@ window.merchantRegistration = (() => {
       const bar = document.createElement("nav");
       bar.className = "registration-progress";
       header.after(bar);
+      if (!demo) {
+        const contactStatus=document.createElement("div");
+        bar.after(contactStatus);
+        merchantEmailPanel.mount(contactStatus,screen.lang);
+      }
       if (step === 5) {
         const back = document.createElement("a");
         back.className = "registration-confirm-back";
