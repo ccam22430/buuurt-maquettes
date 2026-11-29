@@ -49,18 +49,14 @@ const image=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
       await intro.locator('input[type="text"]').fill("Sanne");
       await intro.locator("textarea").fill("Je prépare les pains chaque matin.");
       await intro.locator('input[type="file"]').setInputFiles({name:"portrait.png",mimeType:"image/png",buffer:image});
-      for (let day=0;day<7;day++) {
-        await screen().locator(`.day-toggle[data-index="${day}"]`).tap();
-        const panel=screen().locator(`[data-day="${day}"]`);
-        await panel.locator('[data-field="status"]').selectOption(day<5?"open":"closed");
-        if (day<5) {
-          const fields=panel.locator("[data-slot-field]");
-          assert.equal(await fields.first().inputValue(),"");
-          await fields.first().fill("10:00");
-          await fields.last().fill("17:00");
-          await fields.last().blur();
-        }
-      }
+      const hours=screen().locator(".hours");
+      for (let day=0;day<5;day++) await hours.locator('[data-hour-action="toggle"]').nth(day).tap();
+      await hours.locator("select[data-hour-slot]").first().selectOption("10:00");
+      await hours.locator("select[data-hour-slot]").last().selectOption("17:00");
+      await hours.locator('[data-hour-action="save"]').tap();
+      for (let day=5;day<7;day++) await hours.locator('[data-hour-action="toggle"]').nth(day).tap();
+      await hours.locator('[data-hour-field="closed"]').check();
+      await hours.locator('[data-hour-action="save"]').tap();
       await page.reload();
       assert.equal(await screen().locator("[data-desc]").inputValue(),"Description enregistrée de la boulangerie.");
       assert.equal(await screen().locator("[data-phone]").inputValue(),"+31612345678");
@@ -68,11 +64,11 @@ const image=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
       await intro.locator("img").waitFor();
       await screen().locator("[data-continue]").press("Enter");
       await page.waitForURL(/com-ins-004/);
-      for(const value of [name,"Description enregistrée de la boulangerie.","+31612345678","10:00–17:00","Sanne"])
+      for(const value of [name,"Description enregistrée de la boulangerie.","+31612345678","10:00 – 17:00","Sanne"])
         assert((await screen().textContent()).includes(value),value);
       await screen().getByRole("link",{name:"Voir la fiche publique",exact:true}).tap();
       await page.waitForURL(/hab-fiche-001/);
-      for(const value of [name,"Description enregistrée de la boulangerie.","+31612345678","10:00–17:00","Sanne"])
+      for(const value of [name,"Description enregistrée de la boulangerie.","+31612345678","10:00 – 17:00","Sanne"])
         await page.locator(".fiche").getByText(value,{exact:false}).first().waitFor();
       assert(!(await page.locator(".fiche").textContent()).includes("private@example.test"));
       assert(!(await page.locator(".fiche").textContent()).includes("contact@example.test"));

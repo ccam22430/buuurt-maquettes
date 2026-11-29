@@ -50,12 +50,9 @@ try {
  await active().locator("[data-desc]").fill("Commerce de proximité de démonstration");
  await active().locator("[data-phone]").fill("+31 20 123 4567");
  await active().locator('[data-email="privateEmail"]').fill("demo@example.test");
- for(let i=0;i<7;i++){
-  const button=active().locator(".hours button[aria-controls]").nth(i);
-  await button.tap();
-  const id=await button.getAttribute("aria-controls");
-  await active().locator(`[id="${id}"] [data-field="status"]`).selectOption("closed");
- }
+ for (const day of await active().locator('[data-hour-action="toggle"]').all()) await day.tap();
+ await active().locator('[data-hour-field="closed"]').check();
+ await active().locator('[data-hour-action="save"]').tap();
  await active().locator("[data-continue]").tap(); await step(4,75);
  for(const kind of ["logo","cover"]) await active().locator(`img[data-media="${kind}"]`).waitFor();
  await shot(4);

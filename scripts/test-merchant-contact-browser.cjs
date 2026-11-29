@@ -68,10 +68,9 @@ const step=(n,lang="fr",q="")=>root+`com-ins-00${n}.html${q}#${lang}-MER-REG-00$
  await active().locator("[data-desc]").fill("Commerce de proximité");
  await active().locator('[data-email="privateEmail"]').fill("admin@contact.example.test");
  await active().locator('[data-email="publicEmail"]').fill("public@contact.example.test");
- for(let i=0;i<7;i++){
-  const b=active().locator(".hours button[aria-controls]").nth(i);
-  await b.tap(); await active().locator(`[id="${await b.getAttribute("aria-controls")}"] [data-field=status]`).selectOption("closed");
- }
+ for (const day of await active().locator('[data-hour-action="toggle"]').all()) await day.tap();
+ await active().locator('[data-hour-field="closed"]').check();
+ await active().locator('[data-hour-action="save"]').tap();
  await active().locator("[data-continue]").tap();await page.waitForURL(/com-ins-004/);
  assert(await active().locator("[data-public-contact]").isHidden());
  assert(!(await active().textContent()).includes("private+shop@"));
