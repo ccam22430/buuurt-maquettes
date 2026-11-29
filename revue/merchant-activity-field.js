@@ -79,7 +79,13 @@ window.createMerchantActivityField = (view,state,onChange) => {
     show();
   });
   input.addEventListener("focus",()=>{if (!catalog.valid(state)) show();});
-  host.addEventListener("focusout",event=>{if (!host.contains(event.relatedTarget)) close();});
+  host.addEventListener("focusout",event=>{
+    // Touch activation can blur the input without focusing the result button before click.
+    if (event.relatedTarget && !host.contains(event.relatedTarget)) close();
+  });
+  host.ownerDocument.addEventListener("pointerdown",event=>{
+    if (!host.contains(event.target)) close();
+  },true);
   host.addEventListener("keydown",event=>{
     if (event.key==="Escape") {close();custom.hidden=true;input.focus();close();}
     if (event.key==="ArrowDown" && event.target===input && !suggestions.hidden) {
