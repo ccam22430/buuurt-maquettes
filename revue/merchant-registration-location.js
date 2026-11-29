@@ -23,6 +23,7 @@ window.merchantLocation = (() => {
     const point=/^POINT\(([-\d.]+) ([-\d.]+)\)$/.exec(row.centroide_ll || "");
     if (!point || !row.gemeentecode || !row.gemeentenaam) return null;
     const coordinates=point.slice(1).map(Number);
+    if (!coordinates.every(Number.isFinite) || Math.abs(coordinates[0])>180 || Math.abs(coordinates[1])>90) return null;
     const geo={source,id:row.id,coordinates,municipality:{id:row.gemeentecode,name:row.gemeentenaam},
       district:row.wijkcode && {id:row.wijkcode,name:row.wijknaam},
       subdistrict:row.buurtcode && {id:row.buurtcode,name:row.buurtnaam}};
@@ -35,7 +36,12 @@ window.merchantLocation = (() => {
         })).catch(error=>{boundaries=undefined;throw error;});
         const [areas,wijken]=await boundaries;
         const match=features=>{
-          const inside=features.filter(feature=>geometryPosition(coordinates,feature.geometry)!=="outside");
+          const inside=[];
+          for (const feature of features) {
+            const position=geometryPosition(coordinates,feature.geometry);
+            if (position==="boundary") return undefined;
+            if (position==="inside") inside.push(feature);
+          }
           return inside.length===1 ? {id:inside[0].id,name:inside[0].properties.buurtnaam} : undefined;
         };
         geo.territory={area:match(areas),wijk:match(wijken)};

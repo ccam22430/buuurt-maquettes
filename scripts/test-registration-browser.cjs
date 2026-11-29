@@ -120,7 +120,7 @@ try {
  console.log("Functional registration and five screenshots passed");
  await ctx.close();
  const layout=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
- for(const width of [360,375,390,414,430,1280]){
+ for(const width of [360,375,390,414,430,768,1280]){
   await layout.setViewportSize({width,height:844});
   for(const lang of ["nl","en","fr"])for(let n=1;n<=5;n++){
    await layout.goto(route(n,lang,"?demo=1"));

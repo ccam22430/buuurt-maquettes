@@ -1,0 +1,388 @@
+{
+  "testedAt": "2026-11-29T22:41:24.162Z",
+  "catalog": {
+    "categories": [
+      "food-service",
+      "food",
+      "fashion",
+      "wellness",
+      "home",
+      "mobility",
+      "culture",
+      "sport",
+      "pets",
+      "services"
+    ],
+    "selections": [
+      [
+        "bakery",
+        "food"
+      ],
+      [
+        "hairdresser",
+        "wellness"
+      ],
+      [
+        "florist",
+        "home"
+      ],
+      [
+        "vintage",
+        "fashion"
+      ]
+    ],
+    "unknown": ""
+  },
+  "resolved": [
+    {
+      "label": "Amsterdam central reference",
+      "input": {
+        "street": "Jan Pieter Heijestraat",
+        "number": "91",
+        "postcode": "1053 GM",
+        "city": "Amsterdam",
+        "addition": ""
+      },
+      "result": {
+        "source": "pdok-bag-address",
+        "id": "adr-036b99a86c9fe191d3e0e0d2a69cfa31",
+        "coordinates": [
+          4.86340111,
+          52.36395892
+        ],
+        "municipality": {
+          "id": "0363",
+          "name": "Amsterdam"
+        },
+        "district": {
+          "id": "WK0363ES",
+          "name": "Van Lennepbuurt"
+        },
+        "subdistrict": {
+          "id": "BU0363ES02",
+          "name": "Borgerbuurt"
+        },
+        "territory": {
+          "area": {
+            "id": "03630950000026",
+            "name": "Oud-West, De Baarsjes"
+          },
+          "wijk": {
+            "id": "03630970000036",
+            "name": "Van Lennepbuurt"
+          }
+        }
+      }
+    },
+    {
+      "label": "Amsterdam address suffix",
+      "input": {
+        "street": "Jan Evertsenstraat",
+        "number": "55",
+        "postcode": "1057 BN",
+        "city": "Amsterdam",
+        "addition": "H"
+      },
+      "result": {
+        "source": "pdok-bag-address",
+        "id": "adr-a4594ef20814315ebc32041f7bc2d5d1",
+        "coordinates": [
+          4.8556261,
+          52.3707909
+        ],
+        "municipality": {
+          "id": "0363",
+          "name": "Amsterdam"
+        },
+        "district": {
+          "id": "WK0363EM",
+          "name": "Hoofdweg e.o."
+        },
+        "subdistrict": {
+          "id": "BU0363EM02",
+          "name": "Balboaplein e.o."
+        },
+        "territory": {
+          "area": {
+            "id": "03630950000026",
+            "name": "Oud-West, De Baarsjes"
+          },
+          "wijk": {
+            "id": "03630970000031",
+            "name": "Hoofdweg e.o."
+          }
+        }
+      }
+    },
+    {
+      "label": "Diemen peripheral municipality",
+      "input": {
+        "street": "Ouddiemerlaan",
+        "number": "104",
+        "postcode": "1111 HL",
+        "city": "Diemen",
+        "addition": ""
+      },
+      "result": {
+        "source": "pdok-bag-address",
+        "id": "adr-4cff3629a6c0aec0343ecf566ca19a9d",
+        "coordinates": [
+          4.96473058,
+          52.34205809
+        ],
+        "municipality": {
+          "id": "0384",
+          "name": "Diemen"
+        },
+        "district": {
+          "id": "WK038402",
+          "name": "Diemen Centrum"
+        },
+        "subdistrict": {
+          "id": "BU03840206",
+          "name": "Ruimzicht Oost"
+        }
+      }
+    },
+    {
+      "label": "Amstelveen peripheral municipality",
+      "input": {
+        "street": "Amsterdamseweg",
+        "number": "511",
+        "postcode": "1181 BS",
+        "city": "Amstelveen",
+        "addition": ""
+      },
+      "result": {
+        "source": "pdok-bag-address",
+        "id": "adr-00fd084eb8828331d4a5106fae8c5b86",
+        "coordinates": [
+          4.85711588,
+          52.32033349
+        ],
+        "municipality": {
+          "id": "0362",
+          "name": "Amstelveen"
+        },
+        "district": {
+          "id": "WK036201",
+          "name": "Randwijck"
+        },
+        "subdistrict": {
+          "id": "BU03620101",
+          "name": "Randwijck West"
+        }
+      }
+    },
+    {
+      "label": "Graft rural reference (ranked after 24A)",
+      "input": {
+        "street": "Raadhuisstraat",
+        "number": "24",
+        "postcode": "1484 EN",
+        "city": "Graft",
+        "addition": ""
+      },
+      "result": {
+        "source": "pdok-bag-address",
+        "id": "adr-8727635a5cee002a1fd6febeab2dae9a",
+        "coordinates": [
+          4.83183462,
+          52.56244524
+        ],
+        "municipality": {
+          "id": "0361",
+          "name": "Alkmaar"
+        },
+        "district": {
+          "id": "WK036110",
+          "name": "Graft-De Rijp"
+        },
+        "subdistrict": {
+          "id": "BU03611002",
+          "name": "Graft"
+        }
+      }
+    }
+  ],
+  "market": {
+    "source": "pdok-market-street",
+    "id": "weg-b8e0bdea536094b68fd5166ff24cd3a9",
+    "coordinates": [
+      4.89344405,
+      52.3555554
+    ],
+    "municipality": {
+      "id": "0363",
+      "name": "Amsterdam"
+    },
+    "territory": {
+      "area": {
+        "id": "03630950000034",
+        "name": "De Pijp, Rivierenbuurt"
+      },
+      "wijk": {
+        "id": "03630970000059",
+        "name": "Oude Pijp"
+      }
+    }
+  },
+  "unresolved": {
+    "impossible": null,
+    "incomplete": null,
+    "contradictory": null
+  },
+  "edge": {
+    "edge": {
+      "source": "test-boundary",
+      "coordinates": [
+        4.895655366751776,
+        52.386921298015004
+      ],
+      "municipality": {
+        "id": "0363",
+        "name": "Amsterdam"
+      },
+      "territory": {}
+    },
+    "malformed": null,
+    "outside": null
+  },
+  "checkedUi": [
+    "stale suggestions invalidated by edited address",
+    "new coordinates stored after selection",
+    "old binding cleared on edit",
+    "unavailable provider keeps an unattached draft"
+  ],
+  "sponsorCheck": {
+    "available": true,
+    "center": [
+      52.36395892,
+      4.86340111
+    ],
+    "ruralCenter": [
+      52.56244524,
+      4.83183462
+    ],
+    "urban": {
+      "local": 1000,
+      "standard": 3000
+    },
+    "rural": {
+      "local": 5000,
+      "standard": 10000
+    },
+    "bands": [
+      [
+        "home",
+        "home"
+      ],
+      [
+        "home",
+        "home"
+      ],
+      [
+        "direct",
+        "home"
+      ],
+      [
+        "direct",
+        "home"
+      ],
+      [
+        "other",
+        "home"
+      ],
+      [
+        "other",
+        "home"
+      ],
+      [
+        "other",
+        "direct"
+      ],
+      [
+        "other",
+        "other"
+      ]
+    ],
+    "distance": 0
+  },
+  "live": [
+    {
+      "q": "Jan Pieter Heijestraat 91 1053 GM Amsterdam",
+      "filter": "type:adres",
+      "status": 200
+    },
+    {
+      "q": "Jan Evertsenstraat 55 H 1057 BN Amsterdam",
+      "filter": "type:adres",
+      "status": 200
+    },
+    {
+      "q": "Ouddiemerlaan 104 1111 HL Diemen",
+      "filter": "type:adres",
+      "status": 200
+    },
+    {
+      "q": "Amsterdamseweg 511 1181 BS Amstelveen",
+      "filter": "type:adres",
+      "status": 200
+    },
+    {
+      "q": "Raadhuisstraat 24 1484 EN Graft",
+      "filter": "type:adres",
+      "status": 200
+    },
+    {
+      "q": "Albert Cuypstraat Amsterdam",
+      "filter": "type:weg",
+      "status": 200
+    },
+    {
+      "q": "Jan Pieter Heijestraat 9999 1053 GM Amsterdam",
+      "filter": "type:adres",
+      "status": 200
+    },
+    {
+      "q": "Jan Pieter Heijestraat 91 1053 GM Diemen",
+      "filter": "type:adres",
+      "status": 200
+    },
+    {
+      "q": "Jan Pieter Heijestraat 91 1053 GM Amsterdam",
+      "filter": "type:adres",
+      "status": 200
+    },
+    {
+      "q": "Jan Pieter Heijestraat Amsterdam",
+      "filter": "type:adres",
+      "status": 200
+    },
+    {
+      "q": "Jan Pieter Heijestraat 91 1053 GM Amsterdam",
+      "filter": "type:adres",
+      "status": 200
+    },
+    {
+      "q": "Jan Pieter Heijestraat 91 1053 GM Amsterdam",
+      "filter": "type:adres",
+      "status": 200
+    },
+    {
+      "q": "Jan Pieter Heijestraat Amsterdam",
+      "filter": "type:adres",
+      "status": 200
+    },
+    {
+      "q": "Ouddiemerlaan 91 1111 HL Diemen",
+      "filter": "type:adres",
+      "status": 200
+    },
+    {
+      "q": "Ouddiemerlaan Diemen",
+      "filter": "type:adres",
+      "status": 200
+    }
+  ]
+}
