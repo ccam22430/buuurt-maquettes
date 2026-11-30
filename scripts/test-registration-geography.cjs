@@ -49,6 +49,7 @@ const cases = [
       await route.fulfill({contentType:"application/json",body:stdout});
     });
     await page.goto(base+"com-ins-001.html#fr-MER-REG-001");
+    await page.locator(".screen:visible .merchant-discovery-manual").click();
     const search=await page.evaluate(()=>{
       const row={street:"Joris Ivensstraat",city:"Amsterdam"};
       return [
