@@ -87,8 +87,7 @@ try {
  assert.equal(await active().locator('[data-key="name"]').inputValue(),"");
  await page.goto(route(5));await step(1,0);
  await page.goto(route(4,"fr","?demo=1"));
- await active().locator('img[data-media="cover"][src="demo-hardware-cover.jpg"]').waitFor();
- assert(await active().locator(".demo-credits").isVisible());
+ await active().locator('img[data-media="cover"][src="data/merchant-visuals/home.jpg"]').waitFor();
  await active().locator('a[href*="com-ins-002.html?edit=media"]').tap();
  await page.waitForURL(/com-ins-002.*demo=1/);
  for (const kind of ["logo","cover"]) {
@@ -109,9 +108,8 @@ try {
  await active().locator('a[href*="com-ins-002.html?edit=media"]').tap();
  await active().locator('[data-media="cover"] .media-reset').tap();
  await active().locator(".reg > a.button").tap();
- await active().locator('img[data-media="cover"][src="demo-hardware-cover.jpg"]').waitFor();
+ await active().locator('img[data-media="cover"][src="data/merchant-visuals/home.jpg"]').waitFor();
  assert(await active().locator('img[data-media="logo"][src^="blob:"]').isVisible());
- assert(await active().locator(".demo-credits").isVisible());
  console.log("Demo uploads, preview edits, reload, language and independent reset passed");
  assert.deepEqual(errors,[]);
  console.log("Functional registration and five screenshots passed");
