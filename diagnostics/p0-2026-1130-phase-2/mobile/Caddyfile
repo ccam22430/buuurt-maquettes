@@ -1,0 +1,29 @@
+{
+	admin off
+	skip_install_trust
+	auto_https disable_redirects
+}
+
+https://{$BUUURT_MOBILE_IP}:8443 {
+	bind {$BUUURT_MOBILE_IP}
+	tls internal
+
+	@unapprovedDevice not remote_ip {$BUUURT_MOBILE_CLIENT}
+	@foreignSearch {
+		path /revue/internal-merchant-search
+		not header Origin https://{$BUUURT_MOBILE_IP}:8443
+	}
+
+	route {
+		respond @unapprovedDevice 403
+		basic_auth {
+			recette {$BUUURT_MOBILE_PASSWORD_HASH}
+		}
+		respond @foreignSearch 403
+		reverse_proxy 127.0.0.1:8013 {
+			header_up Host 127.0.0.1:8013
+			header_up Origin http://127.0.0.1:8013
+			header_up -Authorization
+		}
+	}
+}

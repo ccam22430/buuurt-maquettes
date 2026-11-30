@@ -31,6 +31,7 @@ const step=(n,lang="fr",q="")=>root+`com-ins-00${n}.html${q}#${lang}-MER-REG-00$
  await page.waitForURL(/com-ins-001/);
  await active().getByText("Un lien de confirmation a été généré pour la démo.").waitFor();
  await capture("01-pending-fr");
+ await active().locator(".merchant-discovery-manual").click();
  for(const [key,value] of Object.entries({name:"Boutique test",street:"Rue de démo",number:"1",postcode:"1000 AA",city:"Amsterdam"}))
    await active().locator(`[data-key="${key}"]`).fill(value);
  await active().locator("[data-activity-search]").fill("Boul");

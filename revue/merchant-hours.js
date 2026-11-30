@@ -28,6 +28,34 @@ window.merchantHours = (() => {
     }
     return conflicting;
   }
+  function fromOsmWeekly(value, emptyDay) {
+    if (typeof value !== "string" || !value.trim()) return null;
+    const weekdays = ["Mo","Tu","We","Th","Fr","Sa","Su"];
+    const days = Array.from({length:7}, emptyDay);
+    const selector = /^((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?(?:\s*,\s*(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?)*)\s+(.+)$/;
+    const timeRange = /^(\d{2}:\d{2})-(\d{2}:\d{2})$/;
+    for (const clause of value.trim().split(/\s*;\s*/)) {
+      const rule = selector.exec(clause);
+      if (!rule) return null;
+      const closed = /^(off|closed)$/.test(rule[2]);
+      const matches = closed ? [] : rule[2].split(/\s*,\s*/).map(slot => timeRange.exec(slot));
+      if (matches.some(match => !match)) return null;
+      const slots = matches.map(([,start,end]) => [start, end === "24:00" ? "00:00" : end]);
+      for (const range of rule[1].split(/\s*,\s*/)) {
+        const [start, end = start] = range.split("-");
+        const first = weekdays.indexOf(start);
+        const length = (weekdays.indexOf(end) - first + 7) % 7 + 1;
+        for (let offset = 0; offset < length; offset++) {
+          const day = days[(first + offset) % 7];
+          if (day.status) return null;
+          day.status = closed ? "closed" : "open";
+          if (!closed) day.slots = slots.map(slot => [...slot]);
+          if (dayIssue(day)) return null;
+        }
+      }
+    }
+    return conflicts(days).size ? null : days;
+  }
   function summary(day,lang) {
     const labels={
       fr:["À renseigner","Fermé","Une semaine sur deux","Chaque mois","Premier|Deuxième|Troisième|Quatrième|Dernier","lendemain"],
@@ -41,5 +69,5 @@ window.merchantHours = (() => {
     if (day.frequency==="monthly") text+=" · "+labels[3]+" · "+labels[4].split("|")[Number(day.ordinal||1)-1];
     return text;
   }
-  return {dayIssue,conflicts,summary};
+  return {dayIssue,conflicts,summary,fromOsmWeekly};
 })();

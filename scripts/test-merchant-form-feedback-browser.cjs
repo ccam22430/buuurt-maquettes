@@ -21,6 +21,7 @@ const dimensions=[360,375,390,414,430];
       await page.screenshot({path:join(captures,name+".png")});
     }
     await page.goto(route(1));
+    await page.locator(".screen:visible .merchant-discovery-manual").click();
     assert.equal(await errors().count(),0);
     const next=()=>screen().locator("[data-next]");
     assert(await next().isEnabled());

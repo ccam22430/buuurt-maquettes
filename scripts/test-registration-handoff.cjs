@@ -30,6 +30,7 @@ const image=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
       });
       const screen=()=>page.locator(".screen:visible");
       await page.goto(openStep(1,demo));
+      await screen().locator(".merchant-discovery-manual").click();
       const name=demo?"Boutique démo inscrite":"Boutique inscrite normalement";
       for(const [key,value] of Object.entries({name,street:"Jan Pieter Heijestraat",number:"89",postcode:"1053 GM",city:"Amsterdam"}))
         await screen().locator('[data-key="'+key+'"]').fill(value);
