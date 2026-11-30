@@ -50,12 +50,9 @@ try {
  await active().locator("[data-desc]").fill("Commerce de proximité de démonstration");
  await active().locator("[data-phone]").fill("+31 20 123 4567");
  await active().locator('[data-email="privateEmail"]').fill("demo@example.test");
- for(let i=0;i<7;i++){
-  const button=active().locator(".hours button[aria-controls]").nth(i);
-  await button.tap();
-  const id=await button.getAttribute("aria-controls");
-  await active().locator(`[id="${id}"] [data-field="status"]`).selectOption("closed");
- }
+ for (const day of await active().locator('[data-hour-action="toggle"]').all()) await day.tap();
+ await active().locator('[data-hour-field="closed"]').check();
+ await active().locator('[data-hour-action="save"]').tap();
  await active().locator("[data-continue]").tap(); await step(4,75);
  for(const kind of ["logo","cover"]) await active().locator(`img[data-media="${kind}"]`).waitFor();
  await shot(4);
@@ -90,8 +87,7 @@ try {
  assert.equal(await active().locator('[data-key="name"]').inputValue(),"");
  await page.goto(route(5));await step(1,0);
  await page.goto(route(4,"fr","?demo=1"));
- await active().locator('img[data-media="cover"][src="demo-hardware-cover.jpg"]').waitFor();
- assert(await active().locator(".demo-credits").isVisible());
+ await active().locator('img[data-media="cover"][src="data/merchant-visuals/home.jpg"]').waitFor();
  await active().locator('a[href*="com-ins-002.html?edit=media"]').tap();
  await page.waitForURL(/com-ins-002.*demo=1/);
  for (const kind of ["logo","cover"]) {
@@ -112,15 +108,14 @@ try {
  await active().locator('a[href*="com-ins-002.html?edit=media"]').tap();
  await active().locator('[data-media="cover"] .media-reset').tap();
  await active().locator(".reg > a.button").tap();
- await active().locator('img[data-media="cover"][src="demo-hardware-cover.jpg"]').waitFor();
+ await active().locator('img[data-media="cover"][src="data/merchant-visuals/home.jpg"]').waitFor();
  assert(await active().locator('img[data-media="logo"][src^="blob:"]').isVisible());
- assert(await active().locator(".demo-credits").isVisible());
  console.log("Demo uploads, preview edits, reload, language and independent reset passed");
  assert.deepEqual(errors,[]);
  console.log("Functional registration and five screenshots passed");
  await ctx.close();
  const layout=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
- for(const width of [360,375,390,414,430,1280]){
+ for(const width of [360,375,390,414,430,768,1280]){
   await layout.setViewportSize({width,height:844});
   for(const lang of ["nl","en","fr"])for(let n=1;n<=5;n++){
    await layout.goto(route(n,lang,"?demo=1"));
@@ -130,6 +125,8 @@ try {
     const frame=el.closest(".phone");
     const back=el.closest(".screen").querySelectorAll('.buuurt-ins-back,.reg-back,.registration-confirm-back,[aria-label="Retour"],[aria-label="Terug"],[aria-label="Back"]');
     if(new Set(back).size!==1) return false;
+    const content=el.closest(".screen").querySelector(".reg");
+    if (content.firstElementChild!==back[0] || !back[0].textContent.trim()) return false;
     return el.previousElementSibling.matches(".head")&&el.scrollWidth<=el.clientWidth&&el.clientHeight<100&&
       frame.scrollWidth<=frame.clientWidth&&document.documentElement.scrollWidth<=innerWidth&&
       [...el.querySelectorAll("li")].every(i=>i.getBoundingClientRect().height>=44);

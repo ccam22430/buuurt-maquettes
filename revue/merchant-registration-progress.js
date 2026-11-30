@@ -6,7 +6,8 @@ window.merchantRegistration = (() => {
   const demo = url.searchParams.get("demo") === "1";
   const language = () => /^(nl|en|fr)-MER-REG-00[1-5]$/.exec(location.hash.slice(1))?.[1] || "nl";
   const keys = {basic:"buuurt-registration-draft", about:"buuurt-registration-presentation",
-    progress:"buuurt-registration-progress:v1", media:"buuurt-media-draft-id", introduction:"buuurt-merchant-introduction"};
+    progress:"buuurt-registration-progress:v1", media:"buuurt-media-draft-id", introduction:"buuurt-merchant-introduction", confirmed:"buuurt-confirmed-profile"};
+  const draftKey = kind => keys[kind] + (demo ? "-demo" : "");
   function read(key) {
     try { return JSON.parse(sessionStorage.getItem(key)) || {}; } catch { return {}; }
   }
@@ -39,13 +40,7 @@ window.merchantRegistration = (() => {
     return Object.keys(issues).filter(key=>issues[key]);
   }
   function basicValid(state, point) { return basicIssues(state,point).length===0; }
-  function dayIssue(day) {
-    if (!["open","closed"].includes(day?.status)) return "day";
-    if (day.status==="open" && (!day.slots?.length ||
-        day.slots.some(([start,end])=>!start || !end || start>=end) ||
-        (day.frequency==="fortnightly" && !day.first))) return "hours";
-    return "";
-  }
+  const {dayIssue} = merchantHours;
   function aboutChecks(state) {
     const days = Array.isArray(state.days) ? state.days : [];
     const email = String(state.privateEmail || "").trim();
@@ -54,7 +49,7 @@ window.merchantRegistration = (() => {
       phone: Boolean(merchantContact.phone(state.phone,state.phoneCountry)),
       emailRequired: Boolean(email), emailValid: Boolean(merchantContact.email(email)),
       description: Boolean(state.desc?.trim()) && state.desc.length <= 120,
-      hours: !days.some(day=>dayIssue(day)==="hours")
+      hours: !days.some(day=>dayIssue(day)==="hours") && merchantHours.conflicts(days).size===0
     };
   }
   function progress() {
@@ -145,13 +140,15 @@ window.merchantRegistration = (() => {
         bar.after(contactStatus);
         merchantEmailPanel.mount(contactStatus,screen.lang);
       }
-      if (step === 5) {
-        const back = document.createElement("a");
-        back.className = "registration-confirm-back";
-        back.href = route(4,screen.lang);
-        back.textContent = "← " + {fr:"Retour",nl:"Terug",en:"Back"}[screen.lang];
-        screen.querySelector(".reg").prepend(back);
-      }
+      const form = screen.querySelector(".reg");
+      const back = form.querySelector(".buuurt-ins-back,.reg-back,h2 > a[aria-label]") || document.createElement("a");
+      back.className = "registration-confirm-back";
+      if (step === 5) back.href = url.searchParams.get("dashboard")==="1"
+        ? route(5,screen.lang) : route(4,screen.lang);
+      const backLabel = {fr:"Retour",nl:"Terug",en:"Back"}[screen.lang];
+      back.setAttribute("aria-label",backLabel);
+      back.textContent = "← " + backLabel;
+      form.prepend(back);
       for (const link of screen.querySelectorAll('a[href^="com-ins-00"]')) {
         const destination = new URL(link.href);
         if (demo) {
@@ -165,16 +162,20 @@ window.merchantRegistration = (() => {
       const screen = link?.closest(".screen");
       if (!screen || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const target = Number(new URL(link.href).pathname.match(/com-ins-00([1-5])\.html$/)?.[1]);
-      if (step === 4 && target === 5) {
-        if (!mark(4)) event.preventDefault();
-      }
-      if (step !== 2 || !target) return;
+      const confirm = step === 4 && target === 5;
+      if (!confirm && (step !== 2 || !target)) return;
       event.preventDefault();
       if (link.dataset.saving) return;
       link.dataset.saving = "1";
       try {
-        await window.merchantMedia.settled();
-        if (!link.matches(".reg > a.button") || mark(2)) location.assign(link.href);
+        await window.merchantMedia.settled().catch(()=>{});
+        const next = confirm || link.matches(".reg > a.button");
+        if (next && !(await merchantProfileVisuals.validate(merchantProfileVisuals.basic(demo)))) throw Error("visuals");
+        if (confirm) {
+          if (!mark(4)) return;
+          if (window.merchantConfirmedProfile) merchantConfirmedProfile.confirm(window.merchantRegistration);
+        } else if (next && !mark(2)) return;
+        location.assign(link.href);
       } catch {
         let message = screen.querySelector(".registration-media-error");
         if (!message) {
@@ -196,5 +197,5 @@ window.merchantRegistration = (() => {
   });
   window.addEventListener("hashchange",()=>{document.documentElement.lang=language();});
   document.documentElement.lang=language();
-  return {basicIssues,basicValid,dayIssue,aboutChecks,changed,mark,demo};
+  return {basicIssues,basicValid,dayIssue,aboutChecks,changed,mark,demo,draftKey};
 })();
