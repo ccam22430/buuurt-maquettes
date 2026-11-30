@@ -72,3 +72,15 @@ The instance again reported SSH only. No HTTP preview URL or forwarding tool was
 The [workstation procedure](mobile/README.md) supplies a free LAN-only alternative against the existing loopback Node service. Caddy terminated TLS and passed authentication and origin checks in the Cloud loopback test. Physical mobile verification requires an authorized BUUURT workstation and the phone on its trusted LAN. No workstation, phone, or verified external URL was accessible from this task. No service was exposed publicly.
 
 Independent provider recheck: Overpass POST bounded to three Amsterdam bakeries and GET status both passed CONNECT (200), then returned HTTP 502 with a capacity message. PDOK answered HTTP 200. No JSON OSM payload and no 30-store campaign started. Network access and mobile access remain separate gates.
+
+## Google Business discovery track
+
+The original approved COM-INS-001 used official merchant sites, Google Business and official Facebook as sources. The later Overpass authorization applied to internal Amsterdam testing. It did not replace the approved product discovery direction.
+
+A manual source check found Fort Negen's Google Maps result and official site, the official Vishandel Mop page, and third-party listings for Dolores del Dia without establishing an approved enrichment source for the latter. This was discovery research, not an in-app connector or permission to import the results. For any future connection, preserve candidate confirmation and attribute each imported value to its authorized source.
+
+Google Business Profile's GoogleLocations is limited by Google to checking claim status for merchants with an existing business relationship in order to create or claim the listing. This does not fit BUUURT's no-claim flow. Places Text Search is the relevant product for public place discovery, but the Cloud instance has no configured key, `places.googleapis.com` is absent from effective egress, and a direct test returned CONNECT 403. Requested fields determine billing. Google content storage restrictions require a separate check before any durable prefill from Places. IDs-only access alone cannot supply the fields to review. No service activation, key creation, billing, scraping or code changes.
+
+Next integration step when an approved search interface is available: use it to return public candidates inside the existing name-first UI, then obtain preview and draft values from sources with verified reuse rights, such as approved merchant-origin data and PDOK address validation. Keep data origin per field and never substitute a Google result into the permanent draft without a supported reuse basis.
+
+Sources: [Google Business Profile API policies](https://developers.google.com/my-business/content/policies), [Places Text Search](https://developers.google.com/maps/documentation/places/web-service/text-search), [Places policies](https://developers.google.com/maps/documentation/places/web-service/policies).
