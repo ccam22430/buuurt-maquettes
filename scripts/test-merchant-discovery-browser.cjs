@@ -101,6 +101,27 @@ const viewports = [{width:320,height:568}, {width:390,height:844}, {width:430,he
             merchantRegistration.draftKey("basic"))).discovery);
           assert.equal(provenance.source, "fixture");
           assert.deepEqual(provenance.corrections, ["number"]);
+          if (viewport.width === 1440) {
+            await active.locator("[data-next]").click();
+            await page.waitForURL("**/com-ins-002.html*");
+            await active.locator(".reg > a.button").click();
+            await page.waitForURL("**/com-ins-003.html*");
+            await active.locator("[data-desc]").fill("Café de démonstration.");
+            await active.locator("[data-phone]").fill("06 12345678");
+            await active.locator('[data-email="privateEmail"]').fill("demo@example.test");
+            for (const day of await active.locator('[data-hour-action="toggle"]').all()) await day.click();
+            await active.locator('[data-hour-field="closed"]').check();
+            await active.locator('[data-hour-action="save"]').click();
+            await active.locator("[data-continue]").click();
+            await page.waitForURL("**/com-ins-004.html*");
+            assert.match(await active.textContent(), /Café Juliette/);
+            for (const kind of ["logo", "cover"]) {
+              await active.locator(`img[data-media="${kind}"]`).evaluate(image => image.decode());
+            }
+            await active.locator('a[href^="com-ins-005"]').click();
+            await page.waitForURL("**/com-ins-005.html*");
+            assert.equal(await active.locator(".registration-progress strong").textContent(), "100 %");
+          }
         }
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
