@@ -76,7 +76,7 @@ window.mountMerchantDiscovery = ({views, state, saved, refresh, activityFields, 
         id:shop.id, retrievedAt:retrievedAt || new Date().toISOString(), status:"confirmed", fields
       };
       if (internal) saved.discovery.sourceDetails = {
-        location:shop.location, phone:shop.phone, website:shop.website, hours:shop.hours
+        location:shop.location, phone:shop.phone, website:shop.website, email:shop.email, hours:shop.hours
       };
       updateGeography();
     }

@@ -20,7 +20,7 @@ test("builds a bounded literal search and maps only supplied OSM fields", async 
     return Response.json({elements:[
       {type:"node", id:1, lat:52.3, lon:4.9, tags:{name:"Café (test).", amenity:"cafe",
         "addr:street":"Teststraat", "contact:website":"https://merchant.example",
-        "contact:phone":"+31 20 1234567", opening_hours:"Mo-Fr 09:00-17:00"}},
+        "contact:phone":"+31 20 1234567", "contact:email":"shop@example.test", opening_hours:"Mo-Fr 09:00-17:00"}},
       {type:"node", id:2, tags:{name:"Café (test).", shop:"vacant"}}
     ]});
   };
@@ -33,6 +33,7 @@ test("builds a bounded literal search and maps only supplied OSM fields", async 
   assert.equal(shop.postcode, undefined);
   assert.equal(shop.phone, "+31 20 1234567");
   assert.equal(shop.website, "https://merchant.example/");
+  assert.equal(shop.email, "shop@example.test");
   assert.equal(shop.hours, "Mo-Fr 09:00-17:00");
 });
 

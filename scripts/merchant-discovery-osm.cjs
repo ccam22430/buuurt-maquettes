@@ -38,7 +38,7 @@ function merchantFromElement(element) {
   return {
     id: `${element.type}/${element.id}`, name: tags.name, street: tags["addr:street"],
     number: tags["addr:housenumber"], postcode: tags["addr:postcode"], city: tags["addr:city"],
-    activity, location, phone, website, hours: tags.opening_hours
+    activity, location, phone, website, email: tags["contact:email"] || tags.email, hours: tags.opening_hours
   };
 }
 
