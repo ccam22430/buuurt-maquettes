@@ -64,3 +64,11 @@ Aucun contact commerçant, compte réel, revendication, publication de fiche, fr
 - Recette démarrée sur `127.0.0.1:8013`. Entrée HTTP 200, recherche soumise par une origine étrangère HTTP 403, POST sur la page finale HTTP 405. Trois tests Node et parcours Chromium interne COM-INS-003 à 390×844 avec fournisseur explicitement simulé : PASS. La vérification locale ne démontre ni le préremplissage réel, ni l’accès HTTPS authentifié depuis un smartphone.
 - Seul le portail SSH est configuré. Ajouter un aperçu HTTP authentifié sur le port 8013 via la configuration Cloud, vérifier le contrat d’origine et la protection du lien, puis tester sur smartphone. Le serveur reste sur boucle locale.
 - Clôture GATEKEEPER consultative : **BLOQUÉ**. Les preuves de données réelles, la revue UXI du parcours connecté et l’accès privé mobile sont manquants. Aucun avis indépendant sur ce candidat attesté. Reprendre avec un seul POST limité après rétablissement du fournisseur, puis mesurer les 30 références déjà conservées dans le journal officiel. Aucun contact commerçant, compte réel, frais, publication ou déploiement.
+
+## Private mobile access without a Cloud portal
+
+The instance again reported SSH only. No HTTP preview URL or forwarding tool was offered, and the startup snapshot showed no VPN configured. SSH forwarding documented for this environment is desktop-local. The Cloud runtime's change tool cannot add preview ports. There is no verified buried setting or existing hosted mobile route to request from the CIO.
+
+The [workstation procedure](mobile/README.md) supplies a free LAN-only alternative against the existing loopback Node service. Caddy terminated TLS and passed authentication and origin checks in the Cloud loopback test. Physical mobile verification requires an authorized BUUURT workstation and the phone on its trusted LAN. No workstation, phone, or verified external URL was accessible from this task. No service was exposed publicly.
+
+Independent provider recheck: Overpass POST bounded to three Amsterdam bakeries and GET status both passed CONNECT (200), then returned HTTP 502 with a capacity message. PDOK answered HTTP 200. No JSON OSM payload and no 30-store campaign started. Network access and mobile access remain separate gates.
