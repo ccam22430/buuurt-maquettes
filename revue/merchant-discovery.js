@@ -6,6 +6,12 @@ window.mountMerchantDiscovery = ({views, state, saved, refresh, activityFields, 
     en: ["Find your shop", "Shop name", "Search", "Enter details manually", "Demo with fictional shops. Try Café Juliette or Bakkerij De Korenaar.", "Searching for your shop…", "No results. Try another name or enter your details manually.", "Search is temporarily unavailable. Try again or enter your details manually.", "Which shop is yours? Filter by city or street if needed.", "City or street", "Confirm", "Review the suggested details"],
     fr: ["Trouvez votre commerce", "Nom du commerce", "Rechercher", "Saisir les informations manuellement", "Démonstration avec des commerces fictifs. Essayez Café Juliette ou Bakkerij De Korenaar.", "Nous recherchons votre commerce…", "Aucun résultat. Essayez un autre nom ou saisissez les informations manuellement.", "La recherche est temporairement indisponible. Réessayez ou saisissez les informations manuellement.", "Quel est votre commerce ? Filtrez par ville ou rue si besoin.", "Ville ou rue", "Confirmer", "Vérifiez les informations proposées"]
   };
+  const internal = window.buuurtInternalDiscovery === true;
+  const internalCopy = {
+    nl: ["Interne test · Amsterdamse winkels via OpenStreetMap", "Sommige resultaten ontbreken. Verfijn de winkelnaam."],
+    en: ["Internal test · Amsterdam businesses via OpenStreetMap", "Some matches are omitted. Refine the business name."],
+    fr: ["Recette interne · Commerces amstellodamois via OpenStreetMap", "Certains résultats sont masqués. Précisez le nom du commerce."]
+  };
   const normalize = value => merchantActivities.normalize(value).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   function closeMatch(query, name) {
     if (name.includes(query)) return true;
@@ -17,10 +23,18 @@ window.mountMerchantDiscovery = ({views, state, saved, refresh, activityFields, 
     );
   }
   async function find(query, signal) {
+    if (internal) {
+      const response = await fetch("internal-merchant-search", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({name:query}), signal
+      });
+      if (!response.ok) throw new Error("Internal merchant search unavailable");
+      return response.json();
+    }
     const response = await fetch("data/merchant-discovery-demo.json", {signal});
     if (!response.ok) throw new Error("Merchant demo data unavailable");
     const fixtures = await response.json();
-    return fixtures.filter(shop => closeMatch(normalize(query), normalize(shop.name)));
+    return {shops:fixtures.filter(shop => closeMatch(normalize(query), normalize(shop.name)))};
   }
 
   if (new URLSearchParams(location.search).has("edit") || saved.discoveryStarted || state.name || state.market || state.street || state.activityQuery || state.activityId) return;
@@ -28,6 +42,8 @@ window.mountMerchantDiscovery = ({views, state, saved, refresh, activityFields, 
   let detail = "";
   let results = [];
   let phase = "";
+  let limited = false;
+  let retrievedAt;
   let request = 0;
   let pending;
   const controls = [];
@@ -55,7 +71,13 @@ window.mountMerchantDiscovery = ({views, state, saved, refresh, activityFields, 
         merchantActivities.apply(state, activity);
         fields.activityId = activity.id;
       }
-      saved.discovery = {source:"fixture", id:shop.id, retrievedAt:new Date().toISOString(), status:"confirmed", fields};
+      saved.discovery = {
+        source:internal ? "openstreetmap" : "fixture",
+        id:shop.id, retrievedAt:retrievedAt || new Date().toISOString(), status:"confirmed", fields
+      };
+      if (internal) saved.discovery.sourceDetails = {
+        location:shop.location, phone:shop.phone, website:shop.website, hours:shop.hours
+      };
       updateGeography();
     }
     for (const {form, editor, heading, words} of controls) {
@@ -70,7 +92,7 @@ window.mountMerchantDiscovery = ({views, state, saved, refresh, activityFields, 
   }
 
   function render() {
-    for (const {words, input, filter, status, list, submit} of controls) {
+    for (const {words, input, filter, status, list, submit, attribution, lang} of controls) {
       if (input.value !== query) input.value = query;
       if (filter.value !== detail) filter.value = detail;
       filter.parentElement.hidden = results.length < 2;
@@ -78,6 +100,8 @@ window.mountMerchantDiscovery = ({views, state, saved, refresh, activityFields, 
         loading:words[5], empty:words[6], failed:words[7],
         results:results.length > 1 ? words[8] : words[10]
       })[phase] || "";
+      if (limited) status.textContent = internalCopy[lang][1];
+      if (attribution) attribution.hidden = phase !== "results";
       submit.disabled = phase === "loading";
       list.replaceChildren();
       const matching = results.filter(shop => normalize([shop.city, shop.street].filter(Boolean).join(" ")).includes(normalize(detail)));
@@ -105,11 +129,17 @@ window.mountMerchantDiscovery = ({views, state, saved, refresh, activityFields, 
     form.dataset.discovery = "";
     heading.insertAdjacentElement("afterend", form);
     node("h2", form, words[0]);
-    node("p", form, words[4]);
+    node("p", form, internal ? internalCopy[view.lang][0] : words[4]);
+    const attribution = internal ? node("a", form, "© OpenStreetMap contributors · ODbL") : null;
+    if (attribution) {
+      attribution.href = "https://www.openstreetmap.org/copyright";
+      attribution.target = "_blank";
+      attribution.rel = "noopener noreferrer";
+    }
     const input = node("input", node("label", form, words[1]));
     input.required = true;
-    input.minLength = 2;
-    input.maxLength = 120;
+    input.minLength = internal ? 3 : 2;
+    input.maxLength = internal ? 100 : 120;
     input.autocomplete = "off";
     const submit = node("button", form, words[2]);
     submit.className = "button";
@@ -123,7 +153,7 @@ window.mountMerchantDiscovery = ({views, state, saved, refresh, activityFields, 
     filter.autocomplete = "off";
     const list = node("div", form);
     list.className = "category-matches";
-    controls.push({form, editor, heading, words, input, filter, status, list, submit});
+    controls.push({form, editor, heading, words, input, filter, status, list, submit, attribution, lang:view.lang});
     input.oninput = () => {
       query = input.value;
       request++;
@@ -131,6 +161,7 @@ window.mountMerchantDiscovery = ({views, state, saved, refresh, activityFields, 
       phase = "";
       detail = "";
       results = [];
+      limited = false;
       render();
     };
     filter.oninput = () => {
@@ -139,9 +170,10 @@ window.mountMerchantDiscovery = ({views, state, saved, refresh, activityFields, 
     };
     form.onsubmit = async event => {
       event.preventDefault();
-      if (normalize(query).length < 2 || phase === "loading") return;
+      if (normalize(query).length < (internal ? 3 : 2) || phase === "loading") return;
       const current = ++request;
       phase = "loading";
+      limited = false;
       results = [];
       detail = "";
       render();
@@ -151,7 +183,9 @@ window.mountMerchantDiscovery = ({views, state, saved, refresh, activityFields, 
       try {
         const found = await find(query, controller.signal);
         if (current !== request) return;
-        results = found;
+        results = found.shops;
+        limited = Boolean(found.limited);
+        retrievedAt = found.retrievedAt;
         phase = results.length ? "results" : "empty";
       } catch {
         if (current !== request) return;
