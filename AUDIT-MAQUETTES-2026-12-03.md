@@ -27,3 +27,13 @@ Sommaire `revue/index.html` relu : 20 destinations HTML distinctes. Les cinq pre
 | com-ins-001.html | 15f0f5244e9837c10369d07244a1b8d1054e6267 | idem |
 
 Contrôle de présence HTML uniquement ; existence, empreintes et comportement des dépendances non encore vérifiés. Prochain lot : creer-offre-preview.html, com-pub-003.html, com-pub-002.html, com-pub-apercu-001.html, com-pub-spon-003.html. Aucun archivage ni qualification VERITAS.
+
+## Contrôle statique recette — lot 2 (3 décembre 2026)
+Cinq destinations supplémentaires accessibles (10/20 contrôlées en présence HTML). Blob SHA :
+- creer-offre-preview.html : 51c97f4640faf288140e419f6a994edaef5821fb
+- com-pub-003.html : e48131a95a81003cad2414c7db78d21b89c0229f
+- com-pub-002.html : 669a61d21dd686615745e7ba96adce7612dd7b03
+- com-pub-apercu-001.html : af2659733197ce725bb7828f4582e4a46b56d223
+- com-pub-spon-003.html : 90a00521a62f6df58228e5a47fc31a85d877a85d
+Les quatre premières déclarent buuurt-theme.css/js et buuurt-shared-header.js ; offre, médias et aperçu déclarent aussi buuurt-mobile-review.css?v=1 ; com-pub-002 et 003 déclarent buuurt-review-tools.js.
+SPON-003 déclare Leaflet 1.9.4 (CDN), polygon-clipping 0.15.7 (vendor), buuurt-radius.js?v=1, buuurt-extension-store.js?v=radius-1, buuurt-extension-copy.js?v=commercial-v1, buuurt-map-labels.js?v=orange-compact-marker-1, com-pub-spon-bike-view.js?v=symmetric-marker-hit-2, com-pub-spon-bike.js?v=select-all-yellow-1, com-pub-spon-geography.js?v=bike-1, com-pub-spon-draft.js, com-pub-spon-copy.js?v=typography, com-pub-spon-bike-model.js?v=portions-1, buuurt-shared-header.js?v=extension-1 ; CSS theme, map, territory, levels, bike, extension et mobile-review. Présence des références seulement, pas de preuve du rendu circulaire ni de résolution du défaut de clic. Les dépendances restent à ouvrir et comparer. Prochain cycle : extraire du sommaire les dix destinations restantes, contrôler par lots de cinq puis vérifier dépendances et navigation. Aucun archivage ni qualification indépendante.
