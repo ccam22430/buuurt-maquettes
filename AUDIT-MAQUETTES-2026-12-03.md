@@ -80,3 +80,32 @@ Lecture directe des branches par défaut :
 | index.html | 2c51436684d863ffa64bb6a7cbf1d6ebf59be384 | 029c2a9430b1bf83179b603d5d66eafd288df540 |
 | com-pub-spon-003.html | 404 à ce chemin | 90a00521a62f6df58228e5a47fc31a85d877a85d |
 Le header recette ajoute le calcul des notifications non lues, les écouteurs storage et buuurt-notifications-change, une liste de liens dans la modale et markRead au clic. HTML identique ne signifie donc pas comportement identique. Conserver les deux versions : [maquettes](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/buuurt-shared-header.js), [recette](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/buuurt-shared-header.js). Sommaires : 18 contre 20 destinations ; inscription 002–005 seulement référencées dans maquettes, six destinations sponsorisation/admin seulement dans recette (SPON-001/002/003, commercial, requests, ADM-GEO-003). Absence du chemin SPON-003 dans maquettes confirmée, sans conclure à l'absence de toute autre version ailleurs. [Carte recette](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-pub-spon-003.html). Aucun changement applicatif. Tests navigateur, inventaire exhaustif des archives, navigation et VERITAS restent ouverts. Les constats d'arbres Git du cycle précédent ne sont pas revérifiés dans ce cycle.
+
+## Inventaire des pages hors sommaire — 4 décembre 2026
+
+### buuurt-maquettes
+Arbre d8f953e102102203d97b21b759d95ee71256618e, 382 entrées, troncature false. 25 pages HTML directement sous revue/ hors index. Aucun chemin contenant archive, obsolete ou legacy (recherche nominale, pas preuve d'absence d'archives historiques). Pages sans mention littérale dans index :
+- [revue/com-001.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-001.html) — blob 38421017d378e633405fe7d6a572c1a877add36a
+- [revue/com-pub-001.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-pub-001.html) — blob 6af0f037f39c8dff7381eadd8c6c41f43424df95
+- [revue/com-pub-spon-001.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-pub-spon-001.html) — blob fc572680b9537fc50271e17d3031fe938822fd9d
+- [revue/creer-decouverte-preview.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/creer-decouverte-preview.html) — blob eda85603af685cc95a7e10cf623b5278d4c1ae41
+- [revue/creer-evenement-preview.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/creer-evenement-preview.html) — blob 6cec92e5a5499eb5c3cb32d514ee0247983a595f
+- [revue/creer-nouveaute-preview.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/creer-nouveaute-preview.html) — blob e742023b8edb116f9c6acbb3c12846ec555a468a
+- [revue/hab-vit-001-v3.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/hab-vit-001-v3.html) — blob eaa621942885d23457aa126d18f523273a3d4425
+
+### buuurt-recette
+Arbre b4fe46626f77a97c7bac6df786f5722c0977150a, 2172 entrées, troncature false. 32 pages HTML directement sous revue/ hors index. Aucun chemin contenant archive, obsolete ou legacy (recherche nominale, pas preuve d'absence d'archives historiques). Pages sans mention littérale dans index :
+- [revue/com-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-001.html) — blob 38421017d378e633405fe7d6a572c1a877add36a
+- [revue/com-ins-002.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-ins-002.html) — blob b893e7b21012a441e98b99ef98b706a06e0f13ea
+- [revue/com-ins-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-ins-003.html) — blob 48521edfff9d1b61ddf3cad3c75c2b875e491944
+- [revue/com-ins-004.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-ins-004.html) — blob 4879ba729032bb5ebd59cfce97026e9e89658484
+- [revue/com-ins-005.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-ins-005.html) — blob de0088664fc7de697928ceec3b2497fd62904556
+- [revue/com-pub-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-pub-001.html) — blob 6af0f037f39c8dff7381eadd8c6c41f43424df95
+- [revue/com-pub-spon-extension.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-pub-spon-extension.html) — blob 1088c3dbec4026a5b51bb705b587f2e749b3d775
+- [revue/com-pub-spon-package.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-pub-spon-package.html) — blob f0745fa2f3765db2c8574fe5a603227544cb06eb
+- [revue/creer-decouverte-preview.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/creer-decouverte-preview.html) — blob eda85603af685cc95a7e10cf623b5278d4c1ae41
+- [revue/creer-evenement-preview.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/creer-evenement-preview.html) — blob 6cec92e5a5499eb5c3cb32d514ee0247983a595f
+- [revue/creer-nouveaute-preview.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/creer-nouveaute-preview.html) — blob e742023b8edb116f9c6acbb3c12846ec555a468a
+- [revue/hab-vit-001-v3.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/hab-vit-001-v3.html) — blob eaa621942885d23457aa126d18f523273a3d4425
+
+Ces pages ne sont pas automatiquement obsolètes : conserver toutes les versions. Aucun déplacement sans preuve de remplacement validé. La recherche littérale ne constitue pas un test de navigation. Tests fonctionnels et VERITAS ouverts.
