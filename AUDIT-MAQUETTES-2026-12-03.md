@@ -109,3 +109,139 @@ Arbre b4fe46626f77a97c7bac6df786f5722c0977150a, 2172 entrées, troncature false.
 - [revue/hab-vit-001-v3.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/hab-vit-001-v3.html) — blob eaa621942885d23457aa126d18f523273a3d4425
 
 Ces pages ne sont pas automatiquement obsolètes : conserver toutes les versions. Aucun déplacement sans preuve de remplacement validé. La recherche littérale ne constitue pas un test de navigation. Tests fonctionnels et VERITAS ouverts.
+
+
+## Inventaire HTML tous répertoires — 4 décembre 2026
+Arbres Git récursifs non tronqués, mêmes SHA que le cycle précédent. Inventaire par chemin et empreinte, y compris les copies de recette hors revue/. Ces copies ne sont pas assimilées à des archives validées. Les liens HEAD sont mobiles ; les empreintes fixent les versions observées.
+
+### buuurt-maquettes — 27 HTML, arbre d8f953e102102203d97b21b759d95ee71256618e
+- [BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html) — 589d2d58aaae601d10e964af2701fbcb777839a8
+- [revue/com-001.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-001.html) — 38421017d378e633405fe7d6a572c1a877add36a
+- [revue/com-auth-001.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-auth-001.html) — a3988a965e2ed744a4305e226613d3c5fc7f9158
+- [revue/com-auth-002.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-auth-002.html) — f96a751ece402e5f75cc7dea52b5103ff2b318bd
+- [revue/com-auth-003.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-auth-003.html) — 75521334fcf6ba4051ef9e11a60ff7a01eaa9588
+- [revue/com-ins-001.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-ins-001.html) — 2b48e8986eba32be22bafcb247a9a1be256bc49c
+- [revue/com-ins-002.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-ins-002.html) — 2c125b7edb8bcb1fce6741a64943af6e34b16fe8
+- [revue/com-ins-003.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-ins-003.html) — a5bda2c41133a946865f5a3c25263141c31b5d09
+- [revue/com-ins-004.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-ins-004.html) — 86cb1bf4caf5f383daad2995dbcbd8d997b7ca74
+- [revue/com-ins-005.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-ins-005.html) — 8e52c0473afb572888c06613002092ef8744961d
+- [revue/com-pub-001.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-pub-001.html) — 6af0f037f39c8dff7381eadd8c6c41f43424df95
+- [revue/com-pub-002.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-pub-002.html) — dc42f1e1233e9111bd3850a0a466e32eeb8c10b2
+- [revue/com-pub-003.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-pub-003.html) — 5c318e0b8c0328e61d9790018ecf18c6b9fe3fc8
+- [revue/com-pub-apercu-001.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-pub-apercu-001.html) — 9837ffee3f819589b6b71a248b1f552592ef6b7d
+- [revue/com-pub-spon-001.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/com-pub-spon-001.html) — fc572680b9537fc50271e17d3031fe938822fd9d
+- [revue/creer-decouverte-preview.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/creer-decouverte-preview.html) — eda85603af685cc95a7e10cf623b5278d4c1ae41
+- [revue/creer-evenement-preview.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/creer-evenement-preview.html) — 6cec92e5a5499eb5c3cb32d514ee0247983a595f
+- [revue/creer-nouveaute-preview.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/creer-nouveaute-preview.html) — e742023b8edb116f9c6acbb3c12846ec555a468a
+- [revue/creer-offre-preview.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/creer-offre-preview.html) — 3539e067ad4116e6b951b9147f4a597803585f7d
+- [revue/hab-fiche-001.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/hab-fiche-001.html) — 25db79e3cdaecdea7e41f2a4e45204cb61475179
+- [revue/hab-notif-001.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/hab-notif-001.html) — adaad057acba81fe83839f626662af65d7f477dd
+- [revue/hab-suivi-001.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/hab-suivi-001.html) — f7187215177a2fd92362baf399fadd441dcdf832
+- [revue/hab-suivi-002.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/hab-suivi-002.html) — 9d8a55d481f26f773950910623720776f342b7d4
+- [revue/hab-suivi-003.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/hab-suivi-003.html) — a12a918166dbf87908bc2752df8a6d8dd8ed95f7
+- [revue/hab-vit-001-v3.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/hab-vit-001-v3.html) — eaa621942885d23457aa126d18f523273a3d4425
+- [revue/hab-vit-001.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/hab-vit-001.html) — c17c500e96de8f915295fecce2b2692379b87202
+- [revue/index.html](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/index.html) — 2c51436684d863ffa64bb6a7cbf1d6ebf59be384
+
+### buuurt-recette — 99 HTML, arbre b4fe46626f77a97c7bac6df786f5722c0977150a
+- [BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html) — 589d2d58aaae601d10e964af2701fbcb777839a8
+- [com-ins-001-v2/index.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/com-ins-001-v2/index.html) — d4f3a17e252097cbd0b4bb10d974c24c2d9bd9d4
+- [com-ins-001-v2/revue/com-ins-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/com-ins-001-v2/revue/com-ins-001.html) — c84ae5747f85d720593ac34d67b52f6f1a690058
+- [com-ins-001-v2/revue/com-ins-002.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/com-ins-001-v2/revue/com-ins-002.html) — 3bcedfb0c7194ce876a74ad074230aadfef5c524
+- [com-ins-001-v2/revue/com-ins-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/com-ins-001-v2/revue/com-ins-003.html) — 9d389c709d252d26a4eef31b425aaf5fb85a5265
+- [com-ins-001-v2/revue/com-ins-004.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/com-ins-001-v2/revue/com-ins-004.html) — b9a135cc6ca5a2c48dc87bc7f763ef6d4a24c6f2
+- [com-ins-001-v2/revue/com-ins-005.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/com-ins-001-v2/revue/com-ins-005.html) — a192c95a99f042e1c080deafa1ea207275946802
+- [google-qual-003/index.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/google-qual-003/index.html) — d4f3a17e252097cbd0b4bb10d974c24c2d9bd9d4
+- [google-qual-003/revue/com-ins-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/google-qual-003/revue/com-ins-001.html) — 9e990f9e369df6c6f014238011de2dcd1ecf0a0d
+- [google-qual-003/revue/com-ins-002.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/google-qual-003/revue/com-ins-002.html) — a191e4bc777817ca3a340d2e936cd77b972f37d4
+- [google-qual-003/revue/com-ins-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/google-qual-003/revue/com-ins-003.html) — d6f15ecc3c9ae9a95b64ebf0041250b0c2f5465f
+- [google-qual-003/revue/com-ins-004.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/google-qual-003/revue/com-ins-004.html) — 131358bc9d60230632bfbc5fb03087ca64b94297
+- [google-qual-003/revue/com-ins-005.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/google-qual-003/revue/com-ins-005.html) — eb295723b29f751a156e59ce845a85ab4bc14889
+- [gov-2026-001/BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html) — 589d2d58aaae601d10e964af2701fbcb777839a8
+- [gov-2026-001/revue/adm-geo-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/adm-geo-003.html) — 47dc6d948bc1f56ae64f6f019b59cc27c56f19e3
+- [gov-2026-001/revue/com-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-001.html) — 38421017d378e633405fe7d6a572c1a877add36a
+- [gov-2026-001/revue/com-auth-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-auth-001.html) — a3988a965e2ed744a4305e226613d3c5fc7f9158
+- [gov-2026-001/revue/com-auth-002.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-auth-002.html) — f96a751ece402e5f75cc7dea52b5103ff2b318bd
+- [gov-2026-001/revue/com-auth-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-auth-003.html) — 75521334fcf6ba4051ef9e11a60ff7a01eaa9588
+- [gov-2026-001/revue/com-ins-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-ins-001.html) — 969a5c2906432160c415ee0f4dc65b517e34e75e
+- [gov-2026-001/revue/com-ins-002.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-ins-002.html) — 8ddb5c6cb2353c88ecefabb4b8a20977bc2201b3
+- [gov-2026-001/revue/com-ins-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-ins-003.html) — a9bd19abf8f009fab90851e471521323bda23f93
+- [gov-2026-001/revue/com-ins-004.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-ins-004.html) — 5cc8f58516b09bc1b8fa3d3380c6d81673fbf97d
+- [gov-2026-001/revue/com-ins-005.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-ins-005.html) — 87f0b244db8a1eda6e53961ee6fa4753409c9d76
+- [gov-2026-001/revue/com-pub-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-pub-001.html) — 6af0f037f39c8dff7381eadd8c6c41f43424df95
+- [gov-2026-001/revue/com-pub-002.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-pub-002.html) — dc42f1e1233e9111bd3850a0a466e32eeb8c10b2
+- [gov-2026-001/revue/com-pub-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-pub-003.html) — adc3d4db6937f5d75bde7707144cbd28ae0eae6f
+- [gov-2026-001/revue/com-pub-apercu-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-pub-apercu-001.html) — 9837ffee3f819589b6b71a248b1f552592ef6b7d
+- [gov-2026-001/revue/com-pub-spon-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-pub-spon-001.html) — fc572680b9537fc50271e17d3031fe938822fd9d
+- [gov-2026-001/revue/com-pub-spon-002.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-pub-spon-002.html) — 302ab04d4e4a502d9641d84e33971e7403eb8d87
+- [gov-2026-001/revue/com-pub-spon-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-pub-spon-003.html) — d1658c4580935bcfb63df2aa6f6094992ec6f6fe
+- [gov-2026-001/revue/com-pub-spon-commercial.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-pub-spon-commercial.html) — 20f306871921b96058c2408b17056acf78dfa981
+- [gov-2026-001/revue/com-pub-spon-extension.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-pub-spon-extension.html) — 1088c3dbec4026a5b51bb705b587f2e749b3d775
+- [gov-2026-001/revue/com-pub-spon-package.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-pub-spon-package.html) — f0745fa2f3765db2c8574fe5a603227544cb06eb
+- [gov-2026-001/revue/com-pub-spon-requests.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/com-pub-spon-requests.html) — 76da2051546204482db591e4276711cd49ef3845
+- [gov-2026-001/revue/creer-decouverte-preview.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/creer-decouverte-preview.html) — eda85603af685cc95a7e10cf623b5278d4c1ae41
+- [gov-2026-001/revue/creer-evenement-preview.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/creer-evenement-preview.html) — 6cec92e5a5499eb5c3cb32d514ee0247983a595f
+- [gov-2026-001/revue/creer-nouveaute-preview.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/creer-nouveaute-preview.html) — e742023b8edb116f9c6acbb3c12846ec555a468a
+- [gov-2026-001/revue/creer-offre-preview.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/creer-offre-preview.html) — b288985cd79cb6f76f056b93341a5913d96e0fa0
+- [gov-2026-001/revue/hab-fiche-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/hab-fiche-001.html) — 2ca2838251deaa528d30b81a84801f4d031dc352
+- [gov-2026-001/revue/hab-notif-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/hab-notif-001.html) — adaad057acba81fe83839f626662af65d7f477dd
+- [gov-2026-001/revue/hab-suivi-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/hab-suivi-001.html) — f7187215177a2fd92362baf399fadd441dcdf832
+- [gov-2026-001/revue/hab-suivi-002.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/hab-suivi-002.html) — 9d8a55d481f26f773950910623720776f342b7d4
+- [gov-2026-001/revue/hab-suivi-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/hab-suivi-003.html) — a12a918166dbf87908bc2752df8a6d8dd8ed95f7
+- [gov-2026-001/revue/hab-vit-001-v3.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/hab-vit-001-v3.html) — eaa621942885d23457aa126d18f523273a3d4425
+- [gov-2026-001/revue/hab-vit-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/hab-vit-001.html) — c17c500e96de8f915295fecce2b2692379b87202
+- [gov-2026-001/revue/index.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/index.html) — 2c51436684d863ffa64bb6a7cbf1d6ebf59be384
+- [index.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/index.html) — 871c2db6b57b05c19caaaa7b31d5cbee4815d6c1
+- [p0-inscription/index.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/p0-inscription/index.html) — d4f3a17e252097cbd0b4bb10d974c24c2d9bd9d4
+- [p0-inscription/revue/com-ins-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/p0-inscription/revue/com-ins-001.html) — c84ae5747f85d720593ac34d67b52f6f1a690058
+- [p0-inscription/revue/com-ins-002.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/p0-inscription/revue/com-ins-002.html) — 3bcedfb0c7194ce876a74ad074230aadfef5c524
+- [p0-inscription/revue/com-ins-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/p0-inscription/revue/com-ins-003.html) — 0f2e09f3690f0d79d2c1cd772d1178f0665a8d2e
+- [p0-inscription/revue/com-ins-004.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/p0-inscription/revue/com-ins-004.html) — b9a135cc6ca5a2c48dc87bc7f763ef6d4a24c6f2
+- [p0-inscription/revue/com-ins-005.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/p0-inscription/revue/com-ins-005.html) — a192c95a99f042e1c080deafa1ea207275946802
+- [registration-ux-003/index.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/registration-ux-003/index.html) — d4f3a17e252097cbd0b4bb10d974c24c2d9bd9d4
+- [registration-ux-003/revue/com-ins-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/registration-ux-003/revue/com-ins-001.html) — 1bffb01ed0f075398db584e3c946ebe90199c065
+- [registration-ux-003/revue/com-ins-002.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/registration-ux-003/revue/com-ins-002.html) — e3fa5598cff87b44be10215a18af4c2c1df67265
+- [registration-ux-003/revue/com-ins-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/registration-ux-003/revue/com-ins-003.html) — bdd8e89aa018e79df2c27922ee13ed8f1dd372c6
+- [registration-ux-003/revue/com-ins-004.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/registration-ux-003/revue/com-ins-004.html) — 472a7497f7b21a847b4071260816f763077e987c
+- [registration-ux-003/revue/com-ins-005.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/registration-ux-003/revue/com-ins-005.html) — 36bf7d778bd181709c5a39bd1c836b51124f923f
+- [revue/adm-geo-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/adm-geo-003.html) — 47dc6d948bc1f56ae64f6f019b59cc27c56f19e3
+- [revue/com-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-001.html) — 38421017d378e633405fe7d6a572c1a877add36a
+- [revue/com-auth-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-auth-001.html) — a3988a965e2ed744a4305e226613d3c5fc7f9158
+- [revue/com-auth-002.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-auth-002.html) — f96a751ece402e5f75cc7dea52b5103ff2b318bd
+- [revue/com-auth-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-auth-003.html) — 2390aedf6c61ab22a1b5961a866ed6305b0442d7
+- [revue/com-ins-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-ins-001.html) — 15f0f5244e9837c10369d07244a1b8d1054e6267
+- [revue/com-ins-002.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-ins-002.html) — b893e7b21012a441e98b99ef98b706a06e0f13ea
+- [revue/com-ins-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-ins-003.html) — 48521edfff9d1b61ddf3cad3c75c2b875e491944
+- [revue/com-ins-004.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-ins-004.html) — 4879ba729032bb5ebd59cfce97026e9e89658484
+- [revue/com-ins-005.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-ins-005.html) — de0088664fc7de697928ceec3b2497fd62904556
+- [revue/com-pub-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-pub-001.html) — 6af0f037f39c8dff7381eadd8c6c41f43424df95
+- [revue/com-pub-002.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-pub-002.html) — 669a61d21dd686615745e7ba96adce7612dd7b03
+- [revue/com-pub-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-pub-003.html) — e48131a95a81003cad2414c7db78d21b89c0229f
+- [revue/com-pub-apercu-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-pub-apercu-001.html) — af2659733197ce725bb7828f4582e4a46b56d223
+- [revue/com-pub-spon-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-pub-spon-001.html) — 897b5236c6401bd18e5cda539da5a0c0add1537d
+- [revue/com-pub-spon-002.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-pub-spon-002.html) — 302ab04d4e4a502d9641d84e33971e7403eb8d87
+- [revue/com-pub-spon-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-pub-spon-003.html) — 90a00521a62f6df58228e5a47fc31a85d877a85d
+- [revue/com-pub-spon-commercial.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-pub-spon-commercial.html) — 20f306871921b96058c2408b17056acf78dfa981
+- [revue/com-pub-spon-extension.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-pub-spon-extension.html) — 1088c3dbec4026a5b51bb705b587f2e749b3d775
+- [revue/com-pub-spon-package.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-pub-spon-package.html) — f0745fa2f3765db2c8574fe5a603227544cb06eb
+- [revue/com-pub-spon-requests.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-pub-spon-requests.html) — 76da2051546204482db591e4276711cd49ef3845
+- [revue/creer-decouverte-preview.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/creer-decouverte-preview.html) — eda85603af685cc95a7e10cf623b5278d4c1ae41
+- [revue/creer-evenement-preview.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/creer-evenement-preview.html) — 6cec92e5a5499eb5c3cb32d514ee0247983a595f
+- [revue/creer-nouveaute-preview.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/creer-nouveaute-preview.html) — e742023b8edb116f9c6acbb3c12846ec555a468a
+- [revue/creer-offre-preview.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/creer-offre-preview.html) — 51c97f4640faf288140e419f6a994edaef5821fb
+- [revue/hab-fiche-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/hab-fiche-001.html) — 1e00bef1fb77239ff3120bee55c7edc120e2b293
+- [revue/hab-notif-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/hab-notif-001.html) — adaad057acba81fe83839f626662af65d7f477dd
+- [revue/hab-suivi-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/hab-suivi-001.html) — f7187215177a2fd92362baf399fadd441dcdf832
+- [revue/hab-suivi-002.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/hab-suivi-002.html) — 9d8a55d481f26f773950910623720776f342b7d4
+- [revue/hab-suivi-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/hab-suivi-003.html) — a12a918166dbf87908bc2752df8a6d8dd8ed95f7
+- [revue/hab-vit-001-v3.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/hab-vit-001-v3.html) — eaa621942885d23457aa126d18f523273a3d4425
+- [revue/hab-vit-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/hab-vit-001.html) — c17c500e96de8f915295fecce2b2692379b87202
+- [revue/index.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/index.html) — 029c2a9430b1bf83179b603d5d66eafd288df540
+- [uxi-ins-001/index.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/uxi-ins-001/index.html) — d4f3a17e252097cbd0b4bb10d974c24c2d9bd9d4
+- [uxi-ins-001/revue/com-ins-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/uxi-ins-001/revue/com-ins-001.html) — ef8e8028825123e48eeba92f3a70d10890aafba7
+- [uxi-ins-001/revue/com-ins-002.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/uxi-ins-001/revue/com-ins-002.html) — 27b13bdfd9d5b2570386f480cd30197eb1a9d364
+- [uxi-ins-001/revue/com-ins-003.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/uxi-ins-001/revue/com-ins-003.html) — ebc196a096036e3b6c2ae14386090d27337a43fc
+- [uxi-ins-001/revue/com-ins-004.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/uxi-ins-001/revue/com-ins-004.html) — 8a6547564be4322089f1e9750b7c08cc9fcf4c83
+- [uxi-ins-001/revue/com-ins-005.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/uxi-ins-001/revue/com-ins-005.html) — 2effc674657e0022518ff8c8b32f34461076ac34
+
+Correction de périmètre : la recette contient des copies distinctes sous gov-2026-001, com-ins-001-v2, google-qual-003, p0-inscription, registration-ux-003 et uxi-ins-001. SPON-003 existe également sous gov-2026-001/revue avec une empreinte différente. Conserver ces copies ; leur statut fonctionnel et leurs différences détaillées restent à établir. Aucun déplacement. Prochain contrôle : résolution statique des liens et dépendances par répertoire, puis tests navigateur et VERITAS.
