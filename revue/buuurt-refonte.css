@@ -1,0 +1,141 @@
+:root {
+  color-scheme: light;
+  --review-bg: #fff;
+  --review-text: #222124;
+  --review-muted: #565258;
+  --review-line: #dedade;
+  --review-hover: #f5f3f5;
+  --review-accent: #a30136;
+}
+:root[data-refonte-dark] {
+  color-scheme: dark;
+  --review-bg: #171619;
+  --review-text: #f4f1f3;
+  --review-muted: #c8c0c5;
+  --review-line: #474148;
+  --review-hover: #29262b;
+  --review-accent: #ff9fba;
+}
+body.refonte {
+  margin: 0;
+  background: var(--review-bg);
+  color: var(--review-text);
+}
+.refonte main.review-shell {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  padding-inline: clamp(12px, 3vw, 24px);
+  background: var(--review-bg);
+  color: var(--review-text);
+}
+.refonte [hidden] { display: none !important; }
+.refonte button, .refonte select { font-family: inherit; }
+.refonte :focus-visible { outline: 2px solid var(--review-accent); outline-offset: 2px; }
+.refonte .buuurt-official-head { height: auto; min-height: 60px; padding-block: 6px; }
+.refonte .buuurt-official-head :is(.buuurt-official-menu,.buuurt-official-bell,.buuurt-official-language) {
+  background: var(--review-bg) !important;
+  color: var(--review-text) !important;
+  border-color: var(--review-line) !important;
+}
+.refonte .buuurt-official-head .buuurt-official-language select { color: var(--review-text) !important; }
+.refonte .buuurt-official-logo { border-radius: 6px; }
+.refonte [data-review-theme] { margin-inline-start: 4px; min-width: 40px; }
+.refonte .buuurt-font-picker, .refonte #buuurt-review-tools { margin-inline: auto; }
+.refonte:not([data-internal-review]) :is(.buuurt-font-picker,#buuurt-review-tools) { display: none; }
+.review-control, .refonte .review-dialog button:not(.review-heart) {
+  color: var(--review-text);
+  background: var(--review-bg);
+  border: 1px solid var(--review-line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+}
+.refonte .area { background: transparent; border: 0; border-bottom: 1px solid var(--review-line); border-radius: 0; padding: 8px 0; color: var(--review-text); }
+.refonte .area :is(a, small, strong) { color: inherit; }
+.refonte #banner { background: none; color: var(--review-text); text-align: left; padding: 8px 0 0; margin: 0; font-size: 15px; }
+.review-scan { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-block: 4px; }
+.review-scan p { margin: 0; font-size: 13px; }
+.review-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 8px 0 2px; }
+.review-filters label { min-width: 0; font-size: 12px; color: var(--review-muted); }
+.review-filters select { display: block; margin-top: 3px; width: 100%; padding-inline: 5px; font-size: 13px; }
+.review-post { padding: 9px 0 0; border-bottom: 1px solid var(--review-line); }
+.review-post-top { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; gap: 11px; }
+.review-photo { width: 90px; aspect-ratio: 1; position: relative; }
+.review-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
+.review-heart {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  color: #a30136;
+  background: #fff;
+  cursor: pointer;
+}
+.review-heart svg { width: 26px; height: 26px; }
+.review-heart[aria-pressed=true] svg { fill: currentColor; }
+.review-post-copy { min-width: 0; overflow-wrap: anywhere; }
+.review-post-copy a { color: inherit; text-decoration: none; }
+.review-post-copy h3 { margin: 3px 0; font-size: 16px; line-height: 1.17; }
+.review-post-copy p { margin: 0; font-size: 13px; line-height: 1.25; color: var(--review-muted); }
+.review-post-copy strong { font-size: 14px; }
+.review-post-meta { display: flex; flex-wrap: wrap; gap: 2px 6px; }
+.review-post-meta small, .review-territory { font-size: 12px; color: var(--review-muted); }
+.review-sponsored { color: var(--review-accent); font-weight: 700; }
+.review-post-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.review-post-bottom button, .review-post-bottom a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  color: var(--review-text);
+  background: transparent;
+  cursor: pointer;
+  text-align: start;
+  font-size: 13px;
+}
+.review-post-bottom a { min-width: 0; }
+.review-post-bottom a span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.review-post-bottom svg { width: 14px; height: 14px; flex: none; }
+.review-post-bottom button { flex: none; font-weight: 700; padding-inline: 8px; }
+.review-inline { font-size: 14px; padding-bottom: 10px; }
+.review-inline p { margin: 2px 0 7px; }
+.review-inline a { display: inline-flex; align-items: center; min-height: 44px; margin-inline-end: 10px; color: var(--review-accent); }
+.refonte dialog {
+  background: var(--review-bg);
+  color: var(--review-text);
+  border: 1px solid var(--review-line);
+  box-sizing: border-box;
+}
+.refonte .review-dialog { width: min(94vw, 580px); padding: 12px; max-height: 91dvh; }
+.review-dialog h2 { font-size: 18px; padding-right: 75px; margin: 9px 0 12px; }
+.review-dialog #close { float: right; }
+.review-dialog a { color: var(--review-accent); }
+.review-popup-actions { display: grid; gap: 6px; margin-top: 12px; }
+.review-popup-actions a { display: flex; align-items: center; min-height: 44px; }
+.refonte .post-detail-content :is(.post-detail-heading,.detail-text,.post-merchant-card) {
+  color: var(--review-text);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--review-line);
+  border-radius: 0;
+  padding: 10px 0;
+}
+.refonte #post-detail :is(h1,.detail-back,.detail-address svg,.sponsored) { color: var(--review-text); }
+.refonte #post-detail :is(.detail-actions,.detail-location,.loyalty-link) :is(a,button),
+.refonte #post-detail :is(.detail-actions,.detail-location) > :is(a,button),
+.refonte #post-detail .loyalty-link {
+  color: var(--review-accent);
+  background: transparent;
+  border-color: var(--review-line);
+}
+.refonte .fav-summary { color: var(--review-muted); }
