@@ -73,3 +73,9 @@ Les pages existantes restent conservées sans écrasement. Le sélecteur de typo
 
 - Logo BUUURT. PNG Light officiel à lettres noires. PNG Dark dérivé de la même source avec les seules lettres blanchies. Fond transparent et proportions identiques. La bascule suit le thème de la page. [Charte de l’en-tête](revue/HEADER-REFERENCE.md)
 - HAB-VIT-001. Le bouton « Bekijk winkel » / « View shop » / « Voir le commerce » est réservé au fil associé à un commerce scanné. Il rouvre le même pop-up, avec la progression de jeu, l’ordre des publications, l’inventaire QR autorisé et l’accès à la fiche. Le retour conserve les filtres, le tri, les détails ouverts et la position. La réouverture ne compte pas comme un scan. [Scénarios et résultats](diagnostics/refonte-2026-12-04/README.md)
+
+## Décision CIO du 4 décembre 2026 — consolidation de l’identité Light/Dark
+
+Les maquettes actives privilégient les surfaces neutres et les photographies. Le rose du logo guide les actions, le bleu identifie les événements, le vert les découvertes et le jaune le jeu. Les types combinent un pictogramme discret et leur libellé. Une ligne multicolore sous le quartier et un motif rose extrait du logo marquent certains écrans. Les composants partagés conservent la densité du fil et la géométrie des photos.
+
+Les écrans de revue et les prototypes embarqués sont concernés. Les règles QR, les favoris, la diffusion sponsorisée, les finances et les états géographiques conservent leur fonctionnement. Le visuel est prêt pour la validation CIO après la recette technique documentée. [Référence graphique](revue/HEADER-REFERENCE.md) · [Recette et captures](diagnostics/identite-2026-12-04/README.md)

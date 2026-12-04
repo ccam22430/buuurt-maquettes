@@ -61,3 +61,7 @@ L’inventaire du pop-up est réservé une fois pour ce scan. Les publicités au
 [Résultats du QR](resultats-reouverture-qr.jsonl) · [Pop-up rouvert à 390 × 844](qr-rouvert-nl-390.png) · [Recette Light et Dark](../logo-dual-2026-12-04/README.md)
 
 La non-régression P0 a aussi vérifié le fil, les fiches, l’ordre tactile et les parcours d’itinéraire après la correction. La fermeture immédiate du dialogue d’itinéraire pouvait laisser une animation Leaflet accéder à la carte détruite. Le cadrage automatique est désormais immédiat. Le service de calcul piéton réel reste inaccessible depuis le Cloud. [Non-régression P0](resultats-non-regression-logo-qr.txt)
+
+## Consolidation graphique Light/Dark
+
+[Recette de la signature graphique et preuves de non-régression](../identite-2026-12-04/README.md).

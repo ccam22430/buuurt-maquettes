@@ -1,0 +1,15 @@
+{"viewport": [320, 740], "density_unchanged": true, "dark_state_persisted": true}
+{"viewport": [390, 844], "density_unchanged": true, "dark_state_persisted": true}
+{"viewport": [1440, 900], "density_unchanged": true, "dark_state_persisted": true}
+{"theme": "light", "contrast": {"--review-text": 16.02, "--review-muted": 7.65, "--review-accent": 7.25, "--review-event": 5.99, "--review-discovery": 7.02, "--review-game": 6.21, "--review-control-line": 3.71}}
+{"axe": "fil", "theme": "light", "violations": []}
+{"theme": "dark", "contrast": {"--review-text": 16.07, "--review-muted": 10.13, "--review-accent": 7.33, "--review-event": 7.1, "--review-discovery": 7.94, "--review-game": 12.07, "--review-control-line": 4.12}}
+{"axe": "fil", "theme": "dark", "violations": []}
+{"axe": "qr-normal", "theme": "light", "violations": []}
+{"axe": "qr-normal", "theme": "dark", "violations": []}
+{"axe": "qr-jeu", "theme": "light", "violations": []}
+{"axe": "qr-jeu", "theme": "dark", "violations": []}
+{"axe": "fiche-commerce", "theme": "light", "violations": []}
+{"axe": "fiche-commerce", "theme": "dark", "violations": []}
+{"dashboardLink": "MER-004", "verified": true}
+{"capturedBrowserPngs": 10, "sideBySidePngs": 2}
