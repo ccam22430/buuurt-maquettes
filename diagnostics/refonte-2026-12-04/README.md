@@ -39,3 +39,7 @@ BUUURT_URL=http://127.0.0.1:8765/revue python diagnostics/refonte-2026-12-04/rec
 ## Validations restantes
 
 Recette exhaustive des écrans P1, calcul piéton de bout en bout avec service joignable, lecture du QR et utilisation tactile sur appareil physique, arbitrages entre versions concurrentes, validation visuelle CIO de la carte. Le tableau de bord commerçant et le parcours habitant du catalogue embarqué ont reçu le thème commun. Aucun parcours autonome pour les statistiques ou BUUURTI n’a été vérifié dans les dépôts examinés. Le mode clair a été choisi comme état initial de revue. Les contrôles techniques du présent dossier sont en attente des vérifications indépendantes UXI, VERITAS, GATEKEEPER et MEMORIA.
+
+## Logo officiel transparent
+
+[Décision du 4 décembre et recette graphique](../logo-2026-12-04/README.md).
