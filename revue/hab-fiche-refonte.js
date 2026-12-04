@@ -5,7 +5,13 @@ const langKey="buuurt-review-language";
 let lang=buuurtPosts.language(params.get("lang")||localStorage.getItem(langKey));
 let posts=buuurtPosts.list(lang);
 const postId=Number(params.get("post"));
-let profile=posts[postId]||posts[0];
+const requestedShop=buuurtShopDirectory.shops.find(([key])=>key===params.get("shop"));
+function selectProfile(){
+ if(!requestedShop)return posts[postId]||posts[0];
+ const [merchant,shop,,family]=requestedShop;
+ return posts.find(post=>post.merchant===merchant)||{merchant,shop,family};
+}
+let profile=selectProfile();
 let scannedPost=posts.find(post=>post.merchant===params.get("qr-context"));
 const D={fr:['Bricolage & Outillage','Tout pour le bricolage, l’outillage et les projets maison.','Partager','Appeler','Itinéraire','Annonces (3)','À propos','Contact','Mes notifications','Modifier mes préférences ›','Suivre','Suivi','Alerte','Activée','Désactivée','Horaires d’ouverture','Lun – Ven','Samedi','Dimanche','Fermé','Adresse','Voir l’annonce','25 € de remise dès 100 € d’achat','Démonstration d’outillage','Nouvelle collection de peintures','Magasin de bricolage de quartier. Outils, matériaux, conseils et services pour tous vos projets.','Démonstration uniquement : aucune coordonnée réelle.'],en:['DIY & Tools','Everything for DIY, tools and home projects.','Share','Call','Directions','Posts (3)','About','Contact','My notifications','Edit preferences ›','Follow','Following','Alert','Enabled','Disabled','Opening hours','Mon – Fri','Saturday','Sunday','Closed','Address','View post','€25 off purchases of €100','Tool demonstration','New paint collection','Your local hardware store. Tools, materials and advice for every project.','Demo only: no real contact details.'],nl:['Doe-het-zelf & Gereedschap','Alles voor klussen, gereedschap en projecten thuis.','Delen','Bellen','Route','Berichten (3)','Over','Contact','Mijn meldingen','Voorkeuren wijzigen ›','Volgen','Volgend','Melding','Aan','Uit','Openingstijden','Ma – Vr','Zaterdag','Zondag','Gesloten','Adres','Bekijk bericht','€25 korting vanaf €100','Gereedschapsdemo','Nieuwe verfcollectie','De bouwmarkt in de buurt. Gereedschap, materialen en advies voor elk project.','Alleen demo: geen echte contactgegevens.']};const keys='trade intro share call route ads about contact preferences edit follow following alert enabled disabled hours weekdays saturday sunday closed address view offer event discovery description demo'.split(' ');const t=k=>D[lang][keys.indexOf(k)];const read=k=>{try{return JSON.parse(sessionStorage.getItem(k)||'[]')}catch{return []}};let follows=read('buuurt-demo-follow'),alerts=read('buuurt-demo-alert');const key=profile.merchant;const save=()=>{sessionStorage.setItem('buuurt-demo-follow',JSON.stringify(follows));sessionStorage.setItem('buuurt-demo-alert',JSON.stringify(alerts))};
 const galleryFiles=["mer-pub-003-shop.jpg","mer-pub-003-tools.jpg","mer-pub-003-paint.jpg"];
@@ -67,8 +73,13 @@ function render(){
   websiteLink.rel="noopener";
   websiteLink.target="_blank";
  }
- q(".cover img").src=hardware?galleryFiles[0]:profile.src;
+ const cover=q(".cover");
+ const coverSource=hardware?galleryFiles[0]:profile.src;
+ cover.hidden=!coverSource;
+ if(coverSource)cover.querySelector("img").src=coverSource;
+ q("#shop-location").hidden=!profile.street;
  q("#shop-location").innerHTML=buuurtWalking.link(profile,profile.street+" · Amsterdam");
+ q('[data-action="route"]').hidden=!profile.street;
  q("#shop-hours-list").innerHTML='<dt>'+t("weekdays")+'</dt><dd>09:00 – 18:30</dd><dt>'+t("saturday")+
   '</dt><dd>09:00 – 17:00</dd><dt>'+t("sunday")+'</dt><dd>'+t("closed")+'</dd>';
  q("#read-more").textContent=more;
@@ -179,7 +190,7 @@ q("#language").addEventListener("change",event=>{
  url.searchParams.set("lang",lang);
  history.replaceState(history.state,"",url);
  posts=buuurtPosts.list(lang);
- profile=posts[postId]||posts[0];
+ profile=selectProfile();
  scannedPost=posts.find(post=>post.merchant===params.get("qr-context"));
  render();
 });

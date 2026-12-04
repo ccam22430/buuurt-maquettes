@@ -43,3 +43,11 @@ Recette exhaustive des écrans P1, calcul piéton de bout en bout avec service j
 ## Logo officiel transparent
 
 [Décision du 4 décembre et recette graphique](../logo-2026-12-04/README.md).
+
+## Reprise des parcours habitant
+
+La recette a reproduit une erreur de navigation. Le lien de Bakery De Pijp ouvrait la fiche Doe-het-zelf. L’annuaire et la liste des suivis transmettent maintenant l’identifiant du commerce à la fiche commune et conservent la langue et le contexte de scan lorsqu’il est présent. Les fiches renseignées réutilisent leurs annonces. Quand données et visuels facultatifs manquent, la fiche affiche les éléments disponibles.
+
+Vérifié en Chromium à 390 × 844 par `recette_suivis.py`. Les huit fiches ouvrent sur le commerce attendu. Le test couvre aussi le lien depuis les suivis, la connexion de démonstration, l’activation d’une alerte hebdomadaire, sa persistance et le désabonnement. [Résultats de la reprise](resultats-suivis.txt)
+
+Le sondage de l’itinéraire a ensuite testé les hôtes FOSSGIS OSRM et Valhalla avec des coordonnées de rues de démonstration. Dans les deux cas, le proxy de l’environnement refuse le tunnel HTTPS avec un code 403. La recherche d’adresse PDOK reste joignable. Le calcul d’un itinéraire réel reste à vérifier dans un environnement autorisé à joindre un service piéton.

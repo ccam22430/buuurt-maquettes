@@ -171,7 +171,10 @@ function postTag(type){
 function renderFollowAction(post){
  const followLabel={fr:"+ Suivre",nl:"+ Volgen",en:"+ Follow"}[locale];
  const merchantKey=post.merchant;
- return '<a class="follow-shop" href="hab-suivi-002.html?suivre='+merchantKey+'&amp;lang='+locale+'">'+followLabel+'</a>';
+ const target=new URLSearchParams({suivre:merchantKey,lang:locale});
+ if(scannedKey)target.set("qr-context",scannedKey);
+ if(aroundMe)target.set("view","nearby");
+ return '<a class="follow-shop" href="hab-suivi-002.html?'+target+'">'+followLabel+'</a>';
 }
 function renderPhotoPager(gallery,current,extraClass=""){
  if(gallery.length<2)return "";
