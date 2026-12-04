@@ -1,0 +1,21 @@
+.review-library header, .review-library aside, .review-library nav,
+.review-embedded :is(.phone,.welcome-brand,.status,.head,.header,.body) {
+  background: var(--review-bg);
+  color: var(--review-text);
+  border-color: var(--review-line);
+  box-shadow: none;
+}
+.review-library :is(header p,#screenCodes) { color: var(--review-muted); }
+.review-library header { position: relative; padding-right: 68px; }
+.review-library header [data-review-theme] { position: absolute; top: 10px; right: 12px; }
+.review-library :is(#nav button,select,#prev,#next) {
+  background: var(--review-bg);
+  color: var(--review-text);
+  border-color: var(--review-line);
+}
+.review-library #nav button.active { outline: 1px solid var(--review-accent); }
+.review-embedded :is(.card,.box,.panel,.tile,.welcome-install-card) { box-shadow: none; border-color: var(--review-line); }
+:root[data-refonte-dark] .review-embedded :is(.card,.box,.panel,.tile,.welcome-install-card,input,select,textarea) {
+  background: var(--review-bg);
+  color: var(--review-text);
+}

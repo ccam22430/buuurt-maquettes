@@ -1,0 +1,54 @@
+/* Shared surfaces for ported review pages. State colors and media remain page-specific. */
+body.refonte.review-reuse {
+  --ink: var(--review-text);
+  --muted: var(--review-muted);
+  --line: var(--review-line);
+  --surface: var(--review-bg);
+  background: var(--review-bg);
+  color: var(--review-text);
+}
+.review-reuse :is(.phone,.phone .body,.phone .head,.phone .header,main.merchant-intro) {
+  background: var(--review-bg);
+  color: var(--review-text);
+  border-color: var(--review-line);
+  box-shadow: none;
+}
+.review-reuse :is(.phone .head,.phone .header) { border-bottom: 1px solid var(--review-line); }
+.review-reuse :is(.phone .head,.phone .header) > [data-review-theme] { flex: 0 0 auto; min-width: 40px; }
+.review-reuse .buuurt-official-head :is(.buuurt-official-bell,.buuurt-official-menu,.buuurt-official-language) {
+  min-width: 34px !important;
+}
+.review-reuse .buuurt-official-head .buuurt-official-language select {
+  color: var(--review-text) !important;
+}
+.review-reuse :is(.review,.reviewbar,.buuurt-font-picker,#buuurt-review-tools,.screen>.status,.screen>.lang-nav) {
+  display: none;
+}
+.review-reuse[data-internal-review] :is(.review,.reviewbar,.buuurt-font-picker,#buuurt-review-tools,.screen>.status,.screen>.lang-nav) {
+  display: revert;
+}
+.review-reuse :is(.tile,.card,.panel,.form-card,.login-card,.notice,.note,.status-card,.editor-panel,fieldset,.contact-box,.hours-panel) {
+  border-color: var(--review-line);
+  box-shadow: none;
+}
+.review-reuse :is(.intro,.help,.muted,.subtitle,label small) { color: var(--review-muted); }
+:root[data-refonte-dark] .review-reuse :is(
+  .tile,.card,.panel,.form-card,.login-card,.status-card,.editor-panel,.contact-box,.hours-panel,
+  .auth,.content,.preview-step,.photo-step,.directory-filters,.nav,.contact-card,.toolbar,.form,.form-section
+) {
+  background: var(--review-bg);
+  color: var(--review-text);
+}
+:root[data-refonte-dark] .review-reuse :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),textarea,select) {
+  background-color: var(--review-bg);
+  color: var(--review-text);
+  border-color: var(--review-line);
+}
+:root[data-refonte-dark] .review-reuse :is(.back,.review-control,.nav a,.secondary,.ghost) {
+  background-color: var(--review-bg);
+  color: var(--review-text);
+  border-color: var(--review-line);
+}
+:root[data-review-localized-views] body:has(.screen:is(:target,:has(:target))) .screen:not(:target,:has(:target)) {
+  display: none;
+}
