@@ -266,3 +266,18 @@ Extraction des attributs HTML href/src littéraux ciblant des pages HTML, sans e
 - revue/com-ins-004.html — 4879ba729032bb5ebd59cfce97026e9e89658484 ; destinations : com-ins-003.html#nl-MER-REG-003 ; com-ins-002.html?edit=media#nl-MER-REG-002 ; com-ins-001.html?edit=identity#nl-MER-REG-001 ; com-ins-003.html?edit=description#nl-MER-REG-003 ; com-ins-001.html?edit=location#nl-MER-REG-001 ; com-ins-003.html?edit=hours#nl-MER-REG-003 ; com-ins-003.html?edit=contact#nl-MER-REG-003 ; com-ins-005.html#nl-MER-REG-005 ; com-ins-003.html#en-MER-REG-003 ; com-ins-002.html?edit=media#en-MER-REG-002 ; com-ins-001.html?edit=identity#en-MER-REG-001 ; com-ins-003.html?edit=description#en-MER-REG-003 ; com-ins-001.html?edit=location#en-MER-REG-001 ; com-ins-003.html?edit=hours#en-MER-REG-003 ; com-ins-003.html?edit=contact#en-MER-REG-003 ; com-ins-005.html#en-MER-REG-005 ; com-ins-003.html#fr-MER-REG-003 ; com-ins-002.html?edit=media#fr-MER-REG-002 ; com-ins-001.html?edit=identity#fr-MER-REG-001 ; com-ins-003.html?edit=description#fr-MER-REG-003 ; com-ins-001.html?edit=location#fr-MER-REG-001 ; com-ins-003.html?edit=hours#fr-MER-REG-003 ; com-ins-003.html?edit=contact#fr-MER-REG-003 ; com-ins-005.html#fr-MER-REG-005
 - revue/com-ins-005.html — de0088664fc7de697928ceec3b2497fd62904556 ; destinations : com-pub-001.html#nl-MER-PUB-001 ; ../BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html#MER-002 ; ../BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html#MER-003 ; com-pub-001.html#fr-MER-PUB-001 ; ../BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html#COM-002 ; ../BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html#COM-003
 Aucun arbitrage ni changement applicatif. Poursuivre la résolution des destinations et les contrôles dynamiques.
+
+
+## Résolution des références locales — inscription revue/GOV — 4 décembre 2026
+Arbre recette b4fe46626f77a97c7bac6df786f5722c0977150a, tronqué : false. Contrôle des attributs HTML href/src littéraux entre guillemets ; résolution relative au dossier source, sans requête ni fragment. Exclusions : URL externes, ancres seules, données et expressions dynamiques. Présence Git uniquement, pas de test HTTP ni navigateur.
+- gov-2026-001/revue/com-ins-001.html (969a5c2906432160c415ee0f4dc65b517e34e75e) : 21 références présentes ; 0 non résolues.
+- gov-2026-001/revue/com-ins-002.html (8ddb5c6cb2353c88ecefabb4b8a20977bc2201b3) : 23 références présentes ; 0 non résolues.
+- gov-2026-001/revue/com-ins-003.html (a9bd19abf8f009fab90851e471521323bda23f93) : 23 références présentes ; 0 non résolues.
+- gov-2026-001/revue/com-ins-004.html (5cc8f58516b09bc1b8fa3d3380c6d81673fbf97d) : 41 références présentes ; 0 non résolues.
+- gov-2026-001/revue/com-ins-005.html (87f0b244db8a1eda6e53961ee6fa4753409c9d76) : 21 références présentes ; 0 non résolues.
+- revue/com-ins-001.html (15f0f5244e9837c10369d07244a1b8d1054e6267) : 6 références présentes ; 0 non résolues.
+- revue/com-ins-002.html (b893e7b21012a441e98b99ef98b706a06e0f13ea) : 12 références présentes ; 0 non résolues.
+- revue/com-ins-003.html (48521edfff9d1b61ddf3cad3c75c2b875e491944) : 6 références présentes ; 0 non résolues.
+- revue/com-ins-004.html (4879ba729032bb5ebd59cfce97026e9e89658484) : 28 références présentes ; 0 non résolues.
+- revue/com-ins-005.html (de0088664fc7de697928ceec3b2497fd62904556) : 8 références présentes ; 0 non résolues.
+Les références non résolues sont des candidats à vérifier, pas des régressions confirmées. Aucun changement applicatif. Contrôles des fragments, scripts, autres pages et VERITAS restent ouverts.
