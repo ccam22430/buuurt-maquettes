@@ -227,8 +227,7 @@ function renderFeed(){
   (rfActivity==="all"||rfGroup(post)===rfActivity)&&
   (category===-1||post.type===category)&&
   (!aroundMe||post.distance<=nearbyRadius))
-  .sort((a,b)=>(Number(b.merchant===scannedKey)-Number(a.merchant===scannedKey))||
-   (sort==="recent"?(b.publishedAt??0)-(a.publishedAt??0):(a.distance??Infinity)-(b.distance??Infinity)));
+  .sort((a,b)=>(sort==="recent"?(b.publishedAt??0)-(a.publishedAt??0):(a.distance??Infinity)-(b.distance??Infinity)));
  if(!location.hash&&entries.some(post=>post.id===3)&&!freePublicationExample&&feedSponsor===undefined){
   feedSponsor=buuurtScan.feedAllowed();
  }
