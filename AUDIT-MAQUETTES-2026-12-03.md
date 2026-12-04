@@ -69,3 +69,14 @@ Présence vérifiée via GitHub (branche par défaut, empreintes blob) :
 - revue/data/amsterdam-levels-wijken.geojson : e173c26364ec0bdf5f322c7acfcacf5e5637b587
 - revue/data/amsterdam-radius-fixtures.json : b9d66ca95cadf1c84b631ce3110cb4f0b41f68e5
 Le chargeur loadBikeData utilise bien data/ ; les trois ressources existent à cet emplacement. Les 404 obtenues en cherchant directement sous revue/ ne constituent donc pas des liens cassés. Le code confirme radiusCircle, radiusBands, configuration locale et repositionnement des marqueurs. Valeurs par défaut urban 1000/3000 m, rural 5000/10000 m : divergence potentielle avec les rayons 5/10 km évoqués dans les décisions ; ne pas modifier sans vérifier la spécification et les paramètres effectifs. Les données géographiques ont été contrôlées en présence, non en intégrité exhaustive. Aucun test navigateur ni VERITAS. Prochain lot : autres CSS/JS et vendor de SPON-003, puis comparaison des dépendances des deux dépôts. Aucun archivage ni modification applicative.
+
+## Comparaison inter-dépôts — 4 décembre 2026
+Lecture directe des branches par défaut :
+| Ressource revue/ | Maquettes (blob) | Recette (blob) |
+|---|---|---|
+| buuurt-shared-header.js | 15665375d57378f8e272ad79bcaaf1d03ad97511 | dc5bc38752a9f4e7d740e794e081b15b2fc8d5ba |
+| buuurt-theme.css | e068ca7b5a3c267300b9a020214ce44c40c9627f | identique |
+| buuurt-theme.js | ad0efc4468788cf8866c3f74313bea94758bfd3e | identique |
+| index.html | 2c51436684d863ffa64bb6a7cbf1d6ebf59be384 | 029c2a9430b1bf83179b603d5d66eafd288df540 |
+| com-pub-spon-003.html | 404 à ce chemin | 90a00521a62f6df58228e5a47fc31a85d877a85d |
+Le header recette ajoute le calcul des notifications non lues, les écouteurs storage et buuurt-notifications-change, une liste de liens dans la modale et markRead au clic. HTML identique ne signifie donc pas comportement identique. Conserver les deux versions : [maquettes](https://github.com/ccam22430/buuurt-maquettes/blob/HEAD/revue/buuurt-shared-header.js), [recette](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/buuurt-shared-header.js). Sommaires : 18 contre 20 destinations ; inscription 002–005 seulement référencées dans maquettes, six destinations sponsorisation/admin seulement dans recette (SPON-001/002/003, commercial, requests, ADM-GEO-003). Absence du chemin SPON-003 dans maquettes confirmée, sans conclure à l'absence de toute autre version ailleurs. [Carte recette](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/com-pub-spon-003.html). Aucun changement applicatif. Tests navigateur, inventaire exhaustif des archives, navigation et VERITAS restent ouverts. Les constats d'arbres Git du cycle précédent ne sont pas revérifiés dans ce cycle.
