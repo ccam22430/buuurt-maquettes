@@ -71,7 +71,7 @@ window.buuurtWalking=(()=>{
    });
    if(map){
     L.circleMarker(origin.point,{color:"#236295",radius:8}).bindTooltip(originLabel).addTo(markers);
-    map.fitBounds([origin.point,destination.point],{padding:[24,24],maxZoom:16});
+    map.fitBounds([origin.point,destination.point],{padding:[24,24],maxZoom:16,animate:false});
    }
    if(origin.point.every((coordinate,index)=>coordinate===destination.point[index]))return;
    status.textContent=loading;
@@ -86,7 +86,7 @@ window.buuurtWalking=(()=>{
     if(request!==updateId||!dialog.open)return;
     if(map){
      path=L.geoJSON(route.geometry,{style:{weight:4,color:"#236295"}}).addTo(map);
-     map.fitBounds(path.getBounds(),{padding:[24,24],maxZoom:17});
+     map.fitBounds(path.getBounds(),{padding:[24,24],maxZoom:17,animate:false});
     }
     status.textContent=distanceLabel+" "+new Intl.NumberFormat(locale,{maximumFractionDigits:0}).format(route.distance)+" m · "+note.split(".")[0]+".";
    }catch{

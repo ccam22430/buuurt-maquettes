@@ -11,6 +11,20 @@ window.buuurtScan=(()=>{
  };
  const adConfigKey="buuurt-review-inventories";
  const viewedKey="buuurt-review-ad-views";
+ const scansKey="buuurt-review-scans";
+ let scanState={count:0,shops:{}};
+ try {
+  const saved=JSON.parse(sessionStorage.getItem(scansKey)||"null");
+  if(Number.isSafeInteger(saved?.count)&&saved.shops)scanState=saved;
+ }catch{}
+ function saveScanState(){
+  try{sessionStorage.setItem(scansKey,JSON.stringify(scanState))}catch{}
+ }
+ function registerScan(merchant){
+  scanState.count++;
+  scanState.shops[merchant]={};
+  saveScanState();
+ }
  function config(){
   try{return JSON.parse(localStorage.getItem(adConfigKey)||"{}")||{}}catch{return {}}
  }
@@ -34,7 +48,17 @@ window.buuurtScan=(()=>{
   const complement=candidates[slot]?.[source.merchant]||[];
   const eligible=complement.map(id=>posts[id])
    .filter(post=>post&&post.merchant!==source.merchant&&post.family!==source.family).slice(0,2);
-  const selected=eligible.slice(0,reserve(eligible.length,settings.limit));
+  let selected;
+  if(slot==="qr"){
+   const context=scanState.shops[source.merchant]??={};
+   if(!Array.isArray(context.sponsored)){
+    context.sponsored=eligible.slice(0,reserve(eligible.length,settings.limit)).map(post=>post.id);
+    saveScanState();
+   }
+   selected=eligible.filter(post=>context.sponsored.includes(post.id)).slice(0,settings.limit);
+  }else{
+   selected=eligible.slice(0,reserve(eligible.length,settings.limit));
+  }
   if(!selected.length)return "";
   const badge=buuurtPosts.translations[locale][20];
   return '<aside class="review-ads" aria-label="'+badge+'">'+selected.map(post=>
@@ -63,5 +87,5 @@ window.buuurtScan=(()=>{
    (complete?'<p role="status">'+game.completed+(game.reward?' · '+game.reward:"")+'</p>':
     '<button type="button" class="review-control" data-game-action>'+game.action+'</button>')+'</section>';
  }
- return {config,storeConfig,feedAllowed,inventory,campaign,gameMarkup};
+ return {config,storeConfig,feedAllowed,inventory,campaign,gameMarkup,registerScan};
 })();

@@ -24,7 +24,7 @@ def mobile(browser):
 
 def feed(browser):
     page, errors = mobile(browser)
-    page.goto(f"{BASE}/hab-vit-001.html", wait_until="domcontentloaded")
+    page.goto(f"{BASE}/hab-vit-001.html?scan=hardware", wait_until="domcontentloaded")
     expect(page.locator("html")).to_have_attribute("lang", "nl")
     page.locator("#close").tap()
     cards = page.locator("#feed .review-post")

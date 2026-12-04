@@ -13,7 +13,7 @@ window.buuurtShopDirectory=(()=>{
  function profileLink(shop,lang){
   const search=new URLSearchParams(location.search);
   const target=new URLSearchParams({shop,lang});
-  for(const key of ["qr-context","view"]){
+  for(const key of ["qr-context","view","game","publications","exemple"]){
    if(search.has(key))target.set(key,search.get(key));
   }
   return "hab-fiche-001.html?"+target;

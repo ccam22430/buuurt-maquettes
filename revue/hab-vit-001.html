@@ -77,7 +77,7 @@ header select{appearance:none;border:1px solid #e3dce0;border-radius:25px;paddin
 <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
 <link rel="stylesheet" href="buuurt-refonte.css">
 <script src="buuurt-refonte-theme.js"></script>
-<link rel="stylesheet" href="buuurt-brand.css"></head><body class="refonte"><main class="review-shell"><header><a id="menu" aria-label="BUUURT">☰</a><img class="static-logo" src="assets/buuurt-logo-officiel.png" alt="BUUURT" data-buuurt-logo><div><select id="lang" aria-label="Language"><option value="nl">NL</option><option value="en">EN</option><option value="fr">FR</option></select><span id="bell"></span></div></header><div id="storefront"><div class="area"><span id="area-icon"></span><div><small id="area-label"></small><strong id="area-name">Amsterdam · De Pijp</strong></div><a id="change-area"></a></div><div id="scanned-shop" class="review-scan" hidden>
+<link rel="preload" as="image" href="assets/buuurt-logo-dark.png"><link rel="stylesheet" href="buuurt-brand.css"></head><body class="refonte"><main class="review-shell"><header><a id="menu" aria-label="BUUURT">☰</a><img class="static-logo" src="assets/buuurt-logo-light.png" alt="BUUURT" data-buuurt-logo><div><select id="lang" aria-label="Language"><option value="nl">NL</option><option value="en">EN</option><option value="fr">FR</option></select><span id="bell"></span></div></header><div id="storefront"><div class="area"><span id="area-icon"></span><div><small id="area-label"></small><strong id="area-name">Amsterdam · De Pijp</strong></div><a id="change-area"></a></div><div id="scanned-shop" class="review-scan" hidden>
 <p id="here"></p><button id="all-store" class="review-control" type="button"></button>
 </div>
 <h1 id="banner"></h1>
@@ -110,12 +110,26 @@ const icons={
 const icon=name=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[name]+'</svg>';
 const offerActions={fr:["Voir l’offre","Voir l’événement","Voir la découverte"],nl:["Bekijk aanbieding","Bekijk evenement","Bekijk ontdekking"],en:["View offer","View event","View discovery"]};
 const scanParams=new URLSearchParams(location.search);
+const incomingScan=scanParams.get("scan");
 const scannedKey=!aroundMe&&!freePublicationExample&&scanParams.get("view")!=="feed"
- ? window.buuurtPosts.merchant(scanParams.get("scan")||scanParams.get("qr-context")||"hardware")?.key
+ ? window.buuurtPosts.merchant(incomingScan||scanParams.get("qr-context"))?.key
  : null;
 const crossTerritoryDemo=!aroundMe&&!freePublicationExample&&scanParams.get("exemple")==="hors-territoire";
 const data=window.buuurtPosts.list(locale,crossTerritoryDemo);
 const scannedPost=data.find(post=>post.merchant===scannedKey);
+const receivedScan=Boolean(incomingScan&&scannedPost);
+if(receivedScan){
+ buuurtScan.registerScan(scannedKey);
+ const url=new URL(location.href);
+ url.searchParams.delete("scan");
+ url.searchParams.set("qr-context",scannedKey);
+ history.replaceState(history.state,"",url);
+}
+function preserveScanOptions(target){
+ for(const key of ["game","publications","exemple"]){
+  if(scanParams.has(key))target.searchParams.set(key,scanParams.get(key));
+ }
+}
 
 
 let category=-1, sort="distance";
@@ -173,6 +187,9 @@ function renderFollowAction(post){
  const merchantKey=post.merchant;
  const target=new URLSearchParams({suivre:merchantKey,lang:locale});
  if(scannedKey)target.set("qr-context",scannedKey);
+ for(const key of ["game","publications","exemple"]){
+  if(scanParams.has(key))target.set(key,scanParams.get(key));
+ }
  if(aroundMe)target.set("view","nearby");
  return '<a class="follow-shop" href="hab-suivi-002.html?'+target+'">'+followLabel+'</a>';
 }
@@ -189,9 +206,9 @@ function renderPostGallery(post){
 }
 const rfGroup=post=>post.family;
 const rfLabels={
- nl:["Categorie","Type","Sorteren","Alle","Details","Naar wijkberichten","Bekijk QR","demo","Kaart en route"],
- en:["Category","Type","Sort","All categories","Details","Neighborhood feed","View QR","demo","Map and route"],
- fr:["Catégorie","Type","Tri","Toutes les catégories","Détails","Fil du quartier","Ouvrir le QR","démo","Carte et itinéraire"],
+ nl:["Categorie","Type","Sorteren","Alle","Details","Naar wijkberichten","Bekijk winkel","demo","Kaart en route"],
+ en:["Category","Type","Sort","All categories","Details","Neighborhood feed","View shop","demo","Map and route"],
+ fr:["Catégorie","Type","Tri","Toutes les catégories","Détails","Fil du quartier","Voir le commerce","démo","Carte et itinéraire"],
 }[locale];
 function markup(post,context="feed",allowSponsor=true){
  const {id}=post;
@@ -351,7 +368,7 @@ function renderRoute(){
   return;
  }
  if(shopPost){
-  if(shopMatch[3]==="fiche"){const target=new URL("hab-fiche-001.html",location.href);target.searchParams.set("lang",locale);target.searchParams.set("post",String(shopPost.id));if(scannedKey)target.searchParams.set("qr-context",scannedKey);if(aroundMe)target.searchParams.set("view","nearby");if(shopMatch[5])target.hash="fidelite";location.replace(target.href);return;}
+  if(shopMatch[3]==="fiche"){const target=new URL("hab-fiche-001.html",location.href);target.searchParams.set("lang",locale);target.searchParams.set("post",String(shopPost.id));if(scannedKey){target.searchParams.set("qr-context",scannedKey);preserveScanOptions(target)}if(aroundMe)target.searchParams.set("view","nearby");if(shopMatch[5])target.hash="fidelite";location.replace(target.href);return;}
   const shop=shopPost.shop;
   const shopPosts=data.filter(entry=>entry.shop===shop);
   panel.innerHTML='<a href="#annonce-'+shopPost.id+'" class="detail-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>'+labels[0]+'</a>'+
@@ -527,7 +544,7 @@ if(window.buuurtDemoAccount.signedIn()&&savedPost!==null&&data[Number(savedPost)
  const id=Number(savedPost);
  favorites=[...new Set([...favorites,id])];saveFavorites();
  const button=q('[data-heart="'+id+'"]');
- if(button){button.setAttribute("aria-pressed","true");button.setAttribute("aria-label",t[15]);if(track.children[id])track.scrollLeft=track.children[id].offsetLeft-track.children[0].offsetLeft}
+ if(button){button.setAttribute("aria-pressed","true");button.setAttribute("aria-label",t[15]);}
  returnUrl.searchParams.delete("save");history.replaceState(history.state,"",returnUrl);
 }
 const families=window.merchantActivities.categories;
@@ -577,15 +594,15 @@ q("#feed").before(filters);
 q("#scanned-shop").hidden=!scannedPost;
 q("#all-store").textContent=rfLabels[6];
 const game=buuurtScan.campaign(locale,scanParams.get("game"));
-let qrAds;
+let qrReturnPosition;
 function renderQr(){
  if(!scannedPost)return;
  const active=scanParams.get("publications")==="none"?[]:data.filter(post=>post.merchant===scannedKey).map(post=>post.id);
  const order=buuurtPosts.getOrder(scannedKey,active);
- qrAds??=buuurtScan.inventory("qr",scannedPost,data,locale);
+ const qrAds=buuurtScan.inventory("qr",scannedPost,data,locale);
  const profile=new URL("hab-fiche-001.html",location.href);
  profile.search=new URLSearchParams({lang:locale,post:scannedPost.id,"qr-context":scannedKey});
- if(!active.length)profile.searchParams.set("publications","none");
+ preserveScanOptions(profile);
  openDialog(scannedPost.shop,buuurtScan.gameMarkup(game,scannedKey)+
   order.map(id=>markup(data[id],"qr")).join("")+
   qrAds+
@@ -602,28 +619,26 @@ function renderQr(){
   q(".review-game [role=status]")?.focus({preventScroll:true});
  });
 }
-q("#all-store").onclick=renderQr;
+function openScannedShop(){
+ if(!scannedPost||dialog.open)return;
+ qrReturnPosition=window.scrollY;
+ rfSave();
+ renderQr();
+}
+q("#all-store").onclick=openScannedShop;
 dialog.addEventListener("close",()=>{
- qrAds=undefined;
- if(!scanParams.has("scan"))return;
- const url=new URL(location.href);
- url.searchParams.delete("scan");
- url.searchParams.set("qr-context",scannedKey);
- history.replaceState(history.state,"",url);
+ const position=qrReturnPosition;
+ qrReturnPosition=undefined;
+ if(!location.hash&&position!==undefined)window.scrollTo(0,position);
 });
 document.addEventListener("visibilitychange",()=>{if(document.hidden)rfSave()});
 window.addEventListener("pagehide",rfSave);
 renderFeed();
 renderRoute();
 if(!location.hash){
- requestAnimationFrame(()=>window.scrollTo(0,feedScroll));
- if(scannedPost&&!scanParams.has("qr-context")&&!returnUrl.searchParams.has("save")){
-  try{
-   if(scanParams.has("scan")||!sessionStorage.getItem("buuurt-refonte-qr-seen")){
-    sessionStorage.setItem("buuurt-refonte-qr-seen","1");
-    q("#all-store").click();
-   }
-  }catch{q("#all-store").click()}
- }
+ requestAnimationFrame(()=>{
+  window.scrollTo(0,feedScroll);
+  if(receivedScan&&!returnUrl.searchParams.has("save"))openScannedShop();
+ });
 }
 </script><script src="buuurt-theme.js"></script><script src="buuurt-review-tools.js"></script><script src="buuurt-shared-header.js"></script></body></html>

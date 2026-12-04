@@ -51,3 +51,13 @@ La recette a reproduit une erreur de navigation. Le lien de Bakery De Pijp ouvra
 Vérifié en Chromium à 390 × 844 par `recette_suivis.py`. Les huit fiches ouvrent sur le commerce attendu. Le test couvre aussi le lien depuis les suivis, la connexion de démonstration, l’activation d’une alerte hebdomadaire, sa persistance et le désabonnement. [Résultats de la reprise](resultats-suivis.txt)
 
 Le sondage de l’itinéraire a ensuite testé les hôtes FOSSGIS OSRM et Valhalla avec des coordonnées de rues de démonstration. Dans les deux cas, le proxy de l’environnement refuse le tunnel HTTPS avec un code 403. La recherche d’adresse PDOK reste joignable. Le calcul d’un itinéraire réel reste à vérifier dans un environnement autorisé à joindre un service piéton.
+
+## Réouverture du commerce et logos par thème
+
+HAB-VIT-001 ne crée plus de contexte QR en ouvrant le fil ordinaire. Une entrée explicite avec un commerce reconnu incrémente le compteur local de la maquette et transforme l’URL en contexte de consultation. Une réouverture ou un rechargement de cette URL n’enregistre aucun scan supplémentaire. Le compteur est stocké dans la session de démonstration.
+
+L’inventaire du pop-up est réservé une fois pour ce scan. Les publicités autorisées restent accessibles lors de la réouverture sans nouvelle réservation sur le plafond commun. La désactivation de l’inventaire prend effet lors de la réouverture. Le jeu, l’ordre commerçant, les annonces actives et les paramètres de retour conservent leur état. Les textes NL, EN et FR ont été contrôlés.
+
+[Résultats du QR](resultats-reouverture-qr.jsonl) · [Pop-up rouvert à 390 × 844](qr-rouvert-nl-390.png) · [Recette Light et Dark](../logo-dual-2026-12-04/README.md)
+
+La non-régression P0 a aussi vérifié le fil, les fiches, l’ordre tactile et les parcours d’itinéraire après la correction. La fermeture immédiate du dialogue d’itinéraire pouvait laisser une animation Leaflet accéder à la carte détruite. Le cadrage automatique est désormais immédiat. Le service de calcul piéton réel reste inaccessible depuis le Cloud. [Non-régression P0](resultats-non-regression-logo-qr.txt)

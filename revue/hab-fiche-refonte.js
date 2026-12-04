@@ -29,7 +29,12 @@ function feedUrl(){
  const url=new URL("hab-vit-001.html",location.href);
  url.searchParams.set("lang",lang);
  url.searchParams.set("view",params.get("view")==="nearby"?"nearby":scannedPost?"qr":"feed");
- if(scannedPost)url.searchParams.set("qr-context",scannedPost.merchant);
+ if(scannedPost){
+  url.searchParams.set("qr-context",scannedPost.merchant);
+  for(const key of ["game","publications","exemple"]){
+   if(params.has(key))url.searchParams.set(key,params.get(key));
+  }
+ }
  return url;
 }
 function notice(msg){

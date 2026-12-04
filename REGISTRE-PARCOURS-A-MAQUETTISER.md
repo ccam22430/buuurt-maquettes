@@ -68,3 +68,8 @@ Les pages existantes restent conservées sans écrasement. Le sélecteur de typo
 - Source de règle commune : `revue/buuurt-theme.css`, section **BUUURT CARD LAYOUT V2**. Défense autonome : `revue/hab-vit-001.html`. Les maquettes existantes ayant des structures CSS différentes doivent être qualifiées avant d'affirmer qu'elles héritent du comportement.
 - **Spécifique à chaque page** : annonces et ordre, CTA, contenu, filtres, fonctionnalités. Ne pas modifier les exigences métier à cause du changement de disposition.
 - **Recette non terminée** : vérifier physiquement 320/360/375/390/430 px, NL/EN/FR, textes longs, badges et carrousel, sur Safari iOS et Chrome Android. Pas de certification globale avant preuve.
+
+## Décisions CIO du 4 décembre 2026 — logo par thème et réouverture
+
+- Logo BUUURT. PNG Light officiel à lettres noires. PNG Dark dérivé de la même source avec les seules lettres blanchies. Fond transparent et proportions identiques. La bascule suit le thème de la page. [Charte de l’en-tête](revue/HEADER-REFERENCE.md)
+- HAB-VIT-001. Le bouton « Bekijk winkel » / « View shop » / « Voir le commerce » est réservé au fil associé à un commerce scanné. Il rouvre le même pop-up, avec la progression de jeu, l’ordre des publications, l’inventaire QR autorisé et l’accès à la fiche. Le retour conserve les filtres, le tri, les détails ouverts et la position. La réouverture ne compte pas comme un scan. [Scénarios et résultats](diagnostics/refonte-2026-12-04/README.md)
