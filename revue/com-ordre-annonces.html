@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BUUURT · Ordre de mes annonces</title>
+  <link rel="stylesheet" href="buuurt-refonte.css">
+  <script src="buuurt-posts-data.js" defer></script>
+  <script src="buuurt-refonte-theme.js"></script>
+  <script src="vendor/qrcode-generator-1.4.4/qrcode.js" defer></script>
+  <script src="com-ordre-annonces.js" defer></script>
+</head>
+<body class="refonte">
+  <main class="review-shell">
+    <header class="review-header">
+      <a href="index.html"><img src="buuurt-logo.jpg" width="115" alt="BUUURT"></a>
+      <select id="lang" class="review-control" aria-label="Language">
+        <option value="nl">NL</option><option value="en">EN</option><option value="fr">FR</option>
+      </select>
+    </header>
+    <h1 id="title"></h1>
+    <p id="instructions"></p>
+    <ol class="review-order" aria-describedby="instructions"></ol>
+    <p id="status" role="status"></p>
+    <details class="review-profile-section" id="unique-qr">
+      <summary></summary>
+      <p class="review-qr-image"></p>
+      <a id="scan-url"></a>
+    </details>
+    <nav class="review-tool-links"><a id="open-qr"></a><a id="back"></a></nav>
+  </main>
+</body>
+</html>

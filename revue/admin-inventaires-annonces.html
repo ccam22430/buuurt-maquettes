@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BUUURT · Inventaires publicitaires</title>
+  <link rel="stylesheet" href="buuurt-refonte.css">
+  <script src="buuurt-refonte-theme.js"></script>
+  <script src="buuurt-scan.js" defer></script>
+  <script src="admin-inventaires-annonces.js" defer></script>
+</head>
+<body class="refonte">
+  <main class="review-shell">
+    <header class="review-header"><a href="index.html"><img src="buuurt-logo.jpg" width="115" alt="BUUURT"></a></header>
+    <h1>Inventaires publicitaires</h1>
+    <p>Maquette de configuration locale du Super Admin.</p>
+    <form class="review-inventories">
+      <label><input type="checkbox" name="qr"> Pop-up QR</label>
+      <label><input type="checkbox" name="detail"> Fiche annonce</label>
+      <label>Plafond de test partagé, par session <input type="number" class="review-control" name="limit" min="0" step="1" inputmode="numeric"></label>
+      <button class="review-control">Enregistrer</button>
+    </form>
+    <p role="status"></p>
+    <nav class="review-tool-links"><a href="index.html">Retour à la revue</a></nav>
+  </main>
+</body>
+</html>
