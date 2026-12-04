@@ -201,6 +201,7 @@ function markup(post,context="feed",allowSponsor=true){
  });
 }
 
+let feedSponsor;
 function renderFeed(){
  const entries=data.filter(post=>
   (rfActivity==="all"||rfGroup(post)===rfActivity)&&
@@ -208,8 +209,10 @@ function renderFeed(){
   (!aroundMe||post.distance<=nearbyRadius))
   .sort((a,b)=>(Number(b.merchant===scannedKey)-Number(a.merchant===scannedKey))||
    (sort==="recent"?(b.publishedAt??0)-(a.publishedAt??0):(a.distance??Infinity)-(b.distance??Infinity)));
- const showSponsor=!freePublicationExample&&entries.some(post=>post.id===3)&&buuurtScan.feedAllowed();
- const visible=showSponsor||freePublicationExample?entries:entries.filter(post=>post.id!==3);
+ if(!location.hash&&entries.some(post=>post.id===3)&&!freePublicationExample&&feedSponsor===undefined){
+  feedSponsor=buuurtScan.feedAllowed();
+ }
+ const visible=feedSponsor!==false||freePublicationExample?entries:entries.filter(post=>post.id!==3);
  q("#feed").innerHTML=visible.length?visible.map(post=>markup(post)).join(""):"<p>"+t[19]+"</p>";
 }
 function categoryTab(type){
@@ -323,7 +326,7 @@ function renderFavorites(){
  }
 }
 
-let returnPosition=0,returnFocus=null;
+let returnPosition=0,returnFocus=null,detailAds;
 function renderRoute(){
  const match=location.hash.match(/^#annonce-([0-5])$/);
  const post=match?data[Number(match[1])]:null;
@@ -358,6 +361,8 @@ function renderRoute(){
   return;
  }
  if(!post){
+  detailAds=undefined;
+  if(!location.hash&&feedSponsor===undefined)renderFeed();
   if(freePublicationExample&&location.hash==="#publication-gratuite"){
    const example=q('#feed [data-open="3"]');
    example?.closest("article").scrollIntoView({block:"start"});
@@ -367,6 +372,7 @@ function renderRoute(){
   if(wasDetail||returnFocus){window.scrollTo(0,returnPosition);returnFocus?.focus({preventScroll:true})}
   return;
  }
+ if(detailAds?.id!==post.id)detailAds={id:post.id,markup:buuurtScan.inventory("detail",post,data,locale)};
  const saved=isSaved(post.id);
  const fromProfile=scanParams.get("from")==="fiche";
  const profileParams=new URLSearchParams({lang:locale,post:scanParams.get("post")||post.id});
@@ -377,7 +383,7 @@ function renderRoute(){
  const backLabel=fromProfile?({fr:"Retour",nl:"Terug",en:"Back"})[locale]:labels[0];
  const followAction=renderFollowAction(post);
  const favoriteAction='<button type="button" class="dialog-heart" data-heart="'+post.id+'" aria-pressed="'+saved+'">'+icon("heart")+' '+t[saved?15:14]+'</button>';
- panel.innerHTML='<a href="'+backHref+'" class="detail-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>'+backLabel+'</a>'+renderPostGallery(post)+'<div class="detail-copy post-detail-content"><div class="post-detail-heading"><strong>'+post.shop+'</strong>'+(post.id===3&&!freePublicationExample?'<span class="sponsored"> · '+t[20]+'</span>':'')+'<h1 tabindex="-1">'+post.title+'</h1><p>'+(post.id===3?'<span class="offer-discount">'+(locale==="fr"?"−20 %":"−20%")+'</span>':'')+post.body+'</p><div class="detail-actions post-engagement">'+favoriteAction+followAction+'</div></div>'+renderPostDescription(post)+'<section class="post-merchant-card">'+renderAddress(post)+renderShopActions(post)+renderLoyaltyLink(post)+'</section>'+'<div class="detail-actions post-save-share"><button type="button" id="share-post">'+labels[1]+'</button></div><p id="share-status" role="status"></p></div>'+buuurtScan.inventory("detail",post,data,locale);
+ panel.innerHTML='<a href="'+backHref+'" class="detail-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>'+backLabel+'</a>'+renderPostGallery(post)+'<div class="detail-copy post-detail-content"><div class="post-detail-heading"><strong>'+post.shop+'</strong>'+(post.id===3&&!freePublicationExample?'<span class="sponsored"> · '+t[20]+'</span>':'')+'<h1 tabindex="-1">'+post.title+'</h1><p>'+(post.id===3?'<span class="offer-discount">'+(locale==="fr"?"−20 %":"−20%")+'</span>':'')+post.body+'</p><div class="detail-actions post-engagement">'+favoriteAction+followAction+'</div></div>'+renderPostDescription(post)+'<section class="post-merchant-card">'+renderAddress(post)+renderShopActions(post)+renderLoyaltyLink(post)+'</section>'+'<div class="detail-actions post-save-share"><button type="button" id="share-post">'+labels[1]+'</button></div><p id="share-status" role="status"></p></div>'+detailAds.markup;
  panel.querySelector(".detail-back").onclick=event=>{
   if(fromProfile){
    const profileUrl=new URL(backHref,location.href);
@@ -568,16 +574,18 @@ q("#feed").before(filters);
 q("#scanned-shop").hidden=!scannedPost;
 q("#all-store").textContent=rfLabels[6];
 const game=buuurtScan.campaign(locale,scanParams.get("game"));
+let qrAds;
 function renderQr(){
  if(!scannedPost)return;
  const active=scanParams.get("publications")==="none"?[]:data.filter(post=>post.merchant===scannedKey).map(post=>post.id);
  const order=buuurtPosts.getOrder(scannedKey,active);
+ qrAds??=buuurtScan.inventory("qr",scannedPost,data,locale);
  const profile=new URL("hab-fiche-001.html",location.href);
  profile.search=new URLSearchParams({lang:locale,post:scannedPost.id,"qr-context":scannedKey});
  if(!active.length)profile.searchParams.set("publications","none");
  openDialog(scannedPost.shop,buuurtScan.gameMarkup(game,scannedKey)+
   order.map(id=>markup(data[id],"qr")).join("")+
-  buuurtScan.inventory("qr",scannedPost,data,locale)+
+  qrAds+
   '<div class="review-popup-actions"><a href="'+profile.href+'">'+shopActions[1]+'</a>'+
   '<button type="button" id="rf-return">'+rfLabels[5]+'</button></div>');
  q("#rf-return").onclick=()=>dialog.close();
@@ -593,6 +601,7 @@ function renderQr(){
 }
 q("#all-store").onclick=renderQr;
 dialog.addEventListener("close",()=>{
+ qrAds=undefined;
  if(!scanParams.has("scan"))return;
  const url=new URL(location.href);
  url.searchParams.delete("scan");

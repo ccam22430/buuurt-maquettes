@@ -1,0 +1,6 @@
+HAB-VIT-001 : 3 cartes intégrales. NL/EN, thèmes, filtres, tri, détails, compte et favoris OK.
+Ordre tactile et persistance, QR, 3 états du jeu, inventaires indépendants et plafond partagé OK.
+Fiche commerce, horaires, description, galerie, annonces, navigation et origine de la carte OK.
+Service piéton réel : Indicative street locations. No calculated walking distance. The walking route could not be calculated. Use the navigation link.
+Fond OSM et PDOK réels, GPS avec consentement émulé et tracé testé avec réponse simulée.
+320 px, tablette 768 px, ordinateur 1440 px, retour au scroll et accès aux favoris OK.

@@ -59,8 +59,14 @@ function render(){
  const hardware=profile.merchant==="hardware";
  if(!hardware)q('[data-t="trade"]').textContent=merchantActivities.categories[profile.family][lang];
  for(const selector of ["#shop-hours","#shop-about",'[data-action="call"]','[data-action="wa"]'])q(selector).hidden=!hardware;
- q("#shop-website").hidden=true;
- q("#shop-website").textContent=website;
+ const websiteLink=q("#shop-website");
+ websiteLink.hidden=!/^https?:\/\//i.test(profile.website||"");
+ websiteLink.textContent=website;
+ if(!websiteLink.hidden){
+  websiteLink.href=profile.website;
+  websiteLink.rel="noopener";
+  websiteLink.target="_blank";
+ }
  q(".cover img").src=hardware?galleryFiles[0]:profile.src;
  q("#shop-location").innerHTML=buuurtWalking.link(profile,profile.street+" · Amsterdam");
  q("#shop-hours-list").innerHTML='<dt>'+t("weekdays")+'</dt><dd>09:00 – 18:30</dd><dt>'+t("saturday")+

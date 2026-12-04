@@ -6,7 +6,8 @@ window.buuurtScan=(()=>{
   fr:["Jeu du quartier","Découvrez le commerce et enregistrez votre visite.","Enregistrer la visite","Étape accomplie","Démo · 1 visite enregistrée","Super Admin · réglages publicitaires"],
  };
  const candidates={
-  hardware:[4,3],bakery:[5,4],"fietsen-de-pijp":[0,3],"vintage-sanne":[3,4],
+  qr:{hardware:[4,3],bakery:[5,4],"fietsen-de-pijp":[0,3],"vintage-sanne":[3,4]},
+  detail:{hardware:[3,4],bakery:[4,5],"fietsen-de-pijp":[5,3],"vintage-sanne":[4,3]},
  };
  const adConfigKey="buuurt-review-inventories";
  const viewedKey="buuurt-review-ad-views";
@@ -14,32 +15,26 @@ window.buuurtScan=(()=>{
   try{return JSON.parse(localStorage.getItem(adConfigKey)||"{}")||{}}catch{return {}}
  }
  function storeConfig(value){localStorage.setItem(adConfigKey,JSON.stringify(value))}
- function budget(keys,limit){
-  let seen;
-  try {seen=JSON.parse(sessionStorage.getItem(viewedKey)||"[]")}catch{seen=[]}
-  if(!Array.isArray(seen))seen=[];
-  const selected=[];
-  for(const key of keys){
-   if(!seen.includes(key)&&seen.length>=limit)continue;
-   if(!seen.includes(key))seen.push(key);
-   selected.push(key);
-  }
-  try{sessionStorage.setItem(viewedKey,JSON.stringify(seen))}catch{return []}
-  return selected;
+ function reserve(requested,limit){
+  let stored;
+  try {stored=JSON.parse(sessionStorage.getItem(viewedKey)||"0")}catch{return 0}
+  const displayed=Array.isArray(stored)?stored.length:Number.isSafeInteger(stored)?stored:0;
+  const count=Math.max(0,Math.min(requested,limit-displayed));
+  if(!count)return 0;
+  try{sessionStorage.setItem(viewedKey,JSON.stringify(displayed+count))}catch{return 0}
+  return count;
  }
  function feedAllowed(){
   const {limit,qr,detail}=config();
-  return (!qr&&!detail)||!Number.isSafeInteger(limit)||limit<=0||budget(["feed:3"],limit).length===1;
+  return (!qr&&!detail)||!Number.isSafeInteger(limit)||limit<=0||reserve(1,limit)===1;
  }
  function inventory(slot,source,posts,locale){
   const settings=config();
   if(settings[slot]!==true||!Number.isSafeInteger(settings.limit)||settings.limit<=0)return "";
-  const complement=candidates[source.merchant]||[];
+  const complement=candidates[slot]?.[source.merchant]||[];
   const eligible=complement.map(id=>posts[id])
    .filter(post=>post&&post.merchant!==source.merchant&&post.family!==source.family).slice(0,2);
-  const key=post=>slot+":"+source.merchant+":"+post.id;
-  const allowed=budget(eligible.map(key),settings.limit);
-  const selected=eligible.filter(post=>allowed.includes(key(post)));
+  const selected=eligible.slice(0,reserve(eligible.length,settings.limit));
   if(!selected.length)return "";
   const badge=buuurtPosts.translations[locale][20];
   return '<aside class="review-ads" aria-label="'+badge+'">'+selected.map(post=>

@@ -231,6 +231,32 @@ def walking(browser):
     page.context.close()
 
 
+def responsive_and_return(browser):
+    for width, height in ((320, 740), (768, 1024), (1440, 900)):
+        page=browser.new_page(viewport={"width": width, "height": height})
+        page.goto(f"{BASE}/hab-vit-001.html?view=feed&lang=en", wait_until="domcontentloaded")
+        assert_fit(page, width)
+        page.goto(f"{BASE}/hab-fiche-001.html?lang=en", wait_until="domcontentloaded")
+        assert_fit(page, width)
+        page.close()
+    page, errors=mobile(browser)
+    page.goto(f"{BASE}/hab-vit-001.html?qr-context=hardware&lang=en", wait_until="domcontentloaded")
+    page.locator('#feed [data-post-id="4"] [data-expand-post]').tap()
+    page.evaluate("window.scrollTo(0, 400)")
+    y=page.evaluate("window.scrollY")
+    page.locator('#feed [data-post-id="4"] h3 a').tap()
+    page.locator("#post-detail .detail-back").tap()
+    expect(page.locator('#feed [data-post-id="4"] [data-expand-post]')).to_have_attribute("aria-expanded", "true")
+    assert abs(page.evaluate("window.scrollY") - y) < 3
+    page.locator("#feed-favorites").tap()
+    expect(page.locator("#favorites-page h1")).to_be_visible()
+    page.locator("#favorites-page .detail-back").tap()
+    expect(page.locator("#feed")).to_be_visible()
+    assert not errors, errors
+    print("320 px, tablette 768 px, ordinateur 1440 px, retour au scroll et accès aux favoris OK.")
+    page.context.close()
+
+
 if __name__ == "__main__":
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(
@@ -241,4 +267,5 @@ if __name__ == "__main__":
         ordering_and_scan(browser)
         profile_and_map(browser)
         walking(browser)
+        responsive_and_return(browser)
         browser.close()
