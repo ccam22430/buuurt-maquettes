@@ -4,3 +4,4 @@ Fiche commerce, horaires, description, galerie, annonces, navigation et origine 
 Service piéton réel : Indicative street locations. No calculated walking distance. The walking route could not be calculated. Use the navigation link.
 Fond OSM et PDOK réels, GPS avec consentement émulé et tracé testé avec réponse simulée.
 320 px, tablette 768 px, ordinateur 1440 px, retour au scroll et accès aux favoris OK.
+Contrôle supplémentaire avec jsQR 1.4.0 en Chromium. QR matériel décodé en NL et EN sur la même URL. QR boulangerie décodé sur une URL distincte. Identités des deux pop-up vérifiées.
