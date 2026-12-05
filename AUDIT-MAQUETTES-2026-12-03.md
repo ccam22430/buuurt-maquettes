@@ -335,3 +335,17 @@ Lecture directe GitHub de 14 fichiers du dépôt recette, branche par défaut, s
 | com-pub-spon-geography.js | ea3eea089272d66d4016fe732901243bffe58c12 | ea3eea089272d66d4016fe732901243bffe58c12 |
 
 Les différences de contenu sont confirmées pour extension-store, map-labels, bike-view et bike. Ne pas substituer isolément ces scripts : leurs contrats et effets restent à comparer. Les trois autres paires sont identiques au niveau blob. Limites : lecture de la première ligne et métadonnées SHA, pas de test dynamique ni comparaison sémantique complète ; autres dépendances à contrôler. Aucune qualification VERITAS, aucun archivage ni modification applicative. Prochain lot : autres ressources déclarées puis comparaison sémantique des quatre scripts divergents.
+
+## COM-PUB-SPON-003 — dépendances complémentaires (5 décembre 2026)
+Contrôle direct GitHub, première ligne et empreinte blob, branche par défaut du dépôt recette. Aucun test dynamique.
+
+| Ressource | SHA revue | SHA GOV |
+|---|---|---|
+| com-pub-spon-draft.js | 8d5fea5b458585d86b5969374abb6b9ad5a224bf | 8d5fea5b458585d86b5969374abb6b9ad5a224bf |
+| com-pub-spon-copy.js | 7118e6bab24b8acf03137a49a301782c31cd7914 | 7118e6bab24b8acf03137a49a301782c31cd7914 |
+| com-pub-spon-bike-model.js | 82379644afcd343b85b66665f3faa1078e997775 | 82379644afcd343b85b66665f3faa1078e997775 |
+| com-pub-spon-bike.css | 9f30291d9fae440a859c4ab8a2a4b179ddbce1d8 | 2c4a79c596cad8196bbb9c15d0f5b3b762f9a904 |
+| com-pub-spon-extension.css | 35a45cd946060137d7b7a301ea8952751549e394 | 35a45cd946060137d7b7a301ea8952751549e394 |
+| buuurt-mobile-review.css | 9d77e807fe5a3d1e95d434d34e99b06cb24568ea | 9d77e807fe5a3d1e95d434d34e99b06cb24568ea |
+
+Les deux HTML déclarent respectivement 25 et 29 références distinctes ; GOV ajoute merchant-activity-catalog.js, merchant-registration-location.js, merchant-confirmed-profile.js et merchant-sponsored-profile.js. Conserver les deux ensembles. Prochain lot : CSS restantes, vendor, scripts merchant, liens et données ; aucune qualification ni archivage.
