@@ -349,3 +349,71 @@ Contrôle direct GitHub, première ligne et empreinte blob, branche par défaut 
 | buuurt-mobile-review.css | 9d77e807fe5a3d1e95d434d34e99b06cb24568ea | 9d77e807fe5a3d1e95d434d34e99b06cb24568ea |
 
 Les deux HTML déclarent respectivement 25 et 29 références distinctes ; GOV ajoute merchant-activity-catalog.js, merchant-registration-location.js, merchant-confirmed-profile.js et merchant-sponsored-profile.js. Conserver les deux ensembles. Prochain lot : CSS restantes, vendor, scripts merchant, liens et données ; aucune qualification ni archivage.
+
+## COM-PUB-SPON-003 — contrôle systématique des références HTML et données (5 décembre 2026)
+Arbre recette `b4fe46626f77a97c7bac6df786f5722c0977150a`, non tronqué. HTML revue `90a00521a62f6df58228e5a47fc31a85d877a85d`, GOV `d1658c4580935bcfb63df2aa6f6094992ec6f6fe`. Extraction href/src littéraux, sans paramètres ni fragments pour la résolution locale. Les empreintes proviennent de l'arbre Git, pas d'un test de chargement.
+
+| Chemin relatif | Revue | GOV |
+|---|---|---|
+| buuurt-theme.css | e068ca7b5a3c267300b9a020214ce44c40c9627f | e068ca7b5a3c267300b9a020214ce44c40c9627f |
+| com-pub-spon-map.css | 8de537a4aa174f2726d94309ba56054aae5f37aa | 8de537a4aa174f2726d94309ba56054aae5f37aa |
+| com-pub-spon-territory.css | 9b412a32ff97bdee1ae765fee904c29fc83cd18d | 9b412a32ff97bdee1ae765fee904c29fc83cd18d |
+| com-pub-spon-levels.css | 16dc8c6716ac28b837442aced06967ff5a73cab8 | 16dc8c6716ac28b837442aced06967ff5a73cab8 |
+| com-pub-spon-bike.css | 9f30291d9fae440a859c4ab8a2a4b179ddbce1d8 | 2c4a79c596cad8196bbb9c15d0f5b3b762f9a904 |
+| com-pub-spon-extension.css | 35a45cd946060137d7b7a301ea8952751549e394 | 35a45cd946060137d7b7a301ea8952751549e394 |
+| buuurt-mobile-review.css | 9d77e807fe5a3d1e95d434d34e99b06cb24568ea | 9d77e807fe5a3d1e95d434d34e99b06cb24568ea |
+| data/buuurt-sponsor-logo.jpg | 42216217b63341ad6dc8078e0fa21254d91e1844 | 42216217b63341ad6dc8078e0fa21254d91e1844 |
+| com-pub-spon-requests.html | 76da2051546204482db591e4276711cd49ef3845 | 76da2051546204482db591e4276711cd49ef3845 |
+| index.html | 029c2a9430b1bf83179b603d5d66eafd288df540 | 2c51436684d863ffa64bb6a7cbf1d6ebf59be384 |
+| com-pub-002.html | 669a61d21dd686615745e7ba96adce7612dd7b03 | dc42f1e1233e9111bd3850a0a466e32eeb8c10b2 |
+| com-pub-spon-geography.js | ea3eea089272d66d4016fe732901243bffe58c12 | ea3eea089272d66d4016fe732901243bffe58c12 |
+| com-pub-spon-draft.js | 8d5fea5b458585d86b5969374abb6b9ad5a224bf | 8d5fea5b458585d86b5969374abb6b9ad5a224bf |
+| com-pub-spon-copy.js | 7118e6bab24b8acf03137a49a301782c31cd7914 | 7118e6bab24b8acf03137a49a301782c31cd7914 |
+| com-pub-spon-bike-model.js | 82379644afcd343b85b66665f3faa1078e997775 | 82379644afcd343b85b66665f3faa1078e997775 |
+| vendor/polygon-clipping-0.15.7.js | f3a6f7dde586ea0a44fa95ae223ca8fb3ca1e604 | f3a6f7dde586ea0a44fa95ae223ca8fb3ca1e604 |
+| buuurt-radius.js | 94dfdc167afe81bf579821cf81d0869847bf8d2e | 94dfdc167afe81bf579821cf81d0869847bf8d2e |
+| buuurt-extension-store.js | 14113439c75fce14150c57d8b916468e170eb955 | a8bb2fbbc30de77ba93742b7c63ef214d9a0427b |
+| buuurt-extension-copy.js | e69245e7cb98e5d2bf8439793aa8fc78a5dcb7f9 | e69245e7cb98e5d2bf8439793aa8fc78a5dcb7f9 |
+| buuurt-map-labels.js | 16bb2b67b821d3ba28615d3331145a78eb2f964a | f3b35f076170da8d8bb3aafefde41ea206671fb8 |
+| com-pub-spon-bike-view.js | be0bc50055daf60521536efee2dc110096eec804 | a3f8abdcd2c6fd33cab890f130c3d324849c9ba2 |
+| com-pub-spon-bike.js | 0a17eb1ded4c3676dbfd185394658b98bb8a9950 | 3c6c84f01184730a460618e0bbd07df76250cb8b |
+| buuurt-shared-header.js | dc5bc38752a9f4e7d740e794e081b15b2fc8d5ba | 15665375d57378f8e272ad79bcaaf1d03ad97511 |
+| merchant-activity-catalog.js | absent | ea623e7be2e76772dba72bd62de22d0c3fde8f94 |
+| merchant-registration-location.js | absent | 3d7388808059f2fd45df2521e929ad0feb30fcb4 |
+| merchant-confirmed-profile.js | absent | 6e083bace5a0c72027d47a748a7257447946545b |
+| merchant-sponsored-profile.js | absent | 9a870ef995e6d946bac6bfc8a51bf6b659945f75 |
+
+Références externes revue : https://unpkg.com/leaflet@1.9.4/dist/leaflet.css, https://unpkg.com/leaflet@1.9.4/dist/leaflet.js ; GOV : https://unpkg.com/leaflet@1.9.4/dist/leaflet.css, https://unpkg.com/leaflet@1.9.4/dist/leaflet.js. Disponibilité CDN non testée.
+
+Données présentes sous revue/data/ : 28 ; identiques dans GOV : 28. Inventaire :
+
+- data/amsterdam-bike-times.json — 51f8feec5404954cd892bf37c083726976657881 — 51f8feec5404954cd892bf37c083726976657881
+- data/amsterdam-cbs-2025-neighbors.json — 2088c09e01d9694456bfa770e1ce6221b2d00926 — 2088c09e01d9694456bfa770e1ce6221b2d00926
+- data/amsterdam-cbs-2025.geojson — e8711c65eaad31d280e2389068eee55b0fa945b9 — e8711c65eaad31d280e2389068eee55b0fa945b9
+- data/amsterdam-commercial-v1-neighbors.json — 4d2ce4dd37865e9e7091c4d9c489edd04e61f03f — 4d2ce4dd37865e9e7091c4d9c489edd04e61f03f
+- data/amsterdam-commercial-v1-water.geojson — 4b4c109154fd30e22c7efb185657037ae694543b — 4b4c109154fd30e22c7efb185657037ae694543b
+- data/amsterdam-commercial-v1.geojson — 7852ddd50ad4fab1999447b810597b7a4d13df9c — 7852ddd50ad4fab1999447b810597b7a4d13df9c
+- data/amsterdam-extension-evidence.json — 4ee1812e786e3980fd84ef13b4aface6401f043b — 4ee1812e786e3980fd84ef13b4aface6401f043b
+- data/amsterdam-isochrone-display-border.json — fa20d905204aaec21afc84fe9639280752b64b0d — fa20d905204aaec21afc84fe9639280752b64b0d
+- data/amsterdam-isochrone-display-canal.json — fc7a4a429479fbc22ab04f5bff59ab939336766e — fc7a4a429479fbc22ab04f5bff59ab939336766e
+- data/amsterdam-isochrone-display-dolores.json — df3e40dff6adb56e9fbfb304a9c34d677a523ff4 — df3e40dff6adb56e9fbfb304a9c34d677a523ff4
+- data/amsterdam-isochrone-display-junction.json — 1d13b42d72e7c79a484750105e5b6402ee273211 — 1d13b42d72e7c79a484750105e5b6402ee273211
+- data/amsterdam-isochrone-display-pilot.json — c6b21fd5d6dc5be6b512b71db569e73ae57707f2 — c6b21fd5d6dc5be6b512b71db569e73ae57707f2
+- data/amsterdam-levels-areas.geojson — 51b7a1745047d300664ab72611e75a86f1f9d199 — 51b7a1745047d300664ab72611e75a86f1f9d199
+- data/amsterdam-levels-wijken.geojson — e173c26364ec0bdf5f322c7acfcacf5e5637b587 — e173c26364ec0bdf5f322c7acfcacf5e5637b587
+- data/amsterdam-map-context.json — 034451c3e8f1850f8b08478da859ca39f62f3198 — 034451c3e8f1850f8b08478da859ca39f62f3198
+- data/amsterdam-network-zones-border.json — 830b73c581f946ccd7c77ae13dfdb5bccf497d76 — 830b73c581f946ccd7c77ae13dfdb5bccf497d76
+- data/amsterdam-network-zones-canal.json — edda7e6516d6c38ba80fcd2ad013b7a245cb6292 — edda7e6516d6c38ba80fcd2ad013b7a245cb6292
+- data/amsterdam-network-zones-dolores.json — d78adada77a6212ff7013c511e29c4a70df7274f — d78adada77a6212ff7013c511e29c4a70df7274f
+- data/amsterdam-network-zones-junction.json — 3e9f47a68837f47884b5078b8e69dd3a73c7faf0 — 3e9f47a68837f47884b5078b8e69dd3a73c7faf0
+- data/amsterdam-network-zones-pilot.json — 46ebd8fdafb7294992537660251c0aa2e2933ee8 — 46ebd8fdafb7294992537660251c0aa2e2933ee8
+- data/amsterdam-radius-fixtures.json — b9d66ca95cadf1c84b631ce3110cb4f0b41f68e5 — b9d66ca95cadf1c84b631ce3110cb4f0b41f68e5
+- data/amsterdam-stadsdelen-2009-neighbors.json — 278774fe47d1a8eac6d28a11e319d4806590a5af — 278774fe47d1a8eac6d28a11e319d4806590a5af
+- data/amsterdam-stadsdelen-2009.geojson — e78dfffe607bc69970b3de50abbce49ce72d0949 — e78dfffe607bc69970b3de50abbce49ce72d0949
+- data/buuurt-sponsor-logo.jpg — 42216217b63341ad6dc8078e0fa21254d91e1844 — 42216217b63341ad6dc8078e0fa21254d91e1844
+- data/fonts/Nunito-Latin-400-800.woff2 — 3e909a160091c0488e98f6668efc541114892859 — 3e909a160091c0488e98f6668efc541114892859
+- data/fonts/Nunito-OFL.txt — c8210f08ca3cece05b4f7baa428afe8e1abe3293 — c8210f08ca3cece05b4f7baa428afe8e1abe3293
+- data/graft-cbs-2025-neighbors.json — bc810c48a168bfe53093594aca780999ef9c3e7e — bc810c48a168bfe53093594aca780999ef9c3e7e
+- data/graft-cbs-2025.geojson — cd8888fc818739f59dd57574738705078009b0b1 — cd8888fc818739f59dd57574738705078009b0b1
+
+Les absences dans une variante ne constituent pas une anomalie si la ressource n'y est pas déclarée. Liens générés par JavaScript, ancres, intégrité géographique et tests navigateur restent à vérifier. Aucun archivage ni qualification VERITAS.
