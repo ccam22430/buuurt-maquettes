@@ -320,3 +320,18 @@ Regroupement par nom de fichier des empreintes déjà consignées dans l'inventa
 - hab-vit-001-v3.html : 2 chemins, 1 empreintes distinctes. [gov-2026-001/revue/hab-vit-001-v3.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/hab-vit-001-v3.html) (eaa621942885d23457aa126d18f523273a3d4425) ; [revue/hab-vit-001-v3.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/hab-vit-001-v3.html) (eaa621942885d23457aa126d18f523273a3d4425)
 - hab-vit-001.html : 2 chemins, 1 empreintes distinctes. [gov-2026-001/revue/hab-vit-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/gov-2026-001/revue/hab-vit-001.html) (c17c500e96de8f915295fecce2b2692379b87202) ; [revue/hab-vit-001.html](https://github.com/ccam22430/buuurt-recette/blob/HEAD/revue/hab-vit-001.html) (c17c500e96de8f915295fecce2b2692379b87202)
 Limite : matrice dérivée de l'inventaire précédent, non relecture des sources ni validation historique. Comparaisons fonctionnelles et dépendances restent ouvertes.
+
+## COM-PUB-SPON-003 — empreintes des dépendances cartographiques (5 décembre 2026)
+Lecture directe GitHub de 14 fichiers du dépôt recette, branche par défaut, sous revue/ et gov-2026-001/revue/. Sept paires présentes, trois identiques et quatre divergentes au niveau blob.
+
+| Ressource | SHA revue | SHA GOV |
+|---|---|---|
+| buuurt-radius.js | 94dfdc167afe81bf579821cf81d0869847bf8d2e | 94dfdc167afe81bf579821cf81d0869847bf8d2e |
+| buuurt-extension-store.js | 14113439c75fce14150c57d8b916468e170eb955 | a8bb2fbbc30de77ba93742b7c63ef214d9a0427b |
+| buuurt-extension-copy.js | e69245e7cb98e5d2bf8439793aa8fc78a5dcb7f9 | e69245e7cb98e5d2bf8439793aa8fc78a5dcb7f9 |
+| buuurt-map-labels.js | 16bb2b67b821d3ba28615d3331145a78eb2f964a | f3b35f076170da8d8bb3aafefde41ea206671fb8 |
+| com-pub-spon-bike-view.js | be0bc50055daf60521536efee2dc110096eec804 | a3f8abdcd2c6fd33cab890f130c3d324849c9ba2 |
+| com-pub-spon-bike.js | 0a17eb1ded4c3676dbfd185394658b98bb8a9950 | 3c6c84f01184730a460618e0bbd07df76250cb8b |
+| com-pub-spon-geography.js | ea3eea089272d66d4016fe732901243bffe58c12 | ea3eea089272d66d4016fe732901243bffe58c12 |
+
+Les différences de contenu sont confirmées pour extension-store, map-labels, bike-view et bike. Ne pas substituer isolément ces scripts : leurs contrats et effets restent à comparer. Les trois autres paires sont identiques au niveau blob. Limites : lecture de la première ligne et métadonnées SHA, pas de test dynamique ni comparaison sémantique complète ; autres dépendances à contrôler. Aucune qualification VERITAS, aucun archivage ni modification applicative. Prochain lot : autres ressources déclarées puis comparaison sémantique des quatre scripts divergents.
