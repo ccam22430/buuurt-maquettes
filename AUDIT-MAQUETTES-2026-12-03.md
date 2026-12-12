@@ -483,3 +483,23 @@ Lecture directe des commentaires de l’issue #2 : [revue R1](https://github.com
 
 ## Reprise des preuves — 12 décembre 2026
 Recherche directe Google Drive par filtre de nom `trashed = false and (name contains 'HIT-TEST-002' or name contains '369' or name contains 'COM-PUB-SPON-003')` : zéro résultat retourné. Ce contrôle complète les recherches thématiques du 6 décembre ; il ne démontre pas l'inexistence des archives ni ne couvre les fichiers non accessibles ou nommés autrement. Les cycles intermédiaires rapportent zéro artefact Actions disponible et l'identité des branches main avec les références d8f953e102102203d97b21b759d95ee71256618e (maquettes) et b4fe46626f77a97c7bac6df786f5722c0977150a (recette) ; ces résultats historiques ne sont pas rejoués ici. Aucun test dynamique ni contrôle indépendant VERITAS effectué. Conserver toutes les variantes ; aucune archive nouvelle. Audit ouvert. Prochaine étape : établir la matrice finale des critères de clôture et rechercher un moyen autorisé de rejouer les tests sans déploiement ni frais.
+
+
+## Matrice de clôture — 12 décembre 2026
+
+Synthèse des preuves du registre relu à l'empreinte ccc1b4ef9bfcffdc85a9406515170e5e0d209980. Cette matrice ne constitue pas un nouveau test.
+
+| Critère | État | Preuve / reste à faire |
+|---|---|---|
+| Inventaire HTML tous répertoires | Documenté | 27 maquettes et 99 recette ; arbres non tronqués et références figées dans les sections du 4 décembre. |
+| Versions concurrentes | Documenté, arbitrages différés | Matrices de blobs et différences ; conserver toutes les copies incertaines, présenter les liens lors de la revue de chaque écran. |
+| Validations | Partiel | Décision de consolidation SPON-003 retrouvée ; ne pas extrapoler aux autres variantes. Preuves brutes R1 et 369 tests non récupérées. |
+| Sommaires | Partiel | 18 et 20 destinations ; pages hors sommaire recensées ; leur statut actif ou historique ne doit pas être déduit de leur seule absence. |
+| Liens et navigation | Partiel | Lots recette et inscription GOV/revue, retour inscrit SPON-003 avec fragment absent de l'aperçu ; contrôle systématique restant sur les autres pages et variantes. |
+| Dépendances | Partiel | Matrices cartographiques et inscription ; résolution exhaustive des références locales et calculées restante. |
+| Archives | Conservation appliquée | Aucun remplacement supplémentaire explicitement validé établi ; aucun déplacement ni suppression autorisé sur cette seule base. |
+| COM-PUB-SPON-003 | Référence consolidée identifiée | Recette b4fe466, variante GOV conservée ; tests historiques rapportés, comportement actuel non rejoué. |
+| Tests dynamiques | Non réalisés | Exécution locale isolée requise, sans déploiement, sans achat, sans workflow payant. |
+| VERITAS indépendant | Non réalisé | Rapport indépendant portant sur les références effectivement auditées requis ; auto-relecture exclue. |
+
+Décision technique de reprise : ne plus répéter les recherches d'archives identiques ni la seule lecture du registre en l'absence de changement. Prioriser la résolution statique des références sur les pages non couvertes, puis la possibilité de rejeu local et le contrôle indépendant. Audit non terminé ; qualification non acquise. Aucun arbitrage fonctionnel, changement applicatif, archivage ou coût.
