@@ -515,3 +515,16 @@ Référence figée `d8f953e102102203d97b21b759d95ee71256618e`. Extraction des va
 | hab-suivi-002.html | 9d8a55d481f26f773950910623720776f342b7d4 | 10 | aucune |
 | hab-suivi-003.html | a12a918166dbf87908bc2752df8a6d8dd8ed95f7 | 13 | aucune |
 Relecture des quatre anomalies : wa/call/route sont des attributs data-action, faux positifs ; mer-pub-003- est un préfixe calculé par JavaScript avec shop/tools/paint. Présence des chemins calculés dans l'arbre : revue/mer-pub-003-paint.jpg, revue/mer-pub-003-shop.jpg, revue/mer-pub-003-tools.jpg. Limites : extraction lexicale, pas de validation des fragments, événements, CSS transitives ni navigateur. Aucun changement applicatif. Prochain lot : autres pages habitants et aperçus commerçants ; ne pas répéter ces cinq lectures. VERITAS non réalisé.
+
+
+## Contrôle statique — vitrines et aperçus (13 décembre 2026)
+Référence figée d8f953e102102203d97b21b759d95ee71256618e, arbre non tronqué. Extraction lexicale des attributs href/src/poster/action entre guillemets, hors data-action, dédoublonnage par page et résolution relative dans l'arbre. Les références externes, fragments seuls et URL calculées ne sont pas validés par ce contrôle.
+| Page revue | Blob | Références locales candidates | Cibles non résolues brutes |
+|---|---|---:|---|
+| hab-vit-001.html | c17c500e96de8f915295fecce2b2692379b87202 | 6 | aucune |
+| hab-vit-001-v3.html | eaa621942885d23457aa126d18f523273a3d4425 | 6 | aucune |
+| creer-offre-preview.html | 3539e067ad4116e6b951b9147f4a597803585f7d | 6 | aucune |
+| creer-decouverte-preview.html | eda85603af685cc95a7e10cf623b5278d4c1ae41 | 1 | aucune |
+| creer-evenement-preview.html | 6cec92e5a5499eb5c3cb32d514ee0247983a595f | 1 | aucune |
+| creer-nouveaute-preview.html | e742023b8edb116f9c6acbb3c12846ec555a468a | 1 | aucune |
+Les cibles non résolues brutes nécessitent une relecture contextuelle avant classement comme défaut. Aucun test navigateur, contrôle transitif ou VERITAS indépendant. Aucun changement applicatif ni archivage. Prochain lot : écrans commerçants restants et relecture des anomalies brutes.
