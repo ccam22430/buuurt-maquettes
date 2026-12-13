@@ -503,3 +503,15 @@ Synthèse des preuves du registre relu à l'empreinte ccc1b4ef9bfcffdc85a9406515
 | VERITAS indépendant | Non réalisé | Rapport indépendant portant sur les références effectivement auditées requis ; auto-relecture exclue. |
 
 Décision technique de reprise : ne plus répéter les recherches d'archives identiques ni la seule lecture du registre en l'absence de changement. Prioriser la résolution statique des références sur les pages non couvertes, puis la possibilité de rejeu local et le contrôle indépendant. Audit non terminé ; qualification non acquise. Aucun arbitrage fonctionnel, changement applicatif, archivage ou coût.
+
+
+## Contrôle statique — lot habitants maquettes (13 décembre 2026)
+Référence figée `d8f953e102102203d97b21b759d95ee71256618e`. Extraction des valeurs href/src/poster/action entre guillemets, dédoublonnage par page, résolution relative contre l'arbre Git. Résultats (références candidates locales / anomalies brutes) :
+| Page revue | Blob | Locales | Anomalies brutes |
+|---|---|---:|---|
+| hab-fiche-001.html | 25db79e3cdaecdea7e41f2a4e45204cb61475179 | 18 | wa, call, route, mer-pub-003- |
+| hab-notif-001.html | adaad057acba81fe83839f626662af65d7f477dd | 10 | aucune |
+| hab-suivi-001.html | f7187215177a2fd92362baf399fadd441dcdf832 | 1 | aucune |
+| hab-suivi-002.html | 9d8a55d481f26f773950910623720776f342b7d4 | 10 | aucune |
+| hab-suivi-003.html | a12a918166dbf87908bc2752df8a6d8dd8ed95f7 | 13 | aucune |
+Relecture des quatre anomalies : wa/call/route sont des attributs data-action, faux positifs ; mer-pub-003- est un préfixe calculé par JavaScript avec shop/tools/paint. Présence des chemins calculés dans l'arbre : revue/mer-pub-003-paint.jpg, revue/mer-pub-003-shop.jpg, revue/mer-pub-003-tools.jpg. Limites : extraction lexicale, pas de validation des fragments, événements, CSS transitives ni navigateur. Aucun changement applicatif. Prochain lot : autres pages habitants et aperçus commerçants ; ne pas répéter ces cinq lectures. VERITAS non réalisé.
