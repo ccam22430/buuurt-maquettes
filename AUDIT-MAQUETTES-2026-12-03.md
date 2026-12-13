@@ -528,3 +528,7 @@ Référence figée d8f953e102102203d97b21b759d95ee71256618e, arbre non tronqué.
 | creer-evenement-preview.html | 6cec92e5a5499eb5c3cb32d514ee0247983a595f | 1 | aucune |
 | creer-nouveaute-preview.html | e742023b8edb116f9c6acbb3c12846ec555a468a | 1 | aucune |
 Les cibles non résolues brutes nécessitent une relecture contextuelle avant classement comme défaut. Aucun test navigateur, contrôle transitif ou VERITAS indépendant. Aucun changement applicatif ni archivage. Prochain lot : écrans commerçants restants et relecture des anomalies brutes.
+
+
+## Contrôle ciblé COM-001 — 13 décembre 2026
+Référence figée d8f953e102102203d97b21b759d95ee71256618e. COM-001 blob 38421017d378e633405fe7d6a572c1a877add36a : cinq références littérales hors fragments seuls, trois destinations linguistiques vers com-ins-001.html et deux ressources theme. Lecture directe des trois cibles : com-ins-001.html 2b48e8986eba32be22bafcb247a9a1be256bc49c, buuurt-theme.css e068ca7b5a3c267300b9a020214ce44c40c9627f, buuurt-theme.js ad0efc4468788cf8866c3f74313bea94758bfd3e. Ancres littérales : nl-MER-REG-001 présente; en-MER-REG-001 présente; fr-MER-REG-001 présente. Contrôle de présence uniquement, sans exécution des événements ni dépendances transitives. Prochain lot : COM-AUTH-001 à 003 et COM-INS-001, puis autres écrans. Aucun changement applicatif ni qualification VERITAS.
