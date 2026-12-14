@@ -532,3 +532,24 @@ Les cibles non résolues brutes nécessitent une relecture contextuelle avant cl
 
 ## Contrôle ciblé COM-001 — 13 décembre 2026
 Référence figée d8f953e102102203d97b21b759d95ee71256618e. COM-001 blob 38421017d378e633405fe7d6a572c1a877add36a : cinq références littérales hors fragments seuls, trois destinations linguistiques vers com-ins-001.html et deux ressources theme. Lecture directe des trois cibles : com-ins-001.html 2b48e8986eba32be22bafcb247a9a1be256bc49c, buuurt-theme.css e068ca7b5a3c267300b9a020214ce44c40c9627f, buuurt-theme.js ad0efc4468788cf8866c3f74313bea94758bfd3e. Ancres littérales : nl-MER-REG-001 présente; en-MER-REG-001 présente; fr-MER-REG-001 présente. Contrôle de présence uniquement, sans exécution des événements ni dépendances transitives. Prochain lot : COM-AUTH-001 à 003 et COM-INS-001, puis autres écrans. Aucun changement applicatif ni qualification VERITAS.
+
+
+## Contrôle statique — authentification et inscription initiale (14 décembre 2026)
+Référence figée d8f953e102102203d97b21b759d95ee71256618e. Quatre HTML relus : COM-AUTH-001 a3988a965e2ed744a4305e226613d3c5fc7f9158 (6 références), COM-AUTH-002 f96a751ece402e5f75cc7dea52b5103ff2b318bd (6), COM-AUTH-003 75521334fcf6ba4051ef9e11a60ff7a01eaa9588 (13), COM-INS-001 2b48e8986eba32be22bafcb247a9a1be256bc49c (20). Total 45 occurrences dédoublonnées par page, hors URL externes, data et fragments seuls. Le préfixe calculé com-auth- reste documenté par le cycle précédent comme choix 002/003 ; les deux cibles sont présentes. Les ressources theme sont déjà attestées dans COM-001. Les cibles index (2c51436684d863ffa64bb6a7cbf1d6ebf59be384), header (15665375d57378f8e272ad79bcaaf1d03ad97511), hab-vit-001 (c17c500e96de8f915295fecce2b2692379b87202) et com-001 (38421017d378e633405fe7d6a572c1a877add36a) ont été relues directement ; les trois ancres nl/en/fr-MER-001 existent dans COM-001.
+Présence des quinze ressources supplémentaires vérifiée directement à la même référence (lecture première ligne et empreinte blob) :
+- merchant-contact.css dd656e43c66a603e47c39f176e0e37cb648fb6af
+- merchant-contact.js abc0609601dac2b94c5c1d174b023589cffaea40
+- merchant-email-review.js 29a4e699c719552d52972bd545c648fb43d9878e
+- merchant-email-panel.js 19f5149df6ea4ab6464d9ba37f90f097b79cab9b
+- merchant-auth-review.js 36bf9abd836580682a10cf285a8cdb1cb8c4e5f0
+- merchant-form-feedback.css a8f6eb368e0c72d00de95035fc638fa52c93949a
+- merchant-form-feedback.js 43d050918c45f3be57bc8326f31d1cd2cb04f09f
+- merchant-registration-progress.css ea99f12d789e64aa9ffd7c0ada52b487de5f74a7
+- merchant-activity-field.css 4ccc7bb09f5502b87e225dcd7eb75e80ec118e67
+- merchant-activity-catalog.js ea623e7be2e76772dba72bd62de22d0c3fde8f94
+- com-pub-spon-geography.js ea3eea089272d66d4016fe732901243bffe58c12
+- merchant-registration-location.js cd39ac85ad987131b5aaa0ef5a5135d185141835
+- merchant-activity-field.js bbfbca7fd52c9b2ea9a2e21895da6c2ee7e16d33
+- vendor/libphonenumber-max-1.13.17.js 9e391e16ed7a9be8e40e7180ef9963a5e33da6d5
+- merchant-registration-progress.js eb89bf22959e0da93ffba76d342cd2d3b57f11a9
+Toutes les destinations locales littérales de ce lot sont attestées en présence, sans garantie de comportement, de paramètres calculés ou de dépendances transitives. Ne plus répéter ce lot pour la présence. Reprendre COM-INS-002 à 005 puis COM-PUB restants. Aucun changement fonctionnel, archivage, déploiement, frais ou contrôle indépendant VERITAS.
