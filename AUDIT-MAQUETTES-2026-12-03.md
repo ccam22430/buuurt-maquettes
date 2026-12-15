@@ -590,3 +590,15 @@ Référence b4fe46626f77a97c7bac6df786f5722c0977150a, arbre récursif non tronqu
 - LOT-REC-STATIC 1088c3dbec4026a5b51bb705b587f2e749b3d775 : com-pub-spon-extension.html (18).
 - LOT-REC-STATIC f0745fa2f3765db2c8574fe5a603227544cb06eb : com-pub-spon-package.html (22).
 Les six écrans hors index et hors SPON-003 ont chacun été contrôlés sous revue/ et gov-2026-001/revue/. Total 18 chemins, huit blobs. Contrôle de présence seulement : fragments, JS calculé, CSS transitif, ressources externes et comportement non validés. Sélection technique des petits blobs pour limiter les appels. Prochain lot : huit premiers blobs HTML de moins de 30000 octets non marqués LOT-REC-STATIC dans l'ordre de l'arbre figé, puis variantes volumineuses. Aucun changement applicatif, archivage, déploiement, frais ni VERITAS indépendant.
+
+
+## Recette — résolution statique par blob, lot suivant du 15 décembre 2026
+Référence b4fe46626f77a97c7bac6df786f5722c0977150a, arbre récursif non tronqué. Lecture directe avec concordance SHA, extraction lexicale des attributs href/src/poster/action entre guillemets, exclusion des URL externes et fragments seuls, résolution relative pour chaque copie (racine du dépôt pour chemins absolus). Résultats :
+- LOT-REC-STATIC 76da2051546204482db591e4276711cd49ef3845 : gov-2026-001/revue/com-pub-spon-requests.html (21 candidates ; 0 cible absente) ; revue/com-pub-spon-requests.html (21 candidates ; 0 cible absente).
+- LOT-REC-STATIC eda85603af685cc95a7e10cf623b5278d4c1ae41 : gov-2026-001/revue/creer-decouverte-preview.html (1 candidates ; 0 cible absente) ; revue/creer-decouverte-preview.html (1 candidates ; 0 cible absente).
+- LOT-REC-STATIC 6cec92e5a5499eb5c3cb32d514ee0247983a595f : gov-2026-001/revue/creer-evenement-preview.html (1 candidates ; 0 cible absente) ; revue/creer-evenement-preview.html (1 candidates ; 0 cible absente).
+- LOT-REC-STATIC f7187215177a2fd92362baf399fadd441dcdf832 : gov-2026-001/revue/hab-suivi-001.html (1 candidates ; 0 cible absente) ; revue/hab-suivi-001.html (1 candidates ; 0 cible absente).
+- LOT-REC-STATIC 871c2db6b57b05c19caaaa7b31d5cbee4815d6c1 : index.html (1 candidates ; 0 cible absente).
+- LOT-REC-STATIC 897b5236c6401bd18e5cda539da5a0c0add1537d : revue/com-pub-spon-001.html (11 candidates ; 0 cible absente).
+- LOT-REC-STATIC 90a00521a62f6df58228e5a47fc31a85d877a85d : revue/com-pub-spon-003.html (23 candidates ; 0 cible absente).
+Les anomalies brutes éventuelles exigent une relecture contextuelle ; fragments, URL calculées, CSS transitif et comportement navigateur non validés. Prochain lot : . Aucun changement applicatif, archivage, déploiement, frais ni VERITAS indépendant.
