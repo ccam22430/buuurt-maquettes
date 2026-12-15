@@ -602,3 +602,12 @@ Référence b4fe46626f77a97c7bac6df786f5722c0977150a, arbre récursif non tronqu
 - LOT-REC-STATIC 897b5236c6401bd18e5cda539da5a0c0add1537d : revue/com-pub-spon-001.html (11 candidates ; 0 cible absente).
 - LOT-REC-STATIC 90a00521a62f6df58228e5a47fc31a85d877a85d : revue/com-pub-spon-003.html (23 candidates ; 0 cible absente).
 Les anomalies brutes éventuelles exigent une relecture contextuelle ; fragments, URL calculées, CSS transitif et comportement navigateur non validés. Prochain lot : . Aucun changement applicatif, archivage, déploiement, frais ni VERITAS indépendant.
+
+
+## Recette — lot statique complémentaire du 15 décembre 2026
+Référence b4fe46626f77a97c7bac6df786f5722c0977150a, arbre non tronqué, lecture directe avec concordance SHA et contrôle de longueur contre taille Git. Extraction lexicale href/src/poster/action entre guillemets, hors data-attributs, URL externes et fragments seuls ; résolution relative par copie. Résultats :
+- LOT-REC-STATIC 2c51436684d863ffa64bb6a7cbf1d6ebf59be384 : gov-2026-001/revue/index.html (22 candidates ; 0 non résolues : aucune).
+- LOT-REC-STATIC 029c2a9430b1bf83179b603d5d66eafd288df540 : revue/index.html (33 candidates ; 0 non résolues : aucune).
+- LOT-REC-STATIC e742023b8edb116f9c6acbb3c12846ec555a468a : gov-2026-001/revue/creer-nouveaute-preview.html (2 candidates ; 0 non résolues : aucune) ; revue/creer-nouveaute-preview.html (2 candidates ; 0 non résolues : aucune).
+- LOT-REC-STATIC a3988a965e2ed744a4305e226613d3c5fc7f9158 : gov-2026-001/revue/com-auth-001.html (6 candidates ; 1 non résolues : com-auth-) ; revue/com-auth-001.html (6 candidates ; 1 non résolues : com-auth-).
+Limites : contrôle de présence uniquement, fragments, URL calculées, dépendances transitives et navigateur non validés. Aucune erreur de lecture. Prochain lot précis : gov-2026-001/revue/com-auth-002.html (f96a751ece402e5f75cc7dea52b5103ff2b318bd); revue/com-auth-003.html (2390aedf6c61ab22a1b5961a866ed6305b0442d7); gov-2026-001/revue/com-auth-003.html (75521334fcf6ba4051ef9e11a60ff7a01eaa9588); gov-2026-001/revue/hab-notif-001.html (adaad057acba81fe83839f626662af65d7f477dd). Couverture cumulée 19/71 blobs. Aucun changement applicatif, archivage, déploiement, frais ni VERITAS indépendant.
