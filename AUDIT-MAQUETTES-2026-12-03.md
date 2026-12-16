@@ -791,3 +791,56 @@ Aucun test réel dans un navigateur n’a été exécuté dans cette passe. Aucu
 
 La lecture statique est complète, mais **l’audit global des maquettes n’est pas clôturé** au regard de la gouvernance : QA réelle en navigateur, contrôle UXI/QA distinct, non-régression, revue indépendante VERITAS et clôture GATEKEEPER restent requis avant remise CIO. Aucune modification de maquette ou de code produit, aucun déploiement, achat ou changement fonctionnel n’a été effectué. Cet addendum ne corrige aucun lien ; il enregistre les preuves et les anomalies.
 
+
+
+# ADDENDUM 2 — 16/12/2026 — CORRECTIONS CIBLÉES ET TESTS DE LOGIQUE
+
+## 4. Branche de correction isolée
+
+Les corrections ont été effectuées uniquement dans `ccam22430/buuurt-recette`, branche `audit/fix-qa-2026-12-16`, créée depuis `main` au commit `b4fe46626f77a97c7bac6df786f5722c0977150a`. À la fin de cette passe, la branche est en avance de 11 commits, sans retard sur `main`. Huit chemins sont modifiés. Aucun commit n’a été fusionné dans `main`, aucun déploiement n’a été déclenché.
+
+HEAD de la branche de correction : `b5cd0e27986a55bde26ebcdb7af3acdd6727a5f6`.
+
+## 5. Corrections effectuées
+
+### 5.1 Bibliothèque visuelle des 20 écrans
+
+Les liens HTML fictifs pointant vers des fichiers inexistants ont été remplacés par des routes d’écran internes `data-screen-link`, avec une délégation d’événement dans le parent de l’iframe. Les transitions couvrent notamment USR-SEL-001 → USR-SEL-002, USR-SEL-002 → USR-AUT-001 / USR-SEL-003, USR-LOC-002 → USR-SEL-001, MER-003 → MER-004 et MER-005 → MER-006. Les références de source restantes pour l’écran d’accueil ont également été alignées.
+
+La liste des 20 écrans a été extraite et les 12 liens internes présents dans les écrans ont été testés par simulation du gestionnaire parent : 12/12 ont appelé le bon écran cible. Chaque cible est présente dans la liste des 20 écrans. Ce test valide la logique de routage simulée, pas le comportement dans un navigateur réel.
+
+### 5.2 Parcours média des copies d’inscription commerçant
+
+Cinq chemins de recette (quatre contenus distincts, P0 et COM-INS-001-V2 étant identiques avant correction) ont été corrigés :
+- `p0-inscription/revue/com-ins-002.html` ;
+- `com-ins-001-v2/revue/com-ins-002.html` ;
+- `google-qual-003/revue/com-ins-002.html` ;
+- `registration-ux-003/revue/com-ins-002.html` ;
+- `uxi-ins-001/revue/com-ins-002.html`.
+
+Les liens dynamiques d’édition du média de profil pointent maintenant vers `../../gov-2026-001/revue/com-pub-003.html`, qui accepte `profile-media`, `demo` et `profile-edit`, et contient les fragments NL/EN/FR `MER-PUB-003`. Les chemins de menu créés dynamiquement ont été corrigés de `index.html` vers `../index.html`. Pour les cinq copies, les cibles de média et d’accueil existent ; les anciens chemins relatifs défectueux ne sont plus présents. Les feuilles CSS et scripts locaux référencés dans ces pages ont tous été retrouvés dans le Git Tree.
+
+### 5.3 Parcours fidélité habitant
+
+Le lien généré par `hab-vit-001.html` transmet `post=0..2` et le fragment `#fidelite` à `hab-fiche-001.html`. Les deux versions de la fiche (racine et `gov-2026-001`) ignorent maintenant plus ce contexte : une section fidélité conditionnelle s’affiche pour les trois identifiants de démonstration, défile jusqu’à la carte et propose l’activation. Les textes sont localisés en FR/NL/EN et l’état est partagé avec la clé de session déjà utilisée par le fil habitant : `buuurt-vitrine-demo-loyalty-hardware`. Aucun parcours ou état réel de production n’est créé ; il s’agit de la maquette de démonstration existante.
+
+Tests unitaires simulés du bloc fidélité : FR/NL/EN affichent le bon texte, la section est visible pour `post=0` et `#fidelite`, l’activation enregistre l’état de session et masque le bouton ; un identifiant hors plage laisse la section masquée. Ces tests sont des simulations DOM minimales, pas des tests navigateur.
+
+## 6. Vérifications exécutées après correction
+
+- Syntaxe JavaScript des scripts inline des 8 fichiers modifiés : aucune erreur de parsing.
+- Bibliothèque visuelle : 20 écrans, 12 liens internes, 12/12 simulations de navigation réussies ; aucune ancienne route active vers un fichier écran inexistant.
+- Cinq copies `com-ins-002` : cibles de média et de menu existantes ; ressources CSS/JS statiques locales présentes ; paramètres et fragments compatibles avec la page cible.
+- Deux fiches `hab-fiche-001` : ancres, lecture du paramètre `post`, gestion de `#fidelite`, textes trilingues et persistance de session vérifiés par tests unitaires simulés.
+- Comparaison Git : 11 commits d’avance sur `main`, 0 commit de retard, 8 fichiers modifiés.
+
+## 7. Limites et verdict actualisé
+
+**PASS — corrections ciblées et contrôles statiques/unitaires simulés ci-dessus.**  
+**NON VÉRIFIABLE — navigation complète dans un navigateur réel, rendu responsive sur appareils, accessibilité en situation réelle, performance, réseau et non-régression globale.**
+
+Le connecteur navigateur ne disposait pas d’un contexte navigateur d’origine dans cette session. Chromium local est présent dans l’environnement, mais les sources GitHub ne sont pas accessibles depuis le conteneur local (résolution réseau indisponible) ; les pages modifiées n’ont donc pas pu être servies à Chromium/Playwright. Aucun test visuel ou navigateur réel n’est déclaré.
+
+VERITAS et GATEKEEPER disposent de fiches de qualification provisoires, mais aucun agent indépendant avec exécution séparée n’a été invoqué ni n’a rendu de verdict. Les simulations effectuées par le même assistant ne constituent pas une revue indépendante.
+
+**Statut global : PASS WITH RESERVATIONS pour les corrections statiques et tests de logique réalisés ; NON VÉRIFIABLE pour la qualification navigateur et l’indépendance. Audit global non clôturé.** La branche de correction reste isolée ; aucune fusion dans `main`, aucun déploiement et aucune modification de décision métier validée. Les étapes restantes sont les tests navigateur réels, la revue UXI/QA distincte, la non-régression complète, puis les revues indépendantes VERITAS et GATEKEEPER.
