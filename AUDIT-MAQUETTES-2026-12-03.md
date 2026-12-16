@@ -704,3 +704,90 @@ Références candidates : ["buuurt-theme.css","merchant-registration-progress.cs
 - LOT-REC-STATIC bdd8e89aa018e79df2c27922ee13ed8f1dd372c6 : registration-ux-003/revue/com-ins-003.html (26 candidates ; non résolues : aucune). (292387 octets)
 Références candidates : ["buuurt-theme.css","merchant-registration-progress.css?v=1","merchant-activity-catalog.js?v=1","merchant-contact.css?v=2","vendor/libphonenumber-max-1.13.17.js","merchant-contact.js?v=contact-1","merchant-email-review.js?v=contact-1","merchant-email-panel.js?v=contact-1","merchant-phone-field.js?v=2","merchant-hours.js?v=2","merchant-registration-progress.js?v=10","merchant-form-feedback.css?v=1","merchant-form-feedback.js?v=1","merchant-introduction.css?v=1","merchant-grouped-hours.css?v=1","merchant-grouped-hours.js?v=1","merchant-registration-uxi.css","merchant-discovery-places-fixture.js","com-ins-002.html#nl-MER-REG-002","com-ins-002.html#en-MER-REG-002","com-ins-002.html#fr-MER-REG-002","merchant-media.js?v=3","merchant-introduction.js?v=1","merchant-recipe-contact.js","com-ins-004.html","buuurt-theme.js"].
 Couverture cumulée 54/71 blobs. Limites : présence uniquement ; fragments, URL calculées, dépendances transitives et navigateur non validés. Prochain lot précis : revue/com-ins-003.html (48521edfff9d1b61ddf3cad3c75c2b875e491944); BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html (589d2d58aaae601d10e964af2701fbcb777839a8). Aucun changement applicatif, archivage, déploiement, frais ni VERITAS indépendant.
+
+
+# ADDENDUM — 16/12/2026 — FIN DE LECTURE STATIQUE DES BLOBS RECETTE
+
+## 1. Couverture vérifiée
+
+Référence examinée : dépôt `ccam22430/buuurt-recette`, branche `main`, commit de référence `b4fe46626f77a97c7bac6df786f5722c0977150a`.
+
+Le Git Tree contient 2 172 entrées, dont 99 chemins HTML correspondant à 71 blobs HTML uniques. Les 17 blobs restants après le précédent état 54/71 ont été lus intégralement via le connecteur GitHub. Pour chacun, le SHA retourné et la taille UTF-8 calculée correspondent exactement au blob et à la taille du Git Tree. Couverture de lecture statique : **71/71 blobs uniques**.
+
+Le fichier `BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html` existe également sous `gov-2026-001/` avec le même SHA : il s’agit d’un doublon de contenu, compté une seule fois dans les 71 blobs uniques.
+
+| Fichier | SHA du blob | Octets |
+|---|---|---:|
+| `revue/com-ins-003.html` | `48521edfff9d1b61ddf3cad3c75c2b875e491944` | 294 566 |
+| `BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html` | `589d2d58aaae601d10e964af2701fbcb777839a8` | 493 841 |
+| `p0-inscription/revue/com-ins-002.html` | `3bcedfb0c7194ce876a74ad074230aadfef5c524` | 1 045 806 |
+| `google-qual-003/revue/com-ins-002.html` | `a191e4bc777817ca3a340d2e936cd77b972f37d4` | 1 045 688 |
+| `gov-2026-001/revue/com-ins-002.html` | `8ddb5c6cb2353c88ecefabb4b8a20977bc2201b3` | 1 045 131 |
+| `gov-2026-001/revue/com-pub-002.html` | `dc42f1e1233e9111bd3850a0a466e32eeb8c10b2` | 803 728 |
+| `gov-2026-001/revue/com-pub-003.html` | `adc3d4db6937f5d75bde7707144cbd28ae0eae6f` | 316 677 |
+| `gov-2026-001/revue/com-pub-apercu-001.html` | `9837ffee3f819589b6b71a248b1f552592ef6b7d` | 388 727 |
+| `revue/hab-vit-001-v3.html` | `eaa621942885d23457aa126d18f523273a3d4425` | 561 234 |
+| `revue/hab-vit-001.html` | `c17c500e96de8f915295fecce2b2692379b87202` | 575 503 |
+| `registration-ux-003/revue/com-ins-002.html` | `e3fa5598cff87b44be10215a18af4c2c1df67265` | 1 045 834 |
+| `revue/com-ins-001.html` | `15f0f5244e9837c10369d07244a1b8d1054e6267` | 304 549 |
+| `revue/com-ins-002.html` | `b893e7b21012a441e98b99ef98b706a06e0f13ea` | 1 044 021 |
+| `revue/com-pub-002.html` | `669a61d21dd686615745e7ba96adce7612dd7b03` | 803 660 |
+| `revue/com-pub-003.html` | `e48131a95a81003cad2414c7db78d21b89c0229f` | 313 361 |
+| `revue/com-pub-apercu-001.html` | `af2659733197ce725bb7828f4582e4a46b56d223` | 388 786 |
+| `uxi-ins-001/revue/com-ins-002.html` | `27b13bdfd9d5b2570386f480cd30197eb1a9d364` | 1 045 773 |
+
+## 2. Liens, fragments et dépendances transitives vérifiés
+
+### 2.1 `revue/com-ins-003.html`
+
+Les neuf destinations uniques extraites des attributs HTML ont été contrôlées. Les feuilles CSS/JS, les pages `com-ins-002` et `com-ins-004`, les trois fragments internes et les trois fragments linguistiques vers `com-ins-002` existent. La navigation calculée vers `com-ins-004.html#<lang>-MER-REG-004` correspond aux identifiants présents dans la page cible. `buuurt-theme.js` charge dynamiquement `buuurt-shared-header.js`, présent dans le dépôt. La feuille de thème appelle Google Fonts : dépendance externe identifiée.
+
+### 2.2 Bibliothèque visuelle des 20 écrans
+
+Les 20 entrées de la bibliothèque ont été extraites. Le logo placeholder est remplacé par une image embarquée ; les actions `data-screen-link` de la page d’accueil sont reliées à des codes d’écran existants. Les routes de prévisualisation vers `revue/hab-vit-001.html` avec `lang`, `examples=1`, `view=nearby` et le fragment `#favoris` sont reconnues par la page cible. Le lien vers `revue/com-pub-002.html#fr-MER-PUB-002` et son fragment sont valides. Les scripts et la feuille de thème référencés existent ; le chargement du bandeau commun est transitif via `buuurt-theme.js`.
+
+Six liens de fichiers actifs dans les écrans intégrés pointent vers des chemins absents du dépôt `buuurt-recette/main` :
+- écran `USR-LOC-002` → `HAB-MAN-001.html` ;
+- écran `USR-SEL-001` → `HAB-MAN-002.html` ;
+- écran `USR-SEL-002` → `HAB-AUT-001.html` et `HAB-MAN-003.html` ;
+- écran `MER-003` → `COM-004.html` ;
+- écran `MER-005` → `COM-006.html`.
+
+Deux références supplémentaires `HAB-MAN-001.html` et `HAB-LOC-001.html` figurent dans le HTML source de `USR-WEB-001`, mais cette page est remplacée au rendu par `welcomeMarkup`, qui utilise des actions `data-screen-link` valides vers `USR-SEL-001` et `USR-LOC-001`. Ces deux références sont donc des résidus de source, pas des liens actifs dans le rendu actuel.
+
+La bibliothèque charge actuellement `hab-vit-001.html`, alors qu’un fichier `hab-vit-001-v3.html` distinct existe. Aucun statut de version canonique n’est indiqué dans la bibliothèque : risque de divergence à arbitrer avant correction.
+
+La page `hab-vit-001.html` génère un lien vers `hab-fiche-001.html?post=…#fidelite`. Le fichier cible existe, mais ne lit que le paramètre `lang` et ne contient ni traitement du paramètre `post`, ni fragment ou gestionnaire `fidelite`. Le chemin ouvre une page, mais ne prouve pas la transmission du commerce sélectionné ni l’accès direct à la fidélité. Le parcours de suivi `hab-suivi-002.html?suivre=…` est, lui, reconnu par la page cible. La version `hab-vit-001-v3.html` a également un parcours de suivi vers cette page.
+
+### 2.3 Copies de `com-ins-002.html` — P0, Google, Registration UX et UXI
+
+Les scripts et feuilles de style référencés statiquement dans les quatre copies existent dans leurs dossiers respectifs. Les fragments internes `nl/en/fr-MER-REG-002` et les fragments vers les pages `com-ins-001` et `com-ins-003` ont été contrôlés ; les identifiants linguistiques cibles existent. Le logo utilise `../index.html`, qui existe.
+
+Deux routes calculées restent toutefois cassées dans chacune des quatre copies :
+1. le sélecteur de média construit `com-pub-003.html?profile-media=…&demo=1&profile-edit=1#<lang>-MER-PUB-003`, mais aucun `com-pub-003.html` n’existe dans les dossiers P0, Google, Registration UX et UXI ;
+2. le lien du menu officiel créé par JavaScript utilise `index.html`, absent du sous-dossier `revue` de ces quatre copies, même si un `index.html` existe au niveau parent.
+
+Le fichier compatible qui traite effectivement `profile-media`, `demo` et `profile-edit` se trouve dans `gov-2026-001/revue/com-pub-003.html`. Le `revue/com-pub-003.html` à la racine existe, mais ne prend pas en charge `profile-media` ; il ne constitue donc pas un remplacement fonctionnel équivalent. La copie `gov-2026-001/revue/com-ins-002.html` dispose des deux cibles dans son propre dossier ; les paramètres et fragments du parcours sont pris en charge.
+
+### 2.4 Autres pages commerce et offre
+
+Les routes locales extraites des versions racine et GOV de `com-pub-002`, `com-pub-003` et `com-pub-apercu-001` ont des fichiers cibles présents. Les fragments linguistiques `MER-PUB-002` et `MER-PUB-003` existent. Les routes de retour vers `creer-offre-preview.html` et de prévisualisation vers `com-pub-apercu-001.html` sont présentes ; la page de création lit `resume` et `lang`. La page racine `com-pub-002` possède aussi une route vers `com-pub-spon-003.html`, présente dans le dépôt. La version GOV de `com-pub-003` gère les paramètres de média du profil ; la version racine ne les gère pas.
+
+### 2.5 Dépendances externes identifiées
+
+- PDOK Locatieserver : recherche d’adresse / géocodage ;
+- Google Maps : liens de localisation ou d’itinéraire ;
+- Google Fonts : typographie via la feuille de thème.
+
+Aucun secret ou identifiant privé n’a été nécessaire pour ces contrôles. Les dépendances locales examinées, dont `buuurt-theme.js`, `buuurt-shared-header.js`, `buuurt-review-tools.js`, `merchant-media.js` et `merchant-profile-visuals.js`, existent dans les emplacements référencés.
+
+## 3. Verdict de cette passe
+
+**PASS — inventaire et lecture statique des 71/71 blobs uniques.**  
+**FAIL — intégrité des liens et routes sur certains prototypes**, selon les anomalies détaillées ci-dessus.  
+**NON VÉRIFIABLE — comportement navigateur réel, accessibilité, mobile, performance, sécurité en exécution et non-régression.**
+
+Aucun test réel dans un navigateur n’a été exécuté dans cette passe. Aucune revue indépendante VERITAS n’a été invoquée ni reçue ; une seconde analyse réalisée par le même assistant ne constitue pas une preuve indépendante. GATEKEEPER n’a pas rendu de verdict d’autorisation de clôture. Les instructions et fiches provisoires de ces rôles ne sont pas assimilées à une qualification opérationnelle.
+
+La lecture statique est complète, mais **l’audit global des maquettes n’est pas clôturé** au regard de la gouvernance : QA réelle en navigateur, contrôle UXI/QA distinct, non-régression, revue indépendante VERITAS et clôture GATEKEEPER restent requis avant remise CIO. Aucune modification de maquette ou de code produit, aucun déploiement, achat ou changement fonctionnel n’a été effectué. Cet addendum ne corrige aucun lien ; il enregistre les preuves et les anomalies.
+
