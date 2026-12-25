@@ -1046,3 +1046,47 @@ Arbre figé b4fe46626f77a97c7bac6df786f5722c0977150a non tronqué ; résolution 
     - buuurt-shared-header.js → gov-2026-001/revue/buuurt-shared-header.js : 15665375d57378f8e272ad79bcaaf1d03ad97511
 
 Couverture marqueurs distincts : 63/71. Limites : extraction lexicale (pas un parseur HTML), fragments, data URI, références calculées, transitivité, rendu et VERITAS non vérifiés. Prochain lot : adc3d4db6937f5d75bde7707144cbd28ae0eae6f (gov-2026-001/revue/com-pub-003.html) ; 9837ffee3f819589b6b71a248b1f552592ef6b7d (gov-2026-001/revue/com-pub-apercu-001.html). Aucun changement applicatif, archivage, déploiement ni frais.
+
+
+## 25 décembre 2026 — contrôle lexical publication, suite
+
+Arbre figé b4fe46626f77a97c7bac6df786f5722c0977150a ; troncature false.
+
+- LOT-REC-STATIC adc3d4db6937f5d75bde7707144cbd28ae0eae6f (316677 octets, taille concordante)
+  - gov-2026-001/revue/com-pub-003.html : 16 références lexicales hors data.
+    - buuurt-theme.css → gov-2026-001/revue/buuurt-theme.css : e068ca7b5a3c267300b9a020214ce44c40c9627f
+    - #nl-MER-PUB-003 : externe ou fragment, non testé.
+    - #en-MER-PUB-003 : externe ou fragment, non testé.
+    - #fr-MER-PUB-003 : externe ou fragment, non testé.
+    - com-pub-001.html#fr-MER-PUB-001 → gov-2026-001/revue/com-pub-001.html : 6af0f037f39c8dff7381eadd8c6c41f43424df95
+    - mer-pub-003-shop.jpg → gov-2026-001/revue/mer-pub-003-shop.jpg : 34c83e6267188c987c414b29da9fa952f5aa119c
+    - com-pub-001.html#nl-MER-PUB-001 → gov-2026-001/revue/com-pub-001.html : 6af0f037f39c8dff7381eadd8c6c41f43424df95
+    - com-pub-001.html#en-MER-PUB-001 → gov-2026-001/revue/com-pub-001.html : 6af0f037f39c8dff7381eadd8c6c41f43424df95
+    - merchant-activity-catalog.js?v=1 → gov-2026-001/revue/merchant-activity-catalog.js : ea623e7be2e76772dba72bd62de22d0c3fde8f94
+    - merchant-media.js?v=3 → gov-2026-001/revue/merchant-media.js : 5914c83011205f001b64e263922947aed2713c52
+    - merchant-profile-visuals.js?v=1 → gov-2026-001/revue/merchant-profile-visuals.js : c32f8661a3e25de8395c9307eebfb7b206d45aff
+    - creer-offre-preview.html?v=universal-3&resume=1&lang= → gov-2026-001/revue/creer-offre-preview.html : b288985cd79cb6f76f056b93341a5913d96e0fa0
+    - com-pub-apercu-001.html?v=universal-3&from=photo → gov-2026-001/revue/com-pub-apercu-001.html : 9837ffee3f819589b6b71a248b1f552592ef6b7d
+    - buuurt-theme.js → gov-2026-001/revue/buuurt-theme.js : ad0efc4468788cf8866c3f74313bea94758bfd3e
+    - buuurt-review-tools.js → gov-2026-001/revue/buuurt-review-tools.js : f729d45bf8ca185687510b537e29cbb3c03f9b09
+    - buuurt-shared-header.js → gov-2026-001/revue/buuurt-shared-header.js : 15665375d57378f8e272ad79bcaaf1d03ad97511
+
+- LOT-REC-STATIC 9837ffee3f819589b6b71a248b1f552592ef6b7d (388727 octets, taille concordante)
+  - gov-2026-001/revue/com-pub-apercu-001.html : 15 références lexicales hors data.
+    - buuurt-theme.css → gov-2026-001/revue/buuurt-theme.css : e068ca7b5a3c267300b9a020214ce44c40c9627f
+    - #nl-MER-PUB-PRV-001 : externe ou fragment, non testé.
+    - #en-MER-PUB-PRV-001 : externe ou fragment, non testé.
+    - #fr-COM-PUB-APE-001 : externe ou fragment, non testé.
+    - index.html → gov-2026-001/revue/index.html : 2c51436684d863ffa64bb6a7cbf1d6ebf59be384
+    - com-pub-003.html?v=universal-3&amp;from=offer#fr-MER-PUB-003 → gov-2026-001/revue/com-pub-003.html : adc3d4db6937f5d75bde7707144cbd28ae0eae6f
+    - mer-pub-003-shop.jpg → gov-2026-001/revue/mer-pub-003-shop.jpg : 34c83e6267188c987c414b29da9fa952f5aa119c
+    - com-pub-002.html?from=photo#fr-MER-PUB-002 → gov-2026-001/revue/com-pub-002.html : dc42f1e1233e9111bd3850a0a466e32eeb8c10b2
+    - com-pub-003.html?v=universal-3&amp;from=offer#nl-MER-PUB-003 → gov-2026-001/revue/com-pub-003.html : adc3d4db6937f5d75bde7707144cbd28ae0eae6f
+    - com-pub-002.html?from=photo#nl-MER-PUB-002 → gov-2026-001/revue/com-pub-002.html : dc42f1e1233e9111bd3850a0a466e32eeb8c10b2
+    - com-pub-003.html?v=universal-3&amp;from=offer#en-MER-PUB-003 → gov-2026-001/revue/com-pub-003.html : adc3d4db6937f5d75bde7707144cbd28ae0eae6f
+    - com-pub-002.html?from=photo#en-MER-PUB-002 → gov-2026-001/revue/com-pub-002.html : dc42f1e1233e9111bd3850a0a466e32eeb8c10b2
+    - com-pub-003.html?v=universal-3&from=offer# → gov-2026-001/revue/com-pub-003.html : adc3d4db6937f5d75bde7707144cbd28ae0eae6f
+    - buuurt-theme.js → gov-2026-001/revue/buuurt-theme.js : ad0efc4468788cf8866c3f74313bea94758bfd3e
+    - buuurt-shared-header.js → gov-2026-001/revue/buuurt-shared-header.js : 15665375d57378f8e272ad79bcaaf1d03ad97511
+
+Couverture marqueurs distincts : 65/71. Limites : extraction lexicale, fragments, références dynamiques, transitivité, comportement et VERITAS non vérifiés. Prochain lot : eaa621942885d23457aa126d18f523273a3d4425 (gov-2026-001/revue/hab-vit-001-v3.html, revue/hab-vit-001-v3.html) ; c17c500e96de8f915295fecce2b2692379b87202 (gov-2026-001/revue/hab-vit-001.html, revue/hab-vit-001.html). Aucun changement applicatif, archivage, déploiement ni frais.
