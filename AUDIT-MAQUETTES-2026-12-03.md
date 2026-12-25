@@ -1006,3 +1006,43 @@ Arbre figé b4fe46626f77a97c7bac6df786f5722c0977150a, non tronqué. Sélection p
     - buuurt-shared-header.js → revue/buuurt-shared-header.js : dc5bc38752a9f4e7d740e794e081b15b2fc8d5ba
 
 Couverture marqueurs distincts : 61/71. Limites : extraction lexicale, fragments, références dynamiques, transitivité et comportement non validés ; VERITAS indépendant absent. Prochain lot précis : 589d2d58aaae601d10e964af2701fbcb777839a8 (BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html, gov-2026-001/BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html) ; dc42f1e1233e9111bd3850a0a466e32eeb8c10b2 (gov-2026-001/revue/com-pub-002.html). Aucun changement applicatif, archivage, déploiement ni frais.
+
+
+## 25 décembre 2026 — contrôle lexical bibliothèque et publication
+
+Arbre figé b4fe46626f77a97c7bac6df786f5722c0977150a non tronqué ; résolution des références littérales par chemin de copie. 
+
+- LOT-REC-STATIC 589d2d58aaae601d10e964af2701fbcb777839a8 (493841 octets, taille concordante)
+  - BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html : 5 références littérales hors data.
+    - revue/buuurt-theme.css → revue/buuurt-theme.css : e068ca7b5a3c267300b9a020214ce44c40c9627f
+    - BUUURT_EMBEDDED_LOGO → BUUURT_EMBEDDED_LOGO : NON RÉSOLU
+    - revue/hab-vit-001.html?lang= → revue/hab-vit-001.html : c17c500e96de8f915295fecce2b2692379b87202
+    - revue/buuurt-theme.js?v=3d7670b → revue/buuurt-theme.js : ad0efc4468788cf8866c3f74313bea94758bfd3e
+  - gov-2026-001/BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html : 5 références littérales hors data.
+    - revue/buuurt-theme.css → gov-2026-001/revue/buuurt-theme.css : e068ca7b5a3c267300b9a020214ce44c40c9627f
+    - BUUURT_EMBEDDED_LOGO → gov-2026-001/BUUURT_EMBEDDED_LOGO : NON RÉSOLU
+    - revue/hab-vit-001.html?lang= → gov-2026-001/revue/hab-vit-001.html : c17c500e96de8f915295fecce2b2692379b87202
+    - revue/buuurt-theme.js?v=3d7670b → gov-2026-001/revue/buuurt-theme.js : ad0efc4468788cf8866c3f74313bea94758bfd3e
+
+
+- LOT-REC-STATIC dc42f1e1233e9111bd3850a0a466e32eeb8c10b2 (803728 octets, taille concordante)
+  - gov-2026-001/revue/com-pub-002.html : 21 références littérales hors data.
+    - buuurt-theme.css → gov-2026-001/revue/buuurt-theme.css : e068ca7b5a3c267300b9a020214ce44c40c9627f
+    - merchant-contact.css?v=1 → gov-2026-001/revue/merchant-contact.css : dd656e43c66a603e47c39f176e0e37cb648fb6af
+    - merchant-contact.js?v=contact-1 → gov-2026-001/revue/merchant-contact.js : abc0609601dac2b94c5c1d174b023589cffaea40
+    - merchant-email-review.js?v=contact-1 → gov-2026-001/revue/merchant-email-review.js : 29a4e699c719552d52972bd545c648fb43d9878e
+    - merchant-email-panel.js?v=contact-1 → gov-2026-001/revue/merchant-email-panel.js : 19f5149df6ea4ab6464d9ba37f90f097b79cab9b
+    - com-pub-001.html#fr-MER-PUB-001 → gov-2026-001/revue/com-pub-001.html : 6af0f037f39c8dff7381eadd8c6c41f43424df95
+    - ../BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html?lang=fr#MER-003 → gov-2026-001/BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html : 589d2d58aaae601d10e964af2701fbcb777839a8
+    - hab-vit-001.html?lang=fr&amp;exemple=publication-gratuite#publication-gratuite → gov-2026-001/revue/hab-vit-001.html : c17c500e96de8f915295fecce2b2692379b87202
+    - com-pub-001.html#nl-MER-PUB-001 → gov-2026-001/revue/com-pub-001.html : 6af0f037f39c8dff7381eadd8c6c41f43424df95
+    - ../BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html?lang=nl#MER-003 → gov-2026-001/BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html : 589d2d58aaae601d10e964af2701fbcb777839a8
+    - hab-vit-001.html?lang=nl&amp;exemple=publication-gratuite#publication-gratuite → gov-2026-001/revue/hab-vit-001.html : c17c500e96de8f915295fecce2b2692379b87202
+    - com-pub-001.html#en-MER-PUB-001 → gov-2026-001/revue/com-pub-001.html : 6af0f037f39c8dff7381eadd8c6c41f43424df95
+    - ../BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html?lang=en#MER-003 → gov-2026-001/BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html : 589d2d58aaae601d10e964af2701fbcb777839a8
+    - hab-vit-001.html?lang=en&amp;exemple=publication-gratuite#publication-gratuite → gov-2026-001/revue/hab-vit-001.html : c17c500e96de8f915295fecce2b2692379b87202
+    - buuurt-theme.js → gov-2026-001/revue/buuurt-theme.js : ad0efc4468788cf8866c3f74313bea94758bfd3e
+    - buuurt-review-tools.js → gov-2026-001/revue/buuurt-review-tools.js : f729d45bf8ca185687510b537e29cbb3c03f9b09
+    - buuurt-shared-header.js → gov-2026-001/revue/buuurt-shared-header.js : 15665375d57378f8e272ad79bcaaf1d03ad97511
+
+Couverture marqueurs distincts : 63/71. Limites : extraction lexicale (pas un parseur HTML), fragments, data URI, références calculées, transitivité, rendu et VERITAS non vérifiés. Prochain lot : adc3d4db6937f5d75bde7707144cbd28ae0eae6f (gov-2026-001/revue/com-pub-003.html) ; 9837ffee3f819589b6b71a248b1f552592ef6b7d (gov-2026-001/revue/com-pub-apercu-001.html). Aucun changement applicatif, archivage, déploiement ni frais.
