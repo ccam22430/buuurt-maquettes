@@ -975,3 +975,34 @@ Arbre figé b4fe46626f77a97c7bac6df786f5722c0977150a, non tronqué. Lecture par 
     - buuurt-theme.js → revue/buuurt-theme.js : ad0efc4468788cf8866c3f74313bea94758bfd3e
 
 Nouveaux blobs contrôlés : 1. Couverture historique de présence : 59/71 sous réserve de réconciliation du décompte historique. Limites : fragments, références dynamiques, transitivité, comportement et VERITAS non vérifiés. Prochain lot : . Aucun changement applicatif, archivage, déploiement ni frais.
+
+
+## 25 décembre 2026 — contrôle lexical inscription, suite
+
+Arbre figé b4fe46626f77a97c7bac6df786f5722c0977150a, non tronqué. Sélection par absence de marqueur LOT-REC-STATIC ; 59 marqueurs distincts concordent avec les 71 blobs inventoriés. Contrôle de présence uniquement.
+
+- LOT-REC-STATIC 15f0f5244e9837c10369d07244a1b8d1054e6267 (304549 octets, lecture par SHA et taille concordante)
+  - revue/com-ins-001.html : 6 candidats.
+    - buuurt-theme.css → revue/buuurt-theme.css : e068ca7b5a3c267300b9a020214ce44c40c9627f
+    - com-001.html#nl-MER-001 → revue/com-001.html : 38421017d378e633405fe7d6a572c1a877add36a
+    - com-001.html#en-MER-001 → revue/com-001.html : 38421017d378e633405fe7d6a572c1a877add36a
+    - com-001.html#fr-MER-001 → revue/com-001.html : 38421017d378e633405fe7d6a572c1a877add36a
+    - buuurt-theme.js → revue/buuurt-theme.js : ad0efc4468788cf8866c3f74313bea94758bfd3e
+    - buuurt-shared-header.js → revue/buuurt-shared-header.js : dc5bc38752a9f4e7d740e794e081b15b2fc8d5ba
+
+- LOT-REC-STATIC b893e7b21012a441e98b99ef98b706a06e0f13ea (1044021 octets, lecture par SHA et taille concordante)
+  - revue/com-ins-002.html : 12 candidats.
+    - buuurt-theme.css → revue/buuurt-theme.css : e068ca7b5a3c267300b9a020214ce44c40c9627f
+    - index.html → revue/index.html : 029c2a9430b1bf83179b603d5d66eafd288df540
+    - com-ins-001.html#fr-MER-REG-001 → revue/com-ins-001.html : 15f0f5244e9837c10369d07244a1b8d1054e6267
+    - com-ins-003.html#fr-MER-REG-003 → revue/com-ins-003.html : 48521edfff9d1b61ddf3cad3c75c2b875e491944
+    - com-ins-001.html#nl-MER-REG-001 → revue/com-ins-001.html : 15f0f5244e9837c10369d07244a1b8d1054e6267
+    - com-ins-003.html#nl-MER-REG-003 → revue/com-ins-003.html : 48521edfff9d1b61ddf3cad3c75c2b875e491944
+    - com-ins-001.html#en-MER-REG-001 → revue/com-ins-001.html : 15f0f5244e9837c10369d07244a1b8d1054e6267
+    - com-ins-003.html#en-MER-REG-003 → revue/com-ins-003.html : 48521edfff9d1b61ddf3cad3c75c2b875e491944
+    - merchant-media.js → revue/merchant-media.js : 99e7f92754d0a28fa0c33a8506bc6630280d81eb
+    - com-ins-004.html# → revue/com-ins-004.html : 4879ba729032bb5ebd59cfce97026e9e89658484
+    - buuurt-theme.js → revue/buuurt-theme.js : ad0efc4468788cf8866c3f74313bea94758bfd3e
+    - buuurt-shared-header.js → revue/buuurt-shared-header.js : dc5bc38752a9f4e7d740e794e081b15b2fc8d5ba
+
+Couverture marqueurs distincts : 61/71. Limites : extraction lexicale, fragments, références dynamiques, transitivité et comportement non validés ; VERITAS indépendant absent. Prochain lot précis : 589d2d58aaae601d10e964af2701fbcb777839a8 (BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html, gov-2026-001/BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html) ; dc42f1e1233e9111bd3850a0a466e32eeb8c10b2 (gov-2026-001/revue/com-pub-002.html). Aucun changement applicatif, archivage, déploiement ni frais.
