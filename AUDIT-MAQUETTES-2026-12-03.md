@@ -1090,3 +1090,62 @@ Arbre figé b4fe46626f77a97c7bac6df786f5722c0977150a ; troncature false.
     - buuurt-shared-header.js → gov-2026-001/revue/buuurt-shared-header.js : 15665375d57378f8e272ad79bcaaf1d03ad97511
 
 Couverture marqueurs distincts : 65/71. Limites : extraction lexicale, fragments, références dynamiques, transitivité, comportement et VERITAS non vérifiés. Prochain lot : eaa621942885d23457aa126d18f523273a3d4425 (gov-2026-001/revue/hab-vit-001-v3.html, revue/hab-vit-001-v3.html) ; c17c500e96de8f915295fecce2b2692379b87202 (gov-2026-001/revue/hab-vit-001.html, revue/hab-vit-001.html). Aucun changement applicatif, archivage, déploiement ni frais.
+
+
+## 26 décembre 2026 — contrôle lexical recette, suite
+
+Arbre figé b4fe46626f77a97c7bac6df786f5722c0977150a non tronqué. Résolution lexicale par copie, sans exécution.
+
+- LOT-REC-STATIC eaa621942885d23457aa126d18f523273a3d4425 (561234 octets, taille concordante)
+  - gov-2026-001/revue/hab-vit-001-v3.html : 11 candidats distincts.
+    - buuurt-theme.css → gov-2026-001/revue/buuurt-theme.css : e068ca7b5a3c267300b9a020214ce44c40c9627f
+    - #favoris : externe ou fragment, non testé.
+    - buuurt-demo-account.js → gov-2026-001/revue/buuurt-demo-account.js : 680c8f3045072edae14673cb2aa3bd434b4db812
+    - hab-suivi-002.html?suivre= → gov-2026-001/revue/hab-suivi-002.html : 9d8a55d481f26f773950910623720776f342b7d4
+    - #commerce- : externe ou fragment, non testé.
+    - #fiche- : externe ou fragment, non testé.
+    - # : externe ou fragment, non testé.
+    - #annonce- : externe ou fragment, non testé.
+    - buuurt-theme.js → gov-2026-001/revue/buuurt-theme.js : ad0efc4468788cf8866c3f74313bea94758bfd3e
+    - buuurt-review-tools.js → gov-2026-001/revue/buuurt-review-tools.js : f729d45bf8ca185687510b537e29cbb3c03f9b09
+    - buuurt-shared-header.js → gov-2026-001/revue/buuurt-shared-header.js : 15665375d57378f8e272ad79bcaaf1d03ad97511
+  - revue/hab-vit-001-v3.html : 11 candidats distincts.
+    - buuurt-theme.css → revue/buuurt-theme.css : e068ca7b5a3c267300b9a020214ce44c40c9627f
+    - #favoris : externe ou fragment, non testé.
+    - buuurt-demo-account.js → revue/buuurt-demo-account.js : 680c8f3045072edae14673cb2aa3bd434b4db812
+    - hab-suivi-002.html?suivre= → revue/hab-suivi-002.html : 9d8a55d481f26f773950910623720776f342b7d4
+    - #commerce- : externe ou fragment, non testé.
+    - #fiche- : externe ou fragment, non testé.
+    - # : externe ou fragment, non testé.
+    - #annonce- : externe ou fragment, non testé.
+    - buuurt-theme.js → revue/buuurt-theme.js : ad0efc4468788cf8866c3f74313bea94758bfd3e
+    - buuurt-review-tools.js → revue/buuurt-review-tools.js : f729d45bf8ca185687510b537e29cbb3c03f9b09
+    - buuurt-shared-header.js → revue/buuurt-shared-header.js : dc5bc38752a9f4e7d740e794e081b15b2fc8d5ba
+
+- LOT-REC-STATIC c17c500e96de8f915295fecce2b2692379b87202 (575503 octets, taille concordante)
+  - gov-2026-001/revue/hab-vit-001.html : 11 candidats distincts.
+    - buuurt-theme.css → gov-2026-001/revue/buuurt-theme.css : e068ca7b5a3c267300b9a020214ce44c40c9627f
+    - #favoris : externe ou fragment, non testé.
+    - buuurt-demo-account.js → gov-2026-001/revue/buuurt-demo-account.js : 680c8f3045072edae14673cb2aa3bd434b4db812
+    - hab-suivi-002.html?suivre= → gov-2026-001/revue/hab-suivi-002.html : 9d8a55d481f26f773950910623720776f342b7d4
+    - #commerce- : externe ou fragment, non testé.
+    - #fiche- : externe ou fragment, non testé.
+    - # : externe ou fragment, non testé.
+    - #annonce- : externe ou fragment, non testé.
+    - buuurt-theme.js → gov-2026-001/revue/buuurt-theme.js : ad0efc4468788cf8866c3f74313bea94758bfd3e
+    - buuurt-review-tools.js → gov-2026-001/revue/buuurt-review-tools.js : f729d45bf8ca185687510b537e29cbb3c03f9b09
+    - buuurt-shared-header.js → gov-2026-001/revue/buuurt-shared-header.js : 15665375d57378f8e272ad79bcaaf1d03ad97511
+  - revue/hab-vit-001.html : 11 candidats distincts.
+    - buuurt-theme.css → revue/buuurt-theme.css : e068ca7b5a3c267300b9a020214ce44c40c9627f
+    - #favoris : externe ou fragment, non testé.
+    - buuurt-demo-account.js → revue/buuurt-demo-account.js : 680c8f3045072edae14673cb2aa3bd434b4db812
+    - hab-suivi-002.html?suivre= → revue/hab-suivi-002.html : 9d8a55d481f26f773950910623720776f342b7d4
+    - #commerce- : externe ou fragment, non testé.
+    - #fiche- : externe ou fragment, non testé.
+    - # : externe ou fragment, non testé.
+    - #annonce- : externe ou fragment, non testé.
+    - buuurt-theme.js → revue/buuurt-theme.js : ad0efc4468788cf8866c3f74313bea94758bfd3e
+    - buuurt-review-tools.js → revue/buuurt-review-tools.js : f729d45bf8ca185687510b537e29cbb3c03f9b09
+    - buuurt-shared-header.js → revue/buuurt-shared-header.js : dc5bc38752a9f4e7d740e794e081b15b2fc8d5ba
+
+Couverture marqueurs distincts : 67/71. Limites : extraction lexicale, fragments, références calculées, transitivité, rendu et VERITAS non vérifiés. Prochain lot : 669a61d21dd686615745e7ba96adce7612dd7b03 (revue/com-pub-002.html) ; e48131a95a81003cad2414c7db78d21b89c0229f (revue/com-pub-003.html). Aucun changement applicatif, archivage, déploiement ni frais.
