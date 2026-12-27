@@ -1196,3 +1196,61 @@ Arbre figé b4fe46626f77a97c7bac6df786f5722c0977150a, non tronqué. Résolution 
     - buuurt-shared-header.js → revue/buuurt-shared-header.js : dc5bc38752a9f4e7d740e794e081b15b2fc8d5ba
 
 Couverture marqueurs distincts : 69/71. Limites : extraction lexicale, fragments, références calculées, transitivité, rendu et VERITAS non vérifiés. Prochain lot : af2659733197ce725bb7828f4582e4a46b56d223 (revue/com-pub-apercu-001.html) ; 27b13bdfd9d5b2570386f480cd30197eb1a9d364 (uxi-ins-001/revue/com-ins-002.html). Aucun changement applicatif, archivage, déploiement ni frais.
+
+
+## 27 décembre 2026 — derniers blobs recette, contrôle lexical
+
+Arbre figé b4fe46626f77a97c7bac6df786f5722c0977150a, non tronqué. Résolution par copie.
+
+- LOT-REC-STATIC af2659733197ce725bb7828f4582e4a46b56d223 (388786 octets, taille concordante)
+  - revue/com-pub-apercu-001.html : 16 candidats.
+    - buuurt-theme.css → revue/buuurt-theme.css : e068ca7b5a3c267300b9a020214ce44c40c9627f
+    - buuurt-mobile-review.css?v=1 → revue/buuurt-mobile-review.css : 9d77e807fe5a3d1e95d434d34e99b06cb24568ea
+    - #nl-MER-PUB-PRV-001 : fragment/externe non testé.
+    - #en-MER-PUB-PRV-001 : fragment/externe non testé.
+    - #fr-COM-PUB-APE-001 : fragment/externe non testé.
+    - index.html → revue/index.html : 029c2a9430b1bf83179b603d5d66eafd288df540
+    - com-pub-003.html?v=universal-3&amp;from=offer#fr-MER-PUB-003 → revue/com-pub-003.html : e48131a95a81003cad2414c7db78d21b89c0229f
+    - mer-pub-003-shop.jpg → revue/mer-pub-003-shop.jpg : 34c83e6267188c987c414b29da9fa952f5aa119c
+    - com-pub-002.html?from=photo#fr-MER-PUB-002 → revue/com-pub-002.html : 669a61d21dd686615745e7ba96adce7612dd7b03
+    - com-pub-003.html?v=universal-3&amp;from=offer#nl-MER-PUB-003 → revue/com-pub-003.html : e48131a95a81003cad2414c7db78d21b89c0229f
+    - com-pub-002.html?from=photo#nl-MER-PUB-002 → revue/com-pub-002.html : 669a61d21dd686615745e7ba96adce7612dd7b03
+    - com-pub-003.html?v=universal-3&amp;from=offer#en-MER-PUB-003 → revue/com-pub-003.html : e48131a95a81003cad2414c7db78d21b89c0229f
+    - com-pub-002.html?from=photo#en-MER-PUB-002 → revue/com-pub-002.html : 669a61d21dd686615745e7ba96adce7612dd7b03
+    - com-pub-003.html?v=universal-3&from=offer# → revue/com-pub-003.html : e48131a95a81003cad2414c7db78d21b89c0229f
+    - buuurt-theme.js → revue/buuurt-theme.js : ad0efc4468788cf8866c3f74313bea94758bfd3e
+    - buuurt-shared-header.js → revue/buuurt-shared-header.js : dc5bc38752a9f4e7d740e794e081b15b2fc8d5ba
+
+- LOT-REC-STATIC 27b13bdfd9d5b2570386f480cd30197eb1a9d364 (1045773 octets, taille concordante)
+  - uxi-ins-001/revue/com-ins-002.html : 29 candidats.
+    - buuurt-theme.css → uxi-ins-001/revue/buuurt-theme.css : e068ca7b5a3c267300b9a020214ce44c40c9627f
+    - merchant-registration-progress.css?v=1 → uxi-ins-001/revue/merchant-registration-progress.css : ea99f12d789e64aa9ffd7c0ada52b487de5f74a7
+    - merchant-activity-catalog.js?v=1 → uxi-ins-001/revue/merchant-activity-catalog.js : ea623e7be2e76772dba72bd62de22d0c3fde8f94
+    - merchant-contact.css?v=1 → uxi-ins-001/revue/merchant-contact.css : dd656e43c66a603e47c39f176e0e37cb648fb6af
+    - vendor/libphonenumber-max-1.13.17.js → uxi-ins-001/revue/vendor/libphonenumber-max-1.13.17.js : 9e391e16ed7a9be8e40e7180ef9963a5e33da6d5
+    - merchant-contact.js?v=contact-1 → uxi-ins-001/revue/merchant-contact.js : abc0609601dac2b94c5c1d174b023589cffaea40
+    - merchant-email-review.js?v=contact-1 → uxi-ins-001/revue/merchant-email-review.js : 29a4e699c719552d52972bd545c648fb43d9878e
+    - merchant-email-panel.js?v=contact-1 → uxi-ins-001/revue/merchant-email-panel.js : 19f5149df6ea4ab6464d9ba37f90f097b79cab9b
+    - merchant-hours.js?v=1 → uxi-ins-001/revue/merchant-hours.js : 6aec4ff22ce81fd82094ea9d874751ce15458080
+    - merchant-registration-progress.js?v=10 → uxi-ins-001/revue/merchant-registration-progress.js : 70ae2677d0b8d3485e46df41e40dc19f584b3635
+    - merchant-registration-uxi.css → uxi-ins-001/revue/merchant-registration-uxi.css : fe5cc59ccfdbca25c69943b5c2094195f5ad5d83
+    - merchant-discovery-places-fixture.js → uxi-ins-001/revue/merchant-discovery-places-fixture.js : fdd67645f795904130f827f25411c71e53afa977
+    - #nl-MER-REG-002 : fragment/externe non testé.
+    - #en-MER-REG-002 : fragment/externe non testé.
+    - #fr-MER-REG-002 : fragment/externe non testé.
+    - ../index.html → uxi-ins-001/index.html : d4f3a17e252097cbd0b4bb10d974c24c2d9bd9d4
+    - com-ins-001.html#fr-MER-REG-001 → uxi-ins-001/revue/com-ins-001.html : ef8e8028825123e48eeba92f3a70d10890aafba7
+    - com-ins-003.html#fr-MER-REG-003 → uxi-ins-001/revue/com-ins-003.html : ebc196a096036e3b6c2ae14386090d27337a43fc
+    - com-ins-001.html#nl-MER-REG-001 → uxi-ins-001/revue/com-ins-001.html : ef8e8028825123e48eeba92f3a70d10890aafba7
+    - com-ins-003.html#nl-MER-REG-003 → uxi-ins-001/revue/com-ins-003.html : ebc196a096036e3b6c2ae14386090d27337a43fc
+    - com-ins-001.html#en-MER-REG-001 → uxi-ins-001/revue/com-ins-001.html : ef8e8028825123e48eeba92f3a70d10890aafba7
+    - com-ins-003.html#en-MER-REG-003 → uxi-ins-001/revue/com-ins-003.html : ebc196a096036e3b6c2ae14386090d27337a43fc
+    - merchant-media.js?v=3 → uxi-ins-001/revue/merchant-media.js : 5914c83011205f001b64e263922947aed2713c52
+    - merchant-profile-visuals.js?v=1 → uxi-ins-001/revue/merchant-profile-visuals.js : c32f8661a3e25de8395c9307eebfb7b206d45aff
+    - com-pub-003.html? → uxi-ins-001/revue/com-pub-003.html : NON RÉSOLU
+    - com-ins-004.html# → uxi-ins-001/revue/com-ins-004.html : 8a6547564be4322089f1e9750b7c08cc9fcf4c83
+    - buuurt-theme.js → uxi-ins-001/revue/buuurt-theme.js : ad0efc4468788cf8866c3f74313bea94758bfd3e
+    - buuurt-shared-header.js → uxi-ins-001/revue/buuurt-shared-header.js : 15665375d57378f8e272ad79bcaaf1d03ad97511
+    - index.html → uxi-ins-001/revue/index.html : NON RÉSOLU
+
+Couverture marqueurs distincts : 71/71. Limites : extraction lexicale, fragments, références calculées, transitivité, rendu et VERITAS non vérifiés. Prochain lot : consolidation des références NON RÉSOLU et comparaison des dépendances divergentes, priorité COM-PUB-SPON-003 ; distinguer faux positifs et anomalies réelles. Aucun changement applicatif, archivage, déploiement ni frais.
