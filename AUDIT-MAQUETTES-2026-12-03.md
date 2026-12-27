@@ -1149,3 +1149,50 @@ Arbre figé b4fe46626f77a97c7bac6df786f5722c0977150a non tronqué. Résolution l
     - buuurt-shared-header.js → revue/buuurt-shared-header.js : dc5bc38752a9f4e7d740e794e081b15b2fc8d5ba
 
 Couverture marqueurs distincts : 67/71. Limites : extraction lexicale, fragments, références calculées, transitivité, rendu et VERITAS non vérifiés. Prochain lot : 669a61d21dd686615745e7ba96adce7612dd7b03 (revue/com-pub-002.html) ; e48131a95a81003cad2414c7db78d21b89c0229f (revue/com-pub-003.html). Aucun changement applicatif, archivage, déploiement ni frais.
+
+
+## 27 décembre 2026 — contrôle lexical recette, suite
+
+Arbre figé b4fe46626f77a97c7bac6df786f5722c0977150a, non tronqué. Résolution lexicale par copie.
+
+- LOT-REC-STATIC 669a61d21dd686615745e7ba96adce7612dd7b03 (803660 octets, taille concordante)
+  - revue/com-pub-002.html : 20 candidats.
+    - buuurt-theme.css → revue/buuurt-theme.css : e068ca7b5a3c267300b9a020214ce44c40c9627f
+    - #fr-MER-PUB-002 : fragment/externe/non testé.
+    - #nl-MER-PUB-002 : fragment/externe/non testé.
+    - #en-MER-PUB-002 : fragment/externe/non testé.
+    - com-pub-001.html#fr-MER-PUB-001 → revue/com-pub-001.html : 6af0f037f39c8dff7381eadd8c6c41f43424df95
+    - com-pub-002.html#fr-MER-PUB-002 → revue/com-pub-002.html : 669a61d21dd686615745e7ba96adce7612dd7b03
+    - ../BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html?lang=fr#MER-003 → BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html : 589d2d58aaae601d10e964af2701fbcb777839a8
+    - hab-vit-001.html?lang=fr&amp;exemple=publication-gratuite#publication-gratuite → revue/hab-vit-001.html : c17c500e96de8f915295fecce2b2692379b87202
+    - # : fragment/externe/non testé.
+    - com-pub-001.html#nl-MER-PUB-001 → revue/com-pub-001.html : 6af0f037f39c8dff7381eadd8c6c41f43424df95
+    - com-pub-002.html#nl-MER-PUB-002 → revue/com-pub-002.html : 669a61d21dd686615745e7ba96adce7612dd7b03
+    - ../BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html?lang=nl#MER-003 → BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html : 589d2d58aaae601d10e964af2701fbcb777839a8
+    - hab-vit-001.html?lang=nl&amp;exemple=publication-gratuite#publication-gratuite → revue/hab-vit-001.html : c17c500e96de8f915295fecce2b2692379b87202
+    - com-pub-001.html#en-MER-PUB-001 → revue/com-pub-001.html : 6af0f037f39c8dff7381eadd8c6c41f43424df95
+    - com-pub-002.html#en-MER-PUB-002 → revue/com-pub-002.html : 669a61d21dd686615745e7ba96adce7612dd7b03
+    - ../BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html?lang=en#MER-003 → BUUURT_Bibliotheque_Visuelle_20_Ecrans_Menu_NL.html : 589d2d58aaae601d10e964af2701fbcb777839a8
+    - hab-vit-001.html?lang=en&amp;exemple=publication-gratuite#publication-gratuite → revue/hab-vit-001.html : c17c500e96de8f915295fecce2b2692379b87202
+    - buuurt-theme.js → revue/buuurt-theme.js : ad0efc4468788cf8866c3f74313bea94758bfd3e
+    - buuurt-review-tools.js → revue/buuurt-review-tools.js : f729d45bf8ca185687510b537e29cbb3c03f9b09
+    - buuurt-shared-header.js → revue/buuurt-shared-header.js : dc5bc38752a9f4e7d740e794e081b15b2fc8d5ba
+
+- LOT-REC-STATIC e48131a95a81003cad2414c7db78d21b89c0229f (313361 octets, taille concordante)
+  - revue/com-pub-003.html : 14 candidats.
+    - buuurt-theme.css → revue/buuurt-theme.css : e068ca7b5a3c267300b9a020214ce44c40c9627f
+    - buuurt-mobile-review.css?v=1 → revue/buuurt-mobile-review.css : 9d77e807fe5a3d1e95d434d34e99b06cb24568ea
+    - #nl-MER-PUB-003 : fragment/externe/non testé.
+    - #en-MER-PUB-003 : fragment/externe/non testé.
+    - #fr-MER-PUB-003 : fragment/externe/non testé.
+    - com-pub-001.html#fr-MER-PUB-001 → revue/com-pub-001.html : 6af0f037f39c8dff7381eadd8c6c41f43424df95
+    - mer-pub-003-shop.jpg → revue/mer-pub-003-shop.jpg : 34c83e6267188c987c414b29da9fa952f5aa119c
+    - com-pub-001.html#nl-MER-PUB-001 → revue/com-pub-001.html : 6af0f037f39c8dff7381eadd8c6c41f43424df95
+    - com-pub-001.html#en-MER-PUB-001 → revue/com-pub-001.html : 6af0f037f39c8dff7381eadd8c6c41f43424df95
+    - creer-offre-preview.html?v=universal-3&resume=1&lang= → revue/creer-offre-preview.html : 51c97f4640faf288140e419f6a994edaef5821fb
+    - com-pub-apercu-001.html?v=universal-3&from=photo → revue/com-pub-apercu-001.html : af2659733197ce725bb7828f4582e4a46b56d223
+    - buuurt-theme.js → revue/buuurt-theme.js : ad0efc4468788cf8866c3f74313bea94758bfd3e
+    - buuurt-review-tools.js → revue/buuurt-review-tools.js : f729d45bf8ca185687510b537e29cbb3c03f9b09
+    - buuurt-shared-header.js → revue/buuurt-shared-header.js : dc5bc38752a9f4e7d740e794e081b15b2fc8d5ba
+
+Couverture marqueurs distincts : 69/71. Limites : extraction lexicale, fragments, références calculées, transitivité, rendu et VERITAS non vérifiés. Prochain lot : af2659733197ce725bb7828f4582e4a46b56d223 (revue/com-pub-apercu-001.html) ; 27b13bdfd9d5b2570386f480cd30197eb1a9d364 (uxi-ins-001/revue/com-ins-002.html). Aucun changement applicatif, archivage, déploiement ni frais.
