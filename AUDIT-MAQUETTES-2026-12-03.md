@@ -1326,3 +1326,21 @@ Parent registre 3f27bbd2099ec78375e5047d833e55326c4b0fae ; ref recette b4fe46626
 Matrice comportementale à exécuter sur chaque copie (NON EXÉCUTÉE) : B01 sélection au centre/bord/hors cercle ; B02 chevauchement marqueurs et zoom ; B03 jaune/orange et sélection globale si présente ; B04 verrouillage, déduplication et restauration campagne ; B05 bornes rayons et géométrie des bandes ; B06 demande extension, acteur/fixture, révision et persistance ; B07 cloche, lien détail et lecture ; B08 retour admin/liste/carte et conservation langue, ad, fixture, campaign, v, fragment ; B09 session démo et refus sans acteur ; B10 chargement dépendances externes, affichage mobile et erreurs console. Critères : comportement conforme aux décisions validées, absence de rupture navigation et de perte de contexte requise ; divergences non arbitrées à conserver. VERITAS indépendant requis.
 
 Prochain lot précis : comparer les deux index.html (SHA ci-dessus) par extraction des liens, IDs, titres et différences de sommaire, puis vérifier les cibles divergentes par copie. Couverture lexicale 71/71 inchangée ; audit statique approfondi non clos. Aucun changement applicatif, archivage, déploiement ni frais.
+
+
+## 30 décembre 2026 — cohérence des sommaires et ancres divergentes
+
+Parent registre 3a4c87aeb81e5f334147a9c3d9f7e09a624dc330 ; ref recette b4fe46626f77a97c7bac6df786f5722c0977150a. Extraction réelle des href/src, titres et IDs des deux index : revue/index.html 029c2a9430b1bf83179b603d5d66eafd288df540 ; gov-2026-001/revue/index.html 2c51436684d863ffa64bb6a7cbf1d6ebf59be384. Aucun ID littéral dans les index. GOV ajoute cinq liens demo=1 vers inscription 001–005 ; revue ajoute 13 liens sponsorisation/admin (six destinations distinctes). Le titre de section revue indique « référence active », GOV ne le fait pas. Ce constat ne constitue pas validation de remplacement.
+
+Contrôle nouveau des cinq ancres françaises GOV par lecture directe (présence exacte id) :
+- gov-2026-001/revue/com-ins-001.html 969a5c2906432160c415ee0f4dc65b517e34e75e : fr-MER-REG-001 présent ligne 14.
+- gov-2026-001/revue/com-ins-002.html 8ddb5c6cb2353c88ecefabb4b8a20977bc2201b3 : fr-MER-REG-002 présent ligne 14.
+- gov-2026-001/revue/com-ins-003.html a9bd19abf8f009fab90851e471521323bda23f93 : fr-MER-REG-003 présent ligne 14.
+- gov-2026-001/revue/com-ins-004.html 5cc8f58516b09bc1b8fa3d3380c6d81673fbf97d : fr-MER-REG-004 présent ligne 14.
+- gov-2026-001/revue/com-ins-005.html 87f0b244db8a1eda6e53961ee6fa4753409c9d76 : fr-MER-REG-005 présent ligne 14.
+
+Cibles sponsorisation revue relues pour correspondance sémantique titre/destination : com-pub-spon-001.html 897b5236c6401bd18e5cda539da5a0c0add1537d (Territoire de diffusion), com-pub-spon-002.html 302ab04d4e4a502d9641d84e33971e7403eb8d87 (Expérimentation Amsterdam), com-pub-spon-003.html 90a00521a62f6df58228e5a47fc31a85d877a85d (Ciblage par rayon), com-pub-spon-commercial.html 20f306871921b96058c2408b17056acf78dfa981 (Commercial review), com-pub-spon-requests.html 76da2051546204482db591e4276711cd49ef3845 (Demande d’extension), adm-geo-003.html 47dc6d948bc1f56ae64f6f019b59cc27c56f19e3 (Paramètres géographiques). Les titres correspondent aux familles de destination ; aucune rupture d'ancre démontrée dans le lot GOV. Les paramètres demo, view, fixture, role et ad ne sont pas qualifiés en exécution. Les deux index renvoient à VALIDATIONS-COM-PUB-2026-11-23.md sur main maquettes (lien mobile).
+
+Conserver les sommaires : https://github.com/ccam22430/buuurt-recette/blob/b4fe46626f77a97c7bac6df786f5722c0977150a/revue/index.html et https://github.com/ccam22430/buuurt-recette/blob/b4fe46626f77a97c7bac6df786f5722c0977150a/gov-2026-001/revue/index.html .
+
+Prochain lot précis : contrôler le traitement demo=1 et les transitions inscription 001→005 dans les cinq blobs GOV ci-dessus, notamment les cibles calculées et les ancres NL/EN, puis comparer avec les variantes revue sans répéter la présence. Couverture lexicale historique 71/71 ; audit statique approfondi, comportement et VERITAS ouverts. Aucun arbitrage, archivage, changement applicatif, déploiement ni frais.
